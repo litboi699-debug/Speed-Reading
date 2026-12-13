@@ -20,16 +20,16 @@ button,input,select{font:inherit;color:inherit;border:1px solid #9baea8;backgrou
 <button class="primary">Continue as Guest →</button>
 <small>Your Gmail is a label only. Anyone entering it in this browser can see your scores. Use a personal device. Results stay in this browser.</small><div role="alert" id="error"></div></form></article></section>
 <section hidden id="library"><h1>Reading Library</h1><p>Choose a set to begin your practice.</p>
-<article><div class="pad"><div class="tag">HEADING MATCHING</div><h1>Level 1 Drills</h1><p>15 passages planned · 4 questions per passage</p><p>Find three details in each passage, then choose the best heading.</p><strong>Preview • 1 passage available</strong>
+<article><div class="pad"><div class="tag">HEADING MATCHING</div><h1>Level 1 Drills</h1><p>15 passages · 4 questions per passage</p><p>Find three details in each passage, then choose the best heading.</p><strong>Drill 1 · 60 questions</strong>
 <button class="primary" onclick="show('prep')">Start Level 1 →</button></div><div class="art"><img alt="" src="library.webp"></div></article></section>
-<section hidden id="prep"><button class="link" onclick="show('library')">← Reading Library</button><h1>Level 1 Drills</h1><p>Tea demo · 1 passage · 4 questions</p>
+<section hidden id="prep"><button class="link" onclick="show('library')">← Reading Library</button><h1>Level 1 Drills</h1><p>Drill 1 · 15 passages · 60 questions</p>
 <article><div class="pad"><h2>How to practise</h2><h3>1. Find three details</h3><p>Select a question, then click the matching phrase in the passage. Repeat for all three.</p><h3>2. Match the heading</h3><p>Choose the heading that best sums up the passage.</p><h3>3. Review your answers</h3><p>Get feedback after each passage or, with a whole-set timer, when you finish the set.</p></div>
 <div class="pad"><h2>Timer settings</h2><label>Timer mode</label><div class="modes" id="modes"><button>No timer</button><button>Per passage</button><button>Whole set</button></div>
 <form id="settings"><div id="timed"><label id="duration" for="seconds"></label><select id="seconds"></select>
 <div hidden id="manual"><label for="minutes">Custom minutes (1–60)</label><input id="minutes" type="number" min="1" max="60" step="1" value="10" required></div><small id="pace"></small>
 <label>Timer colour</label><div class="colors" id="colors"></div></div>
 <button class="primary">Start drill →</button><small id="notice"></small></form></div></article></section>
-<section hidden id="history"><button class="link" onclick="show('library')">← Reading Library</button><h1>My Performance</h1><article class="pad"><h2>Level 1 · Tea demo</h2><div id="records"></div><small>Only attempts saved in this browser are shown.</small></article></section></main>
+<section hidden id="history"><button class="link" onclick="show('library')">← Reading Library</button><h1>My Performance</h1><article class="pad"><h2>Level 1 · Reading practice</h2><div id="records"></div><small>Only attempts saved in this browser are shown.</small></article></section></main>
 <script>
 const $=id=>document.getElementById(id),session='speed.guest.v1';
 let user=JSON.parse(sessionStorage.getItem(session)||'null'),mode=1,colour;
@@ -54,7 +54,7 @@ function historyView(){
  $('records').textContent=rows.length?'':'Complete a drill to see your results here.';
  for(const r of rows.slice().reverse()){
  const row=document.createElement('div');row.className='row';
- for(const v of [new Date(r.date).toLocaleString(),r.mode,r.time+' sec',r.score+' / 4 correct']){let span=document.createElement('span');span.textContent=v;row.append(span)}
+ for(const v of [new Date(r.date).toLocaleString(),r.mode,r.time+' sec',r.score+' / '+(r.total||4)+' correct']){let span=document.createElement('span');span.textContent=v;row.append(span)}
  $('records').append(row)}
 }
 function choose(group,i){Array.from($(group).children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
@@ -62,7 +62,7 @@ function update(){
  const custom=mode===2&&$('seconds').value==='custom';
  $('manual').hidden=$('minutes').disabled=!custom;
  const n=custom?Number($('minutes').value):Number($('seconds').value)/60;
- $('pace').textContent=mode===2&&n>=1&&n<=60&&Number.isInteger(n)?'Demo average: '+n+' min per passage (1 passage).':'';
+ $('pace').textContent=mode===2&&n>=1&&n<=60&&Number.isInteger(n)?'Average per passage: '+Math.floor(n*4/60)+' min '+n*4%60+' sec':'';
 }
 function setMode(i){
  mode=i;choose('modes',i);$('timed').hidden=!i;
@@ -79,6 +79,7 @@ Array.from($('modes').children).forEach((b,i)=>b.onclick=()=>setMode(i));
 });
 $('colors').firstChild.click();$('seconds').onchange=$('minutes').oninput=update;setMode(1);
 $('settings').onsubmit=e=>{e.preventDefault();let sec=mode===0?0:$('seconds').value==='custom'?60*Number($('minutes').value):Number($('seconds').value);
- location.href='Tea_Benchmark.html?mode='+mode+'&seconds='+sec+'&colour='+colour};
+ location.href='Drill%201.html?mode='+mode+'&seconds='+sec+'&colour='+colour};
 window.onpageshow=()=>{user=JSON.parse(sessionStorage.getItem(session)||'null');show(location.hash==='#history'?'history':'library');if(user&&location.hash==='#history')historyView()};
 </script></html>
+
