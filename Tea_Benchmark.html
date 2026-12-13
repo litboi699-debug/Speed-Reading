@@ -2,8 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;color:#233e42;background:#eaf3f7;font:16px/1.45 system-ui,sans-serif}main{width:min(880px,94%);margin:auto;padding:24px 0 60px}header,.row,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:16px;border-bottom:1px solid #c3d6da}b{font-weight:650}header b{font: bold 23px Georgia}small,.hint{color:#49646b;font-size:14px}button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:focus-visible,summary:focus-visible{outline:3px solid #23668a;outline-offset:3px}.steps{display:flex;gap:16px;font-size:14px;color:#52676b}.current{color:#205e50;font-weight:700;border-bottom:2px solid #47846c}.paper{background:#fffcf5;padding:20px 36px 27px;border:1px solid #d7ded7;border-radius:20px;box-shadow:0 5px 16px #34576108;margin:20px 0;position:relative}.paper>.row{display:grid;grid-template-columns:1fr auto 1fr;gap:4px}.clock{display:flex;align-items:center;gap:6px;color:#286353;font:600 18px system-ui;font-variant-numeric:tabular-nums}.art{transform:translateY(-20px)}@media(max-width:420px){.paper>.row small{font-size:12px}.clock{font-size:16px}.paper h1{font-size:6.6vw}}h1{font:normal 34px Georgia;margin:4px 0 14px}h2{font:600 20px system-ui;margin:0 0 5px}p{margin:4px 0 12px}.pass{font:20px/1.67 Georgia,serif;margin:0}.line{display:block}.phrase{font:inherit;line-height:1.2;padding:0;border-radius:4px;box-shadow:0 0 0 2px var(--c);background:var(--c);text-decoration:underline;text-underline-offset:3px}.q{display:flex;align-items:center;gap:14px;padding:13px 17px;background:#ffffffd9;border:1px solid #c7d8da;border-radius:13px;text-align:left;width:100%;margin:9px 0;min-height:61px}.q:hover{border-color:#638d81}.num{background:#eaf2f2;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:14px;flex:none}.slot{margin-left:auto;color:#536d71;padding:5px 12px;min-width:190px;text-align:center;border:1px dashed #a1b9bc;border-radius:8px;font-size:14px}.active{border-color:#377b68;background:#f5fffa;box-shadow:0 0 0 1px #377b68}.filled{background:#e2edeb;border:1px solid transparent;color:#224f49}footer{margin-top:18px}.cta{background:#286353;color:white;padding:12px 22px;border-radius:11px;font-weight:600}.cta:disabled{background:#c9dbdc;color:#4b6267;cursor:default}.good{background:#e6f5ea;border-color:#80b59a}.bad{background:#fff3ef;border-color:#d8aaa1}.tag{font-size:13px;font-weight:bold;color:#823f34}.good .tag{color:#226244}details{padding:10px 15px}summary{cursor:pointer;font-weight:600}summary:after{content:'+'}details[open] summary:after{content:'−'}details p{font-size:15px;margin-top:10px}#notes{margin-top:32px;border-top:1px solid #c3d6da;color:#465f65;font-size:14px}.art{position:absolute;right:34px;top:42px;width:100px}svg{vertical-align:middle}mark{background:#e0efdf;color:inherit}#score{font-weight:700} @media(max-width:920px){.line{display:inline}.paper{padding:20px}.pass{font-size:19px}.art{width:68px}}@media(max-width:640px){header{align-items:start;flex-direction:column}.art{display:none}h1{font-size:28px}.q{flex-wrap:wrap;gap:8px;font-size:15px}.q .prompt{width:calc(100% - 40px)}.slot{margin-left:38px;flex:1}.steps{gap:13px}.pass{font-size:18px}.paper{margin:14px 0}.cta{padding:12px}.phrase{white-space:normal}}
 </style>
-<main><header><b>Reading Core</b><div class="steps" id="steps"></div></header>
-<section class="paper"><div class="row"><small>Passage 1 of 1</small><div class="clock" role="timer" aria-label="Elapsed time"><svg width="20" height="24" viewBox="0 0 24 26" fill="none" stroke="#769391" stroke-width="1.8"><circle cx="12" cy="15" r="9"/><path d="M12 6V2M8 2h8M12 15l4-4M19 8l2-2"/></svg><span id="elapsed">00:00</span></div></div>
+<main><header><a href="./" style="color:inherit">← Library</a><b>Level 1 · Demo</b><div class="steps" id="steps"></div></header>
+<section class="paper"><div class="row"><small>Passage 1 of 1</small><div class="clock" role="timer" aria-label="Practice timer"><svg width="20" height="24" viewBox="0 0 24 26" fill="none" stroke="#769391" stroke-width="1.8"><circle cx="12" cy="15" r="9"/><path d="M12 6V2M8 2h8M12 15l4-4M19 8l2-2"/></svg><span id="elapsed">00:00</span></div></div>
 <svg class="art" viewBox="0 0 110 80" fill="none" stroke="#618471" stroke-width="2" stroke-linecap="round"><path fill="#e2ecdf" d="M20 32q1 35 30 35t30-35Z"/><ellipse cx="50" cy="32" rx="30" ry="6" fill="#f7eddb"/><ellipse cx="50" cy="34" rx="24" ry="3" fill="#c7955a" stroke="none"/><path d="M80 34q21-7 13 10-3 7-18 8M13 66q38 15 77 0M44 21Q36 16 44 9M57 22Q49 15 58 5"/></svg>
 <h1>Tea - By the roadside</h1><p id="pass" class="pass"></p></section>
 <section id="task"></section><footer id="foot"></footer><details hidden id="notes"><summary>Teacher notes</summary><p>Source: Building Summary Drill, exercise 01, Tea, page 2. This adaptation keeps the original situation. The time of day and limited refreshments provide extra detail. The three questions connect who visits, what they exchange and how regularly they meet.</p><p>Five lines at the desktop reference width. Smaller screens reflow for readability. The timer counts up until you choose a heading. Try again resets it. It sends no data and resets on reload.</p></details></main>
@@ -21,17 +21,22 @@ opts=[
 ['Tea stalls as meeting places for a single social group','False','“A single social group” conflicts with “people from different backgrounds”. The heading narrows the visitors to just one group.'],
 ['Tea stalls as meeting places that build lasting friendships','Not Given','Sharing news and experiences could lead to friendship. The passage never tells us whether friendships develop or how long they last.']];
 let picks,active,stage,chosen,order;
-let started, interval;
+const params=new URLSearchParams(location.search),mode=Number(params.get('mode'))||0,
+limit=mode?Math.min(3600,Math.max(1,Number(params.get('seconds'))||60)):0,
+guest=sessionStorage.getItem('speed.guest.v1');
+let started,interval,spent,expired,saved;
+const clock=document.querySelector('.clock');
+clock.style.cssText='padding:4px 10px;border-radius:20px;color:#183738;background:'+(['#dcecd9','#dceefe','#ece1f8','#ffedc1','#ffdbd7'][Number(params.get('colour'))]||'#dcecd9');
 function tick(){
-  const seconds=Math.floor((performance.now()-started)/1000);
-  el('elapsed').textContent=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+ spent=Math.floor((performance.now()-started)/1000);
+ const sec=limit?Math.max(0,limit-spent):spent;
+ el('elapsed').textContent=!limit&&params.has('mode')?'Untimed':[Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':');
+ if(limit&&spent>=limit&&stage!==2){expired=true;spent=limit;complete()}
 }
 function start(){
-  clearInterval(interval);
-  started=performance.now();
-  tick();
-  interval=setInterval(tick,250);
-picks=[-1,-1,-1];active=-1;stage=0;chosen=-1;order=[0,1,2];for(let i=2;i;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}draw()}
+ expired=false;saved=false;clearInterval(interval);
+ started=performance.now();
+ picks=[-1,-1,-1];active=-1;stage=0;chosen=-1;order=[0,1,2];for(let i=2;i;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}tick();interval=setInterval(tick,250);draw()}
 function draw(){el('notes').hidden=stage!==2;
 el('steps').innerHTML=['1  Find details','2  Match heading','3  Review'].map((s,i)=>'<span class="'+(stage===i?'current':'')+'">'+s+'</span>').join('');
 el('pass').innerHTML=lines.map(l=>'<span class="line">'+l.replace(/\[(\d)\]/g,(_,k)=>{let i=+k,t=phrases[i];return stage===2?'<mark>'+t+'</mark>':stage===0&&active>=0&&!picks.includes(i)?'<button class="phrase" style="--c:'+colors[i]+'" onclick="assign('+i+')">'+t+'</button>':t})+'</span>').join(' ');
@@ -44,12 +49,32 @@ foot='<small>'+count+' of 3 selected</small><button class="cta" '+(count<3?'disa
 body='<h2>Which heading best captures the main idea?</h2><p class="hint">Think about the three details together. Choosing a heading finishes this exercise.</p>'+order.map((id,i)=>'<button class="q" onclick="finish('+id+')"><span class="num">'+'ABC'[i]+'</span><span class="prompt">'+opts[id][0]+'</span></button>').join('');
 foot='<button onclick="go(0)">← Back to details</button><small>Choose one heading</small>';
 }else{
-body='<div class="row"><h2>Review your answers</h2><span id="score">'+score+' / 4 correct</span></div><p>People from varied backgrounds meet regularly at tea stalls to talk and share news.</p><h2>Heading choices</h2>'+order.map((id,i)=>'<details class="q '+(id===0?'good':'bad')+'" style="display:block"><summary><span><span class="tag">'+'ABC'[i]+' · '+opts[id][1]+(id===chosen?' · Your choice':'')+'</span><br>'+opts[id][0]+'</span></summary><p>'+opts[id][2]+'</p></details>').join('')+'<h2>Three details</h2>'+questions.map((q,i)=>'<details style="display:block" class="q '+(picks[i]===i?'good':'bad')+'"><summary><span><span class="tag">'+(i+1)+' · '+(picks[i]===i?'Correct':'Your choice: '+phrases[picks[i]])+'</span><br>'+q+'<br>Answer: '+phrases[i]+'</span></summary><p>'+why[i]+'</p></details>').join('');
+body='<div class="row"><h2>Review your answers</h2><span id="score">'+score+' / 4 correct</span></div><p>People from varied backgrounds meet regularly at tea stalls to talk and share news.</p><h2>Heading choices</h2>'+order.map((id,i)=>'<details class="q '+(id===0?'good':'bad')+'" style="display:block"><summary><span><span class="tag">'+'ABC'[i]+' · '+opts[id][1]+(id===chosen?' · Your choice':'')+'</span><br>'+opts[id][0]+'</span></summary><p>'+opts[id][2]+'</p></details>').join('')+'<h2>Three details</h2>'+questions.map((q,i)=>'<details style="display:block" class="q '+(picks[i]===i?'good':'bad')+'"><summary><span><span class="tag">'+(i+1)+' · '+(picks[i]===i?'Correct':'Your choice: '+(phrases[picks[i]]||'Unanswered'))+'</span><br>'+q+'<br>Answer: '+phrases[i]+'</span></summary><p>'+why[i]+'</p></details>').join('');
 foot='<button onclick="document.querySelectorAll(\'#task details\').forEach(d=>d.open=true)">Explain all answers</button><button class="cta" onclick="start();scrollTo(0,0)">Try again ↻</button>'}
-el('task').innerHTML=body;el('foot').innerHTML=foot}
-function ask(i){active=i;picks[i]=-1;draw();document.querySelector('.phrase')?.focus({preventScroll:true})}
-function assign(i){if(active<0||picks.includes(i))return;picks[active]=i;active=picks.indexOf(-1);draw();(document.querySelector('.phrase')||document.querySelector('.cta')).focus({preventScroll:true})}
+if(stage===2)body='<p role="status">'+(expired?'Time is up. ':'')+(chosen===-1?'Heading unanswered. ':'')+spent+' seconds · '+(saved?'Saved in this browser':'Practice only')+'</p>'+body;
+if(stage===1&&mode===2){
+ body=body.replace('Choosing a heading finishes this exercise.','You can change your answer until you finish the set.');
+ foot+='<button class="cta" onclick="submitSet()" '+(chosen<0?'disabled':'')+'>Finish set</button>'
+}
+el('task').innerHTML=body;
+if(stage===1&&mode===2&&chosen>=0)el('task').querySelectorAll('.q')[order.indexOf(chosen)].classList.add('active');el('foot').innerHTML=foot}
+function ask(i){tick();if(stage===2)return;active=i;picks[i]=-1;draw();document.querySelector('.phrase')?.focus({preventScroll:true})}
+function assign(i){tick();if(stage===2)return;if(active<0||picks.includes(i))return;picks[active]=i;active=picks.indexOf(-1);draw();(document.querySelector('.phrase')||document.querySelector('.cta')).focus({preventScroll:true})}
 function go(n){stage=n;active=-1;draw();scrollTo(0,0)}
-function finish(id){clearInterval(interval);tick();chosen=id;go(2)}
+function finish(id){tick();if(stage===2)return;chosen=id;if(mode===2)draw();else complete()}
+function submitSet(){tick();if(stage!==2)complete()}
+function complete(){
+ clearInterval(interval);
+ if(guest&&guest===sessionStorage.getItem('speed.guest.v1')){
+  try{
+   const key='speed.'+JSON.parse(guest).id;
+   const results=JSON.parse(localStorage.getItem(key)||'[]');
+   results.push({date:Date.now(),score:picks.filter((v,i)=>v===i).length+Number(chosen===0),time:spent,mode:['Untimed','Per passage','Whole set'][mode]||'Practice'});
+   localStorage.setItem(key,JSON.stringify(results));saved=true
+  }catch{}
+ }
+ go(2);
+}
+window.onpageshow=e=>{if(e.persisted&&guest!==sessionStorage.getItem('speed.guest.v1'))location.replace('./')};
 start()
 </script></html>
