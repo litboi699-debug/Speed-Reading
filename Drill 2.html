@@ -1,0 +1,796 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speed Reading · Drill 2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233e42;background:#eaf3f7;font:16px/1.45 system-ui,sans-serif}main{width:min(880px,94%);margin:auto;padding:24px 0 60px}header,.row,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:16px;border-bottom:1px solid #c3d6da}b{font-weight:650}header b{font: bold 23px Georgia}small,.hint{color:#49646b;font-size:14px}button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:focus-visible,summary:focus-visible{outline:3px solid #23668a;outline-offset:3px}.steps{display:flex;gap:16px;font-size:14px;color:#52676b}.current{color:#205e50;font-weight:700;border-bottom:2px solid #47846c}.paper{background:#fffcf5;padding:20px 36px 27px;border:1px solid #d7ded7;border-radius:20px;box-shadow:0 5px 16px #34576108;margin:20px 0;position:relative}.paper>.row{display:grid;grid-template-columns:1fr auto 1fr;gap:4px}.clock{display:flex;align-items:center;gap:6px;color:#286353;font:600 18px system-ui;font-variant-numeric:tabular-nums}.art{transform:translateY(-20px)}@media(max-width:420px){.paper>.row small{font-size:12px}.clock{font-size:16px}.paper h1{font-size:6.6vw}}h1{font:normal 34px Georgia;margin:4px 0 14px}h2{font:600 20px system-ui;margin:0 0 5px}p{margin:4px 0 12px}.pass{font:20px/1.67 Georgia,serif;margin:0}.line{display:block}.phrase{font:inherit;line-height:1.2;padding:0;border-radius:4px;box-shadow:0 0 0 2px var(--c);background:var(--c);text-decoration:underline;text-underline-offset:3px}.q{display:flex;align-items:center;gap:14px;padding:13px 17px;background:#ffffffd9;border:1px solid #c7d8da;border-radius:13px;text-align:left;width:100%;margin:9px 0;min-height:61px}.q:hover{border-color:#638d81}.num{background:#eaf2f2;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:14px;flex:none}.slot{margin-left:auto;color:#536d71;padding:5px 12px;min-width:190px;text-align:center;border:1px dashed #a1b9bc;border-radius:8px;font-size:14px}.active{border-color:#377b68;background:#f5fffa;box-shadow:0 0 0 1px #377b68}.filled{background:#e2edeb;border:1px solid transparent;color:#224f49}footer{margin-top:18px}.cta{background:#286353;color:white;padding:12px 22px;border-radius:11px;font-weight:600}.cta:disabled{background:#c9dbdc;color:#4b6267;cursor:default}.good{background:#e6f5ea;border-color:#80b59a}.bad{background:#fff3ef;border-color:#d8aaa1}.tag{font-size:13px;font-weight:bold;color:#823f34}.good .tag{color:#226244}details{padding:10px 15px}summary{cursor:pointer;font-weight:600}summary:after{content:'+'}details[open] summary:after{content:'−'}details p{font-size:15px;margin-top:10px}#notes{margin-top:32px;border-top:1px solid #c3d6da;color:#465f65;font-size:14px}.art{position:absolute;right:34px;top:42px;width:100px}svg{vertical-align:middle}mark{background:#e0efdf;color:inherit}#score{font-weight:700} @media(max-width:920px){.line{display:inline}.paper{padding:20px}.pass{font-size:19px}.art{width:68px}}@media(max-width:640px){header{align-items:start;flex-direction:column}.art{display:none}h1{font-size:28px}.q{flex-wrap:wrap;gap:8px;font-size:15px}.q .prompt{width:calc(100% - 40px)}.slot{margin-left:38px;flex:1}.steps{gap:13px}.pass{font-size:18px}.paper{margin:14px 0}.cta{padding:12px}.phrase{white-space:normal}}
+.pass{max-width:62ch}.phrase{display:inline;white-space:normal}details.q{display:block}footer{flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.grid button{margin:0}.art{pointer-events:none}button:disabled{cursor:default}.paper[hidden]{display:none}
+.attempt-actions,.passage-nav{display:flex;gap:8px;flex-wrap:wrap}.attempt-actions{margin-top:14px;justify-content:flex-end}.attempt-actions button,.passage-nav button{min-height:42px;border:1px solid #a1b9bc;border-radius:9px;padding:8px 12px;background:#f8fcfc}.passage-nav{margin-top:18px}.passage-nav button{min-width:42px;font-weight:650}.passage-nav .answered{background:#e2edeb}.passage-nav [aria-current]{outline:2px solid #286353;outline-offset:2px}.passage-nav .good{background:#d4efdf;border-color:#6b9e83;color:#164b32}.passage-nav .bad{background:#fbe1dc;border-color:#c1847a;color:#782b22}#status{margin:10px 0 0;color:#704135}
+</style>
+<main><header><a href="./" style="color:inherit">← Library</a><b>Level 1 · Drill 2</b><div class="steps" id="steps"></div></header>
+<div id="attempt-actions" class="attempt-actions"></div><p id="status" role="status" hidden></p>
+<section class="paper" id="reading-paper"><div class="row"><small>Passage 1 of 15</small><div class="clock" role="timer" aria-label="Practice timer"><svg width="20" height="24" viewBox="0 0 24 26" fill="none" stroke="#769391" stroke-width="1.8"><circle cx="12" cy="15" r="9"/><path d="M12 6V2M8 2h8M12 15l4-4M19 8l2-2"/></svg><span id="elapsed">00:00</span></div></div>
+<h1></h1><p id="pass" class="pass"></p></section>
+<section id="task"></section><footer id="foot"></footer><nav id="passage-nav" class="passage-nav" aria-label="Passage numbers"></nav></main>
+<script>
+const el=id=>document.getElementById(id),colors=['#ffe5ad','#dce2ff','#c9ebe5'];
+const bank=[
+  {
+    "t": "The Doel: Bangladesh’s national bird",
+    "p": "Although the Doel is widely recognised as the national bird of Bangladesh, its ability to adapt to different surroundings is perhaps less appreciated. The species is frequently observed in [1], as well as wooded areas. Male birds become particularly active during the [0], producing a considerable variety of sounds. These vocal signals are not solely intended to attract potential partners. They also perform an important function in [2] against intruders.",
+    "a": [
+      "breeding season",
+      "residential neighbourhoods",
+      "defending territory"
+    ],
+    "q": [
+      "When does the male become particularly active?",
+      "Where can the bird be found near human settlements?",
+      "What additional purpose does its singing serve?"
+    ],
+    "w": [
+      "Male birds become particularly active during the breeding season, producing a considerable variety of sounds.",
+      "The species is frequently observed in residential neighbourhoods, as well as wooded areas.",
+      "They also perform an important function in defending territory against intruders."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The use of vocal communication to protect an occupied area.",
+        "Supported",
+        "vocal signals → vocal communication; defending territory → protecting an occupied area. The purpose is preserved."
+      ],
+      [
+        "The dependence of the species on undisturbed woodland.",
+        "Not supported",
+        "the bird also inhabits residential neighbourhoods, rather than being restricted to woodland."
+      ],
+      [
+        "The influence of urban noise on the bird’s singing ability.",
+        "Not Given",
+        "the effect of urban noise on singing is not discussed."
+      ]
+    ]
+  },
+  {
+    "t": "The survival of the Royal Bengal tiger",
+    "p": "The mangrove environment of the Sundarbans presents considerable challenges to large terrestrial predators. The Royal Bengal tiger, however, has developed the ability to [1] in search of suitable hunting grounds. Although the forest provides cover, the survival of the tiger largely depends on the availability of [0]. Even extensive areas of forest may become unsuitable for these predators following a [2]. Conservation efforts must therefore extend beyond the protection of vegetation.",
+    "a": [
+      "spotted deer and wild boar",
+      "swim across rivers",
+      "decline in prey populations"
+    ],
+    "q": [
+      "Which animals provide much of the tiger’s food?",
+      "How does the tiger reach separated hunting grounds?",
+      "What could make an otherwise intact forest unsuitable?"
+    ],
+    "w": [
+      "Although the forest provides cover, the survival of the tiger largely depends on the availability of spotted deer and wild boar.",
+      "The Royal Bengal tiger, however, has developed the ability to swim across rivers in search of suitable hunting grounds.",
+      "Even extensive areas of forest may become unsuitable for these predators following a decline in prey populations."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The potential threat posed by a reduction in available prey.",
+        "Supported",
+        "decline → reduction; deer and wild boar → prey (category). The possible loss of suitable habitat is a potential threat."
+      ],
+      [
+        "The declining ability of tigers to move between forest islands.",
+        "Not Given",
+        "a decline in swimming ability is not mentioned."
+      ],
+      [
+        "The competition between different predators for limited food resources.",
+        "Not Given",
+        "competition between predators is not discussed."
+      ]
+    ]
+  },
+  {
+    "t": "The migratory journey of the Hilsa",
+    "p": "The life cycle of many Hilsa populations involves movement between marine and freshwater environments. Having spent a considerable period developing in the sea, mature fish travel upstream [1]. This movement is particularly prevalent during the [2], when the volume of water flowing through rivers increases. However, dams and [0] can restrict access to suitable breeding grounds. The protection of migratory routes is therefore an important component of efforts to sustain the Hilsa population.",
+    "a": [
+      "obstructive fishing nets",
+      "to reproduce",
+      "monsoon months"
+    ],
+    "q": [
+      "What can interfere with the movement of the fish?",
+      "Why do mature fish travel upstream?",
+      "When is their migration particularly common?"
+    ],
+    "w": [
+      "However, dams and obstructive fishing nets can restrict access to suitable breeding grounds.",
+      "Having spent a considerable period developing in the sea, mature fish travel upstream to reproduce.",
+      "This movement is particularly prevalent during the monsoon months, when the volume of water flowing through rivers increases."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "Obstacles that may prevent fish from reaching reproductive habitats.",
+        "Supported",
+        "dams and obstructive nets → obstacles (category); breeding grounds → reproductive habitats; restrict access → may prevent fish from reaching."
+      ],
+      [
+        "The tendency of mature fish to remain exclusively in marine environments.",
+        "Contradiction",
+        "mature fish in the populations described migrate into rivers rather than remaining exclusively at sea."
+      ],
+      [
+        "The effect of water temperature on the size of newly hatched fish.",
+        "Not Given",
+        "the relationship between water temperature and the size of young fish is absent."
+      ]
+    ]
+  },
+  {
+    "t": "The freshwater dolphins of Bangladesh",
+    "p": "The Ganges river dolphin inhabits freshwater environments where suspended particles can considerably reduce underwater visibility. Unlike many aquatic animals, the species possesses [0]. To compensate for this limitation, it relies on a sensory process known as [2]. Sounds produced by the dolphin are reflected by surrounding objects, enabling it to [1] even in muddy water. This remarkable ability illustrates how an alternative sensory mechanism can compensate for a physical limitation.",
+    "a": [
+      "extremely limited vision",
+      "locate prey",
+      "echolocation"
+    ],
+    "q": [
+      "What physical limitation does the dolphin possess?",
+      "What does the dolphin achieve through reflected sounds?",
+      "Which sensory process does it depend on?"
+    ],
+    "w": [
+      "Unlike many aquatic animals, the species possesses extremely limited vision.",
+      "Sounds produced by the dolphin are reflected by surrounding objects, enabling it to locate prey even in muddy water.",
+      "To compensate for this limitation, it relies on a sensory process known as echolocation."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The use of acoustic signals to compensate for restricted visual perception.",
+        "Supported",
+        "sounds → acoustic signals; limited vision → restricted visual perception. The compensatory relationship is preserved."
+      ],
+      [
+        "A gradual improvement in the eyesight of dolphins living in muddy rivers.",
+        "Not Given",
+        "a gradual improvement in eyesight is not described."
+      ],
+      [
+        "Differences in communication between freshwater and marine dolphins.",
+        "Not Given",
+        "the passage does not compare communication systems."
+      ]
+    ]
+  },
+  {
+    "t": "The fishing cat and its disappearing habitat",
+    "p": "Unlike most members of the cat family, the fishing cat is particularly well adapted to [1]. Its ability to hunt in shallow water enables it to obtain food that is relatively inaccessible to other terrestrial predators. However, the expansion of [2] has contributed to the disappearance of its natural habitat. Fishing cats may consequently venture closer to residential areas, increasing the possibility of [0]. The preservation of wetlands is therefore important for both wildlife conservation and human coexistence.",
+    "a": [
+      "conflict with humans",
+      "wetland environments",
+      "agricultural land"
+    ],
+    "q": [
+      "What problem may arise near residential areas?",
+      "What type of environment is the fishing cat adapted to?",
+      "What has expanded at the expense of its natural habitat?"
+    ],
+    "w": [
+      "Fishing cats may consequently venture closer to residential areas, increasing the possibility of conflict with humans.",
+      "Unlike most members of the cat family, the fishing cat is particularly well adapted to wetland environments.",
+      "However, the expansion of agricultural land has contributed to the disappearance of its natural habitat."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "A potential increase in human–animal confrontation following habitat loss.",
+        "Supported",
+        "conflict → confrontation; disappearance of natural habitat → habitat loss. The potential effect is preserved."
+      ],
+      [
+        "The growing availability of suitable habitats following agricultural expansion.",
+        "Contradiction",
+        "agricultural expansion reduces rather than increases suitable habitats."
+      ],
+      [
+        "The effectiveness of artificial ponds in restoring fishing cat populations.",
+        "Not Given",
+        "the effectiveness of artificial ponds is not discussed."
+      ]
+    ]
+  },
+  {
+    "t": "The nesting behaviour of the weaverbird (Babui)",
+    "p": "The hanging nests of the Baya weaver are among the most intricate structures produced by birds in Bangladesh. Male weaverbirds construct these nests by weaving together [2] collected from surrounding areas. Interestingly, the initial structure remains incomplete until it has been examined by a [0]. If the female accepts the structure, the male proceeds with the remaining stages of construction. Nest building therefore plays a significant role in [1], rather than serving solely as a means of providing shelter.",
+    "a": [
+      "potential female partner",
+      "mate selection",
+      "strips of vegetation"
+    ],
+    "q": [
+      "Who examines the unfinished nest?",
+      "What reproductive function does nest building serve?",
+      "What material is used to construct the nest?"
+    ],
+    "w": [
+      "Interestingly, the initial structure remains incomplete until it has been examined by a potential female partner.",
+      "Nest building therefore plays a significant role in mate selection, rather than serving solely as a means of providing shelter.",
+      "Male weaverbirds construct these nests by weaving together strips of vegetation collected from surrounding areas."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The dependence of the final construction stage on acceptance by a potential mate.",
+        "Supported",
+        "remaining stages → final construction stage; female partner → potential mate; if accepted → conditional dependency."
+      ],
+      [
+        "The influence of previous breeding experience on nest quality.",
+        "Not Given",
+        "previous breeding experience is not mentioned."
+      ],
+      [
+        "The completion of the nest before inspection by a potential partner.",
+        "Contradiction",
+        "inspection occurs before completion, not after it."
+      ]
+    ]
+  },
+  {
+    "t": "The ecological importance of fruit bats",
+    "p": "Fruit bats are sometimes regarded as a nuisance because of their tendency to feed on [1]. From an ecological perspective, however, these mammals perform a significant function that is frequently overlooked. By carrying fruit over considerable distances, they contribute to [2] beyond the areas occupied by parent trees. This process allows vegetation to become established in previously unoccupied locations. A substantial decline in fruit bat populations could therefore diminish the natural capacity for [0].",
+    "a": [
+      "forest regeneration",
+      "commercially cultivated fruits",
+      "seed dispersal"
+    ],
+    "q": [
+      "What natural process might suffer if bat populations decline?",
+      "What do fruit bats consume that concerns farmers?",
+      "What process allows plants to spread to new locations?"
+    ],
+    "w": [
+      "A substantial decline in fruit bat populations could therefore diminish the natural capacity for forest regeneration.",
+      "Fruit bats are sometimes regarded as a nuisance because of their tendency to feed on commercially cultivated fruits.",
+      "By carrying fruit over considerable distances, they contribute to seed dispersal beyond the areas occupied by parent trees."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The establishment of plants beyond their original growing locations.",
+        "Supported",
+        "vegetation → plants; areas beyond parent trees → locations beyond their original growing sites. The effect of seed dispersal is preserved."
+      ],
+      [
+        "The deliberate removal of seeds by bats to improve the quality of fruit.",
+        "Not Given",
+        "an intention to improve fruit quality is not stated."
+      ],
+      [
+        "The restriction of plant distribution as a result of fruit bat activity.",
+        "Contradiction",
+        "fruit bats facilitate rather than restrict the spread of vegetation."
+      ]
+    ]
+  },
+  {
+    "t": "The remarkable adaptation of mudskippers",
+    "p": "The ability to [1] distinguishes mudskippers from most other fish. Commonly found in coastal mudflats, these creatures possess several characteristics that enable them to exploit terrestrial environments. Their unusually strong [0] allow them to move across exposed surfaces with considerable flexibility. They can also obtain oxygen through their skin, provided that they maintain [2]. These adaptations enable mudskippers to occupy habitats that are inaccessible to many other aquatic species.",
+    "a": [
+      "pectoral fins",
+      "survive outside water",
+      "sufficient skin moisture"
+    ],
+    "q": [
+      "Which body parts enable movement across exposed ground?",
+      "What unusual ability distinguishes mudskippers from most fish?",
+      "What condition is necessary for breathing through their skin?"
+    ],
+    "w": [
+      "Their unusually strong pectoral fins allow them to move across exposed surfaces with considerable flexibility.",
+      "The ability to survive outside water distinguishes mudskippers from most other fish.",
+      "They can also obtain oxygen through their skin, provided that they maintain sufficient skin moisture."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The dependence of a respiratory mechanism on adequate surface moisture.",
+        "Supported",
+        "obtaining oxygen → respiratory mechanism; sufficient → adequate; skin moisture → surface moisture; provided that → dependence."
+      ],
+      [
+        "The inability of the species to move across exposed land.",
+        "Contradiction",
+        "the passage explicitly states that mudskippers can move across exposed surfaces."
+      ],
+      [
+        "The influence of environmental temperature on the development of its fins.",
+        "Not Given",
+        "temperature is not linked to fin development."
+      ]
+    ]
+  },
+  {
+    "t": "Jute — the golden fibre of Bengal",
+    "p": "For generations, jute has been an important agricultural resource in Bangladesh, particularly in the production of [1]. Unlike synthetic fibres, jute is obtained directly from the stems of a plant. Following harvesting, the stems are submerged in water through a process known as [0], which facilitates the separation of fibres from surrounding plant tissue. The quality of the resulting material depends considerably on [2] during this stage. Improvements in processing techniques could therefore enhance the commercial value of this traditional crop.",
+    "a": [
+      "retting",
+      "packaging materials",
+      "suitable water conditions"
+    ],
+    "q": [
+      "Which process facilitates the extraction of fibres?",
+      "What type of products are commonly manufactured from jute?",
+      "What factor influences the quality of the extracted fibres?"
+    ],
+    "w": [
+      "Following harvesting, the stems are submerged in water through a process known as retting, which facilitates the separation of fibres from surrounding plant tissue.",
+      "For generations, jute has been an important agricultural resource in Bangladesh, particularly in the production of packaging materials.",
+      "The quality of the resulting material depends considerably on suitable water conditions during this stage."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The influence of processing conditions on the standard of the final material.",
+        "Supported",
+        "quality → standard; extracted fibre → final material; water conditions during retting → processing conditions (category)."
+      ],
+      [
+        "The extraction of natural fibres without exposure to water.",
+        "Contradiction",
+        "the described extraction method requires submerging the stems in water."
+      ],
+      [
+        "The financial advantages of jute cultivation over other crops.",
+        "Not Given",
+        "financial advantages over other crops are not compared."
+      ]
+    ]
+  },
+  {
+    "t": "The versatile bamboo plant",
+    "p": "Although bamboo is frequently associated with traditional rural construction, its potential as a renewable building material is considerable. One of its principal advantages over many timber-producing trees is its [1]. Its relatively lightweight structure also makes transportation and construction less demanding. Untreated bamboo, however, remains vulnerable to [0], which can significantly reduce its durability. Appropriate [2] are therefore essential if the material is to be used in long-lasting structures.",
+    "a": [
+      "insect attacks",
+      "rapid growth",
+      "preservation techniques"
+    ],
+    "q": [
+      "What can significantly reduce the durability of bamboo?",
+      "What characteristic makes bamboo a readily renewable resource?",
+      "What is required to extend its useful life?"
+    ],
+    "w": [
+      "Untreated bamboo, however, remains vulnerable to insect attacks, which can significantly reduce its durability.",
+      "One of its principal advantages over many timber-producing trees is its rapid growth.",
+      "Appropriate preservation techniques are therefore essential if the material is to be used in long-lasting structures."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The need for protective treatment to improve the longevity of a construction material.",
+        "Supported",
+        "preservation techniques → protective treatment; durability → longevity; bamboo → construction material (category)."
+      ],
+      [
+        "The superior resistance of untreated bamboo to biological damage.",
+        "Not supported",
+        "untreated bamboo is described as vulnerable to insect damage; no superior resistance is established."
+      ],
+      [
+        "The comparative cost of bamboo and conventional building materials.",
+        "Not Given",
+        "costs of different building materials are not compared."
+      ]
+    ]
+  },
+  {
+    "t": "The medicinal properties of the neem tree",
+    "p": "The neem tree has occupied a significant position in [2] across South Asia for centuries. Different parts of the plant, particularly its leaves and bark, have historically been used in preparations for various health conditions. Laboratory investigations have identified [0] that may possess useful medicinal properties. However, promising laboratory findings do not necessarily demonstrate effectiveness in the human body. Further [1] is required before many of these potential benefits can be considered scientifically established.",
+    "a": [
+      "biologically active compounds",
+      "clinical research",
+      "traditional medicine"
+    ],
+    "q": [
+      "What has been identified through laboratory investigations?",
+      "What further investigation is necessary?",
+      "In which field has neem historically been important?"
+    ],
+    "w": [
+      "Laboratory investigations have identified biologically active compounds that may possess useful medicinal properties.",
+      "Further clinical research is required before many of these potential benefits can be considered scientifically established.",
+      "The neem tree has occupied a significant position in traditional medicine across South Asia for centuries."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The need for human-based investigations to confirm proposed therapeutic benefits.",
+        "Supported",
+        "clinical research → human-based investigations; medicinal properties → therapeutic benefits; potential → proposed."
+      ],
+      [
+        "The establishment of medicinal effectiveness solely through laboratory experiments.",
+        "Contradiction",
+        "the passage states that laboratory findings alone do not establish effectiveness in humans."
+      ],
+      [
+        "The superiority of neem-based treatments over manufactured medicines.",
+        "Not Given",
+        "superiority over manufactured medicines is not established or compared."
+      ]
+    ]
+  },
+  {
+    "t": "The date palm and its economic significance",
+    "p": "In rural Bangladesh, the economic significance of the date palm extends beyond the production of fruit. During the [1], skilled workers collect liquid from the upper portion of the tree. This natural substance, commonly referred to as sap, is subsequently concentrated through [0] to produce jaggery. The collection and processing of sap generate [2] in communities where agricultural opportunities may vary throughout the year. The date palm thus supports a traditional industry that combines natural resources with specialised local knowledge.",
+    "a": [
+      "prolonged heating",
+      "winter months",
+      "seasonal employment"
+    ],
+    "q": [
+      "How is the collected liquid concentrated?",
+      "When does the collection process take place?",
+      "What economic benefit does this activity generate?"
+    ],
+    "w": [
+      "This natural substance, commonly referred to as sap, is subsequently concentrated through prolonged heating to produce jaggery.",
+      "During the winter months, skilled workers collect liquid from the upper portion of the tree.",
+      "The collection and processing of sap generate seasonal employment in communities where agricultural opportunities may vary throughout the year."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The provision of temporary livelihood opportunities through the processing of a natural resource.",
+        "Supported",
+        "seasonal employment → temporary livelihood opportunities; sap → natural resource (category). The economic effect is preserved."
+      ],
+      [
+        "The availability of year-round work through the collection of palm sap.",
+        "Scope mismatch",
+        "the passage describes seasonal employment, not year-round work."
+      ],
+      [
+        "The increasing demand for traditional sweeteners in international markets.",
+        "Not Given",
+        "international demand for sweeteners is not discussed."
+      ]
+    ]
+  },
+  {
+    "t": "How the Sundari tree responds to saline environments",
+    "p": "Despite being a characteristic species of the Sundarbans, the Sundari tree is not equally successful throughout the mangrove forest. It is particularly abundant in areas characterised by [1]. Research suggests that the tree exhibits variations in its [0] in response to differences in environmental conditions. Nevertheless, its ability to withstand increasingly saline surroundings appears to be limited. A continued rise in [2] could therefore diminish the dominance of this species within the forest.",
+    "a": [
+      "leaf structure",
+      "low salinity",
+      "salt concentration"
+    ],
+    "q": [
+      "Which physical characteristic varies with environmental conditions?",
+      "Under what conditions is the species particularly abundant?",
+      "What environmental change could threaten its dominance?"
+    ],
+    "w": [
+      "Research suggests that the tree exhibits variations in its leaf structure in response to differences in environmental conditions.",
+      "It is particularly abundant in areas characterised by low salinity.",
+      "A continued rise in salt concentration could therefore diminish the dominance of this species within the forest."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "Variations in plant characteristics associated with differences in surrounding environmental conditions.",
+        "Supported",
+        "leaf structure → plant characteristics (category); variations in response to conditions → characteristics associated with environmental differences."
+      ],
+      [
+        "The greater abundance of Sundari trees in areas with extremely high salinity.",
+        "Contradiction",
+        "the passage identifies low salinity as the condition in which Sundari is particularly abundant."
+      ],
+      [
+        "The contribution of soil temperature to the development of tree roots.",
+        "Not Given",
+        "the relationship between soil temperature and root development is not discussed."
+      ]
+    ]
+  },
+  {
+    "t": "The potential of water hyacinth",
+    "p": "Water hyacinth is commonly regarded as an undesirable aquatic plant because of its ability to spread at an astonishing rate. Extensive growth across the water surface can lead to [1], creating detrimental conditions for aquatic organisms. However, the plant possesses a considerable capacity for [0], which has attracted the attention of environmental researchers. Under controlled conditions, this characteristic could be utilised in the treatment of polluted water. Its potential benefits therefore depend on [2] rather than unrestricted growth.",
+    "a": [
+      "nutrient absorption",
+      "reduced oxygen levels",
+      "careful management"
+    ],
+    "q": [
+      "What ability makes the plant potentially useful?",
+      "What harmful effect can excessive growth produce?",
+      "What is necessary to utilise its beneficial properties?"
+    ],
+    "w": [
+      "However, the plant possesses a considerable capacity for nutrient absorption, which has attracted the attention of environmental researchers.",
+      "Extensive growth across the water surface can lead to reduced oxygen levels, creating detrimental conditions for aquatic organisms.",
+      "Its potential benefits therefore depend on careful management rather than unrestricted growth."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The potential application of an aquatic species in the removal of unwanted substances from water.",
+        "Supported",
+        "water hyacinth → aquatic species (category); nutrient absorption → removal of excess substances in water treatment. The possibility, rather than certainty, of this use is preserved."
+      ],
+      [
+        "An improvement in oxygen availability resulting from unrestricted plant growth.",
+        "Contradiction",
+        "extensive growth can reduce oxygen availability, rather than improve it."
+      ],
+      [
+        "The commercial profitability of manufacturing products from aquatic vegetation.",
+        "Not Given",
+        "profitability of products manufactured from aquatic plants is not discussed."
+      ]
+    ]
+  },
+  {
+    "t": "The remarkable diversity of Bangladeshi rice varieties",
+    "p": "The diversity of rice varieties cultivated in Bangladesh reflects the considerable variation in agricultural environments across the country. In coastal regions, rice production is frequently constrained by [1]. Farmers in low-lying areas, by contrast, may experience substantial crop damage following temporary flooding. Agricultural researchers have developed varieties capable of tolerating such conditions, including [2]. The availability of crops adapted to specific environments can contribute to [0] in regions vulnerable to environmental change.",
+    "a": [
+      "greater food security",
+      "high soil salinity",
+      "flood-resistant rice"
+    ],
+    "q": [
+      "What agricultural benefit can environmental adaptation provide?",
+      "What condition restricts cultivation in coastal regions?",
+      "What type of crop has been developed to withstand flooding?"
+    ],
+    "w": [
+      "The availability of crops adapted to specific environments can contribute to greater food security in regions vulnerable to environmental change.",
+      "In coastal regions, rice production is frequently constrained by high soil salinity.",
+      "Agricultural researchers have developed varieties capable of tolerating such conditions, including flood-resistant rice."
+    ],
+    "prompt": "Which piece of information is given in the passage?",
+    "h": [
+      [
+        "The contribution of environmentally adapted crops to a more reliable food supply.",
+        "Supported",
+        "rice varieties → crops (category); greater food security → more reliable food supply; tolerating specific conditions → environmental adaptation."
+      ],
+      [
+        "The suitability of a single rice variety for all agricultural environments.",
+        "Not Given",
+        "the passage discusses adaptation to specific environments, but does not establish that one variety suits every environment."
+      ],
+      [
+        "The influence of consumer preferences on the development of new rice varieties.",
+        "Not Given",
+        "consumer preferences are not identified as a research motivation."
+      ]
+    ]
+  }
+];
+const params=new URLSearchParams(location.search);
+const defaultMode=[0,1,2].includes(Number(params.get('mode')))?Number(params.get('mode')):0;
+const defaultLimit=defaultMode?Math.min(3600,Math.max(1,Number(params.get('seconds'))||60)):0;
+const guest=sessionStorage.getItem('speed.guest.v1'), N=bank.length;
+let guestId;
+try{guestId=JSON.parse(guest)?.id}catch{}
+const saveKey='speed.drill2.checkpoint.v1.'+(guestId??'guest');
+const orderKey='speed.drill2.last-order.v1.'+(guestId??'guest');
+el('reading-paper').querySelector('.clock').style.cssText='padding:4px 10px;border-radius:20px;background:'+(['#dcecd9','#dceefe','#ece1f8','#ffedc1','#ffdbd7'][Number(params.get('colour'))]||'#dcecd9');
+
+let order, attempts, mode, limit, attemptId, pos, stage, active, started, elapsed, done, saved, timer;
+let priorOrder=read(orderKey);
+function read(key){
+ try{return JSON.parse(localStorage.getItem(key))}catch{return null}
+}
+function write(key,value){
+ try{
+  if(value===null)localStorage.removeItem(key);
+  else localStorage.setItem(key,JSON.stringify(value));
+  return true
+ }catch{return false}
+}
+function shuffle(items,first){
+ const result=[...items];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]]
+ }
+ if(result.length>1&&result[0]===first){
+  const j=1+Math.floor(Math.random()*(result.length-1));
+  [result[0],result[j]]=[result[j],result[0]]
+ }
+ return result
+}
+function status(message=''){
+ el('status').textContent=message;
+ el('status').hidden=!message
+}
+function landing(message=''){
+ clearInterval(timer);
+ const checkpoint=read(saveKey);
+ el('reading-paper').hidden=true;
+ for(const id of ['steps','attempt-actions','passage-nav','foot'])el(id).innerHTML='';
+ el('task').innerHTML='<section class="paper"><h1>Drill 2</h1>'+
+   (checkpoint?'<button class="cta" onclick="resume()">Resume</button> ':'')+
+   '<button class="cta" onclick="start()">Start new attempt</button></section>';
+ status(message)
+}
+function start(){
+ order=shuffle(bank.map((_,i)=>i),priorOrder?.[0]);
+ priorOrder=order;
+ write(orderKey,order);
+ attempts=order.map(()=>({shade:Math.floor(Math.random()*3),picks:[-1,-1,-1],chosen:-1,
+   order:shuffle([0,1,2]),expired:false,locked:false,ms:0}));
+ mode=defaultMode;
+ limit=defaultLimit;
+ attemptId=String(Date.now())+'-'+Math.random();
+ elapsed=0;
+ begin(0,0)
+}
+function resume(){
+ const checkpoint=read(saveKey);
+ if(!checkpoint){landing('No saved attempt is available.');return}
+ ({order,attempts,mode,limit,attemptId,elapsed}=checkpoint);
+ begin(checkpoint.pos,checkpoint.stage)
+}
+function begin(index,phase){
+ clearInterval(timer);
+ done=false;
+ saved=false;
+ started=performance.now();
+ status();
+ showPage(index,phase);
+ timer=setInterval(tick,200);
+ tick()
+}
+const score=r=>r.picks.filter((v,i)=>v===i).length+Number(r.chosen===0);
+const total=()=>attempts.reduce((s,r)=>s+score(r),0);
+function clockDelta(){
+ return stage===2?0:performance.now()-started
+}
+function recordTime(){
+ const delta=clockDelta();
+ elapsed+=delta;
+ attempts[pos].ms+=delta;
+ started=performance.now()
+}
+function tick(){
+ if(done)return false;
+ if(stage===2)return true;
+ const used=mode===1?attempts[pos].ms:elapsed;
+ const left=limit-Math.floor((used+clockDelta())/1000);
+ el('elapsed').textContent=limit?[Math.floor(Math.max(0,left)/60),Math.max(0,left)%60].map(n=>String(n).padStart(2,'0')).join(':'):'Untimed';
+ if(limit&&left<=0){
+  attempts[pos].expired=true;
+  if(mode===2)finishSet();
+  else submit();
+  return false
+ }
+ return true
+}
+function saveAndExit(){
+ if(!tick()&&done)return;
+ recordTime();
+ if(write(saveKey,{order,attempts,mode,limit,attemptId,elapsed,pos,stage}))landing('Progress saved.');
+ else status('This browser could not save your progress.')
+}
+function exit(){
+ landing()
+}
+function finishSet(confirmIncomplete=false){
+ if(done)return;
+ if(confirmIncomplete&&attempts.some(r=>r.chosen<0||r.picks.includes(-1))&&
+   !confirm('Some answers are blank. Finish the set?'))return;
+ recordTime();
+ done=true;
+ clearInterval(timer);
+ if(read(saveKey)?.attemptId===attemptId)write(saveKey,null);
+ try{
+  if(guestId&&guest===sessionStorage.getItem('speed.guest.v1')){
+   const key='speed.'+guestId, rows=read(key)||[];
+   rows.push({drill:'Drill 2',date:Date.now(),score:total(),total:N*4,time:Math.floor(elapsed/1000),mode:['Untimed','Per passage','Whole set'][mode]});
+   saved=write(key,rows)
+  }
+ }catch{}
+ showPage(pos,3)
+}
+function submit(){
+ if(done||stage===2)return;
+ recordTime();
+ attempts[pos].locked=true;
+ if(attempts.every(row=>row.locked))finishSet();
+ else showPage(pos,2)
+}
+function showPage(index,phase){
+ pos=index;
+ stage=phase;
+ active=-1;
+ draw();
+ scrollTo(0,0)
+}
+function navigate(index){
+ if(done){showPage(index,2);return}
+ if(!tick())return;
+ recordTime();
+ showPage(index,attempts[index].locked?2:0);
+ tick()
+}
+function nextUnfinished(){
+ const next=attempts.findIndex((row,index)=>index>pos&&!row.locked);
+ const previous=attempts.findIndex(row=>!row.locked);
+ if(next!==-1)navigate(next);
+ else if(previous!==-1)navigate(previous);
+ else finishSet()
+}
+function ask(index){
+ if(!tick())return;
+ active=index;
+ attempts[pos].picks[index]=-1;
+ draw();
+ document.querySelector('.phrase')?.focus()
+}
+function assign(index){
+ const row=attempts[pos];
+ if(!tick()||active<0||row.picks.includes(index))return;
+ row.picks[active]=index;
+ active=row.picks.indexOf(-1);
+ draw();
+ (document.querySelector('.phrase')||document.querySelector('.cta'))?.focus()
+}
+function chooseInformation(index){
+ if(!tick())return;
+ attempts[pos].chosen=index;
+ if(mode===2)draw();
+ else submit()
+}
+
+function draw(){
+ const d=bank[order[pos]],r=attempts[pos],count=r.picks.filter(v=>v>=0).length;
+ const task=el('task'),foot=el('foot'),paper=el('reading-paper');
+ paper.hidden=stage===3;
+ el('attempt-actions').innerHTML=done?'':'<button onclick="saveAndExit()">Save and Exit</button><button onclick="exit()">Exit without saving</button>';
+ el('passage-nav').innerHTML=attempts.map((row,index)=>{
+  const complete=row.picks.every(pick=>pick>=0)&&row.chosen>=0;
+  const status=done?(score(row)===4?'correct':'incorrect'):(complete?'answered':'unanswered');
+  const style=done?(status==='correct'?'good':'bad'):(complete?'answered':'');
+  const current=stage!==3&&pos===index?' aria-current="step"':'';
+  return `<button class="${style}"${current} aria-label="Passage ${index+1}, ${status}" onclick="navigate(${index})">${index+1}</button>`;
+ }).join('');
+ el('steps').innerHTML=['1  Find details','2  Locate information','3  Review'].map((s,i)=>'<span class="'+(Math.min(2,stage)===i?'current':'')+'">'+s+'</span>').join('');
+ if(stage===3){
+  task.innerHTML='<section class="paper"><h1>Review your answers</h1><p>Choose a passage number to review its answers.</p></section>';
+  foot.innerHTML='<a href="./" style="color:inherit">← Library</a>'+(saved?'<a href="./#history" style="color:inherit">My Performance</a>':'')+'<button class="cta" onclick="start()">Try again ↻</button>';return
+ }
+ paper.querySelector('small').textContent='Passage '+(pos+1)+' of '+N;
+ paper.querySelector('h1').textContent=d.t;
+ if(stage===2)el('elapsed').textContent=r.expired?'Time up':'Review';
+ el('pass').innerHTML=d.p.replace(/\[(\d)\]/g,(_,k)=>{
+  const i=+k;
+  if(stage===2||r.picks.includes(i))return '<mark>'+d.a[i]+'</mark>';
+  if(stage!==0||active<0)return d.a[i];
+  return `<button class="phrase" style="--c:${colors[(i+r.shade)%3]}" onclick="assign(${i})">${d.a[i]}</button>`
+ });
+ if(stage===0){
+  task.innerHTML='<h2>Find three details</h2><p class="hint">Choose a question, then select a highlighted phrase above. Select a filled answer to change it.</p>'+d.q.map((q,i)=>`<button class="q ${active===i?'active':''}" onclick="ask(${i})"><span class="num">${i+1}</span><span class="prompt">${q}</span><span class="slot ${r.picks[i]>=0?'filled':''}">${r.picks[i]>=0?d.a[r.picks[i]]+' ×':active===i?'Choose above ↑':'Select answer'}</span></button>`).join('');
+  foot.innerHTML=(pos?'<button onclick="navigate(pos-1)">← Previous</button>':'')+
+    (pos<N-1?'<button onclick="navigate(pos+1)">Next passage →</button>':'')+
+    '<button onclick="finishSet(true)">Finish set</button>'+
+    `<button class="cta" ${count<3?'disabled':''} onclick="showPage(pos,1)">Locate information →</button>`;
+ }else if(stage===1){
+  task.innerHTML='<h2>'+d.prompt+'</h2><p class="hint">'+(mode===2?'You can change your choice until you finish the set.':'Choosing an option submits this passage.')+'</p>'+r.order.map((k,i)=>`<button class="q ${r.chosen===k?'active':''}" onclick="chooseInformation(${k})"><span class="num">${'ABC'[i]}</span><span class="prompt">${d.h[k][0]}</span></button>`).join('');
+  foot.innerHTML='<button onclick="showPage(pos,0)">← Back to details</button>'+
+    (pos+1<N?'<button onclick="navigate(pos+1)">Next passage →</button>':'')+
+    '<button class="cta" onclick="finishSet(true)">Finish set</button>';
+ }else{
+  const detail=(ok,label,title,why)=>`<details class="q ${ok?'good':'bad'}"><summary><span><span class="tag">${label}</span><br>${title}</span></summary><p>${why}</p></details>`;
+  task.innerHTML=`<div class="row"><h2>Review your answers</h2><b>${score(r)} / 4 correct</b></div><p>${r.expired?'Time is up. ':''}${r.chosen<0?'Information question unanswered. ':''}Select an answer to see why.</p><h2>Information choices</h2>`+r.order.map((k,i)=>detail(k===0,'ABC'[i]+' · '+d.h[k][1]+(r.chosen===k?' · Your choice':''),d.h[k][0],d.h[k][2])).join('')+'<h2>Three details</h2>'+d.q.map((q,i)=>detail(r.picks[i]===i,(i+1)+' · '+(r.picks[i]===i?'Correct':'Your choice: '+(d.a[r.picks[i]]||'Unanswered')),q+'<br>Answer: '+d.a[i],d.w[i])).join('');
+  foot.innerHTML='<button onclick="document.querySelectorAll(\'details\').forEach(d=>d.open=true)">Explain all answers</button>'+(done?'<button class="cta" onclick="showPage(pos,3)">See results →</button>':'<button class="cta" onclick="nextUnfinished()">Next passage →</button>')
+ }
+}
+
+window.onpageshow=e=>{if(e.persisted&&guest!==sessionStorage.getItem('speed.guest.v1'))location.replace('./')};
+const checkpoint=read(saveKey);
+if(checkpoint) landing();
+else start();
+</script></html>

@@ -5,7 +5,7 @@ header,nav,.row{display:flex;align-items:center;justify-content:space-between;ga
 h1,h2{font:bold clamp(36px,4.8vw,65px)/1.06 Georgia;margin:12px 0 18px;letter-spacing:-.03em}h2{font-size:34px}p{margin:8px 0 20px}small,#who{font-size:14px;color:#405c5a}#who{overflow-wrap:anywhere;max-width:190px}
 article{display:grid;grid-template-columns:46% 54%;border:1px solid #99b5a3;border-radius:20px;overflow:hidden;background:#fffbf3;box-shadow:0 12px 22px #173d4010}
 .pad{padding:clamp(24px,4vw,56px);align-self:center}.art{position:relative;overflow:hidden;min-height:400px}.art img{position:absolute;left:-6.3%;top:-20.9%;width:226%;height:131%;mask-image:linear-gradient(to right,black 83%,transparent 100%)}
-#library article{grid-template-columns:48% 52%}#library img{left:auto;right:-5.7%;top:-54.6%;width:200%;height:166%;mask-image:linear-gradient(to left,black 82%,transparent)}
+#library article+article{margin-top:20px}#library article{grid-template-columns:48% 52%}#library img{left:auto;right:-5.7%;top:-54.6%;width:200%;height:166%;mask-image:linear-gradient(to left,black 82%,transparent)}
 button,input,select{font:inherit;color:inherit;border:1px solid #9baea8;background:white;padding:12px;border-radius:10px;width:100%}button{cursor:pointer;font-weight:600}button:hover{filter:brightness(.95)}button.link{background:none;color:#14583e;border:none;width:auto;padding:5px 0;text-decoration:underline;text-underline-offset:5px}
 .primary{background:#0e5936;color:white;border:0;margin-top:20px;font-size:20px}label{display:block;font-weight:600;margin:14px 0 5px}small{display:block;margin-top:12px}.tag{font-weight:700;color:#225f43;letter-spacing:2px;font-size:14px}
 #prep article{grid-template-columns:1fr 1fr}#prep .pad+div{border-left:1px solid #c1d2c6}h3{margin:20px 0 0}.modes{display:flex}.modes button{font-size:15px;padding:10px 4px}.modes [aria-pressed=true]{background:#dcecd9;border:2px solid #175c38}.colors{display:flex;gap:14px;padding:6px}.colors button{width:36px;height:36px;border-radius:50%;border:0}.colors [aria-pressed=true]{outline:2px solid #164331;outline-offset:3px}
@@ -20,10 +20,11 @@ button,input,select{font:inherit;color:inherit;border:1px solid #9baea8;backgrou
 <button class="primary">Continue as Guest →</button>
 <small>Your Gmail is a label only. Anyone entering it in this browser can see your scores. Use a personal device. Results stay in this browser.</small><div role="alert" id="error"></div></form></article></section>
 <section hidden id="library"><h1>Reading Library</h1><p>Choose a set to begin your practice.</p>
-<article><div class="pad"><div class="tag">HEADING MATCHING</div><h1>Level 1 Drills</h1><p>15 passages · 4 questions per passage</p><p>Find three details in each passage, then choose the best heading.</p><strong>Drill 1 · 60 questions</strong>
-<button class="primary" onclick="show('prep')">Start Level 1 →</button></div><div class="art"><img alt="" src="library.webp"></div></article></section>
-<section hidden id="prep"><button class="link" onclick="show('library')">← Reading Library</button><h1>Level 1 Drills</h1><p>Drill 1 · 15 passages · 60 questions</p>
-<article><div class="pad"><h2>How to practise</h2><h3>1. Find three details</h3><p>Select a question, then click the matching phrase in the passage. Repeat for all three.</p><h3>2. Match the heading</h3><p>Choose the heading that best sums up the passage.</p><h3>3. Review your answers</h3><p>Get feedback after each passage or, with a whole-set timer, when you finish the set.</p></div>
+<article><div class="pad"><div class="tag">HEADING MATCHING</div><h2>Drill 1</h2><p>15 passages · 4 questions per passage</p><p>Find three details in each passage, then choose the best heading.</p><button class="primary" onclick="prepareDrill(1)">Start Drill 1 →</button></div><div class="art"><img alt="" src="library.webp"></div></article>
+<article><div class="pad"><div class="tag">INFORMATION LOCATING</div><h2>Drill 2</h2><p>15 passages · 4 questions per passage</p><p>Find three details in each passage, then identify which statement is supported by the text.</p>
+<button class="primary" onclick="prepareDrill(2)">Start Drill 2 →</button></div><div class="art"><img alt="" src="library.webp"></div></article></section>
+<section hidden id="prep"><button class="link" onclick="show('library')">← Reading Library</button><h1 id="drill-title">Drill 1</h1><p>15 passages · 60 questions</p>
+<article><div class="pad"><h2>How to practise</h2><h3>1. Find three details</h3><p>Select a question, then click the matching phrase in the passage. Repeat for all three.</p><h3 id="question-type">2. Match the heading</h3><p id="question-help">Choose the heading that best sums up the passage.</p><h3>3. Review your answers</h3><p>Get feedback after each passage or, with a whole-set timer, when you finish the set.</p></div>
 <div class="pad"><h2>Timer settings</h2><label>Timer mode</label><div class="modes" id="modes"><button>No timer</button><button>Per passage</button><button>Whole set</button></div>
 <form id="settings"><div id="timed"><label id="duration" for="seconds"></label><select id="seconds"></select>
 <div hidden id="manual"><label for="minutes">Custom minutes (1–60)</label><input id="minutes" type="number" min="1" max="60" step="1" value="10" required></div><small id="pace"></small>
@@ -32,11 +33,20 @@ button,input,select{font:inherit;color:inherit;border:1px solid #9baea8;backgrou
 <section hidden id="history"><button class="link" onclick="show('library')">← Reading Library</button><h1>My Performance</h1><article class="pad"><h2>Level 1 · Reading practice</h2><div id="records"></div><small>Only attempts saved in this browser are shown.</small></article></section></main>
 <script>
 const $=id=>document.getElementById(id),session='speed.guest.v1';
-let user=JSON.parse(sessionStorage.getItem(session)||'null'),mode=1,colour;
+let user=JSON.parse(sessionStorage.getItem(session)||'null'),mode=1,colour,selectedDrill=1;
 function show(id){
  if(!user)id='home';
  document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==id);
  $('nav').hidden=!user;$('who').textContent=user?.name||'';scrollTo(0,0);
+}
+function prepareDrill(number){
+ selectedDrill=number;
+ $('drill-title').textContent='Drill '+number;
+ $('question-type').textContent=number===2?'2. Locate information':'2. Match the heading';
+ $('question-help').textContent=number===2
+  ?'Choose the statement supported by the passage.'
+  :'Choose the heading that best sums up the passage.';
+ show('prep')
 }
 function leave(){sessionStorage.removeItem(session);user=null;$('login').reset();$('records').replaceChildren();show('home')}
 $('login').onsubmit=async e=>{
@@ -54,7 +64,7 @@ function historyView(){
  $('records').textContent=rows.length?'':'Complete a drill to see your results here.';
  for(const r of rows.slice().reverse()){
  const row=document.createElement('div');row.className='row';
- for(const v of [new Date(r.date).toLocaleString(),r.mode,r.time+' sec',r.score+' / '+(r.total||4)+' correct']){let span=document.createElement('span');span.textContent=v;row.append(span)}
+ for(const v of [r.drill||'Drill 1',new Date(r.date).toLocaleString(),r.mode,r.time+' sec',r.score+' / '+(r.total||4)+' correct']){let span=document.createElement('span');span.textContent=v;row.append(span)}
  $('records').append(row)}
 }
 function choose(group,i){Array.from($(group).children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
@@ -79,7 +89,7 @@ Array.from($('modes').children).forEach((b,i)=>b.onclick=()=>setMode(i));
 });
 $('colors').firstChild.click();$('seconds').onchange=$('minutes').oninput=update;setMode(1);
 $('settings').onsubmit=e=>{e.preventDefault();let sec=mode===0?0:$('seconds').value==='custom'?60*Number($('minutes').value):Number($('seconds').value);
- location.href='Drill%201.html?mode='+mode+'&seconds='+sec+'&colour='+colour};
+ location.href='Drill%20'+selectedDrill+'.html?mode='+mode+'&seconds='+sec+'&colour='+colour};
 window.onpageshow=()=>{user=JSON.parse(sessionStorage.getItem(session)||'null');show(location.hash==='#history'?'history':'library');if(user&&location.hash==='#history')historyView()};
 </script></html>
 
