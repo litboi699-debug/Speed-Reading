@@ -24,8 +24,9 @@ button,input,select{font:inherit;color:inherit;border:1px solid #9baea8;backgrou
 <article><div class="pad"><div class="tag">INFORMATION LOCATING</div><h2>Drill 2</h2><p>15 passages · 4 questions per passage</p><p>Find three details in each passage, then identify which statement is supported by the text.</p>
 <button class="primary" onclick="prepareDrill(2)">Start Drill 2 →</button></div><div class="art"><img alt="" src="drill-2-illustration.webp"></div></article>
 <article><div class="pad"><div class="tag">INFORMATION LOCATING</div><h2>Drill 3</h2><p>15 passages · 4 questions per passage</p><p>Find three details in each passage, then identify which information is contained in the passage.</p>
-<button class="primary" onclick="prepareDrill(3)">Start Drill 3 →</button></div><div class="art"><img alt="" src="drill-2-illustration.webp"></div></article></section>
-<section hidden id="prep"><button class="link" onclick="show('library')">← Reading Library</button><h1 id="drill-title">Drill 1</h1><p>15 passages · 60 questions</p>
+<button class="primary" onclick="prepareDrill(3)">Start Drill 3 →</button></div><div class="art"><img alt="" src="drill-2-illustration.webp"></div></article>
+<article><div class="pad"><div class="tag">INFORMATION LOCATING</div><h2>Drill 4 — Personal Interests</h2><p>9 passages · 4 questions per passage</p><p>Explore everyday interests while locating information in the text.</p><button class="primary" onclick="prepareDrill(4)">Start Drill 4 →</button></div><div class="art"><img alt="" src="drill-2-illustration.webp"></div></article></section>
+<section hidden id="prep"><button class="link" onclick="show('library')">← Reading Library</button><h1 id="drill-title">Drill 1</h1><p id="drill-count">15 passages · 60 questions</p>
 <article><div class="pad"><h2>How to practise</h2><h3>1. Find three details</h3><p>Select a question, then click the matching phrase in the passage. Repeat for all three.</p><h3 id="question-type">2. Match the heading</h3><p id="question-help">Choose the heading that best sums up the passage.</p><h3>3. Review your answers</h3><p>Get feedback after each passage or, with a whole-set timer, when you finish the set.</p></div>
 <div class="pad"><h2>Timer settings</h2><label>Timer mode</label><div class="modes" id="modes"><button>No timer</button><button>Per passage</button><button>Whole set</button></div>
 <form id="settings"><div id="timed"><label id="duration" for="seconds"></label><select id="seconds"></select>
@@ -43,9 +44,11 @@ function show(id){
 }
 function prepareDrill(number){
  selectedDrill=number;
- $('drill-title').textContent='Drill '+number;
- $('question-type').textContent=number===2||number===3?'2. Locate information':'2. Match the heading';
- $('question-help').textContent=number===2||number===3
+ $('drill-title').textContent=number===4?'Drill 4 — Personal Interests':'Drill '+number;
+ $('drill-count').textContent=number===4?'9 passages · 36 questions':'15 passages · 60 questions';
+ update();
+ $('question-type').textContent=number===2||number===3||number===4?'2. Locate information':'2. Match the heading';
+ $('question-help').textContent=number===2||number===3||number===4
   ?'Choose the statement supported by the passage.'
   :'Choose the heading that best sums up the passage.';
  show('prep')
@@ -74,7 +77,7 @@ function update(){
  const custom=mode===2&&$('seconds').value==='custom';
  $('manual').hidden=$('minutes').disabled=!custom;
  const n=custom?Number($('minutes').value):Number($('seconds').value)/60;
- $('pace').textContent=mode===2&&n>=1&&n<=60&&Number.isInteger(n)?'Average per passage: '+Math.floor(n*4/60)+' min '+n*4%60+' sec':'';
+ $('pace').textContent=mode===2&&n>=1&&n<=60&&Number.isInteger(n)?'Average per passage: '+Math.floor(n*60/(selectedDrill===4?9:15)/60)+' min '+Math.floor(n*60/(selectedDrill===4?9:15))%60+' sec':'';
 }
 function setMode(i){
  mode=i;choose('modes',i);$('timed').hidden=!i;

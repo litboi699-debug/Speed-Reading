@@ -1,0 +1,653 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speed Reading · Drill 4 — Personal Interests</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233e42;background:#eaf3f7;font:16px/1.45 system-ui,sans-serif}main{width:min(880px,94%);margin:auto;padding:24px 0 60px}header,.row,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:16px;border-bottom:1px solid #c3d6da}b{font-weight:650}header b{font: bold 23px Georgia}small,.hint{color:#49646b;font-size:14px}button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:focus-visible,summary:focus-visible{outline:3px solid #23668a;outline-offset:3px}.steps{display:flex;gap:16px;font-size:14px;color:#52676b}.current{color:#205e50;font-weight:700;border-bottom:2px solid #47846c}.paper{background:#fffcf5;padding:20px 36px 27px;border:1px solid #d7ded7;border-radius:20px;box-shadow:0 5px 16px #34576108;margin:20px 0;position:relative}.paper>.row{display:grid;grid-template-columns:1fr auto 1fr;gap:4px}.clock{display:flex;align-items:center;gap:6px;color:#286353;font:600 18px system-ui;font-variant-numeric:tabular-nums}.art{transform:translateY(-20px)}@media(max-width:420px){.paper>.row small{font-size:12px}.clock{font-size:16px}.paper h1{font-size:6.6vw}}h1{font:normal 34px Georgia;margin:4px 0 14px}h2{font:600 20px system-ui;margin:0 0 5px}p{margin:4px 0 12px}.pass{font:20px/1.67 Georgia,serif;margin:0}.line{display:block}.phrase{font:inherit;line-height:1.2;padding:0;border-radius:4px;box-shadow:0 0 0 2px var(--c);background:var(--c);text-decoration:underline;text-underline-offset:3px}.q{display:flex;align-items:center;gap:14px;padding:13px 17px;background:#ffffffd9;border:1px solid #c7d8da;border-radius:13px;text-align:left;width:100%;margin:9px 0;min-height:61px}.q:hover{border-color:#638d81}.num{background:#eaf2f2;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:14px;flex:none}.slot{margin-left:auto;color:#536d71;padding:5px 12px;min-width:190px;text-align:center;border:1px dashed #a1b9bc;border-radius:8px;font-size:14px}.active{border-color:#377b68;background:#f5fffa;box-shadow:0 0 0 1px #377b68}.filled{background:#e2edeb;border:1px solid transparent;color:#224f49}footer{margin-top:18px}.cta{background:#286353;color:white;padding:12px 22px;border-radius:11px;font-weight:600}.cta:disabled{background:#c9dbdc;color:#4b6267;cursor:default}.good{background:#e6f5ea;border-color:#80b59a}.bad{background:#fff3ef;border-color:#d8aaa1}.tag{font-size:13px;font-weight:bold;color:#823f34}.good .tag{color:#226244}details{padding:10px 15px}summary{cursor:pointer;font-weight:600}summary:after{content:'+'}details[open] summary:after{content:'−'}details p{font-size:15px;margin-top:10px}#notes{margin-top:32px;border-top:1px solid #c3d6da;color:#465f65;font-size:14px}.art{position:absolute;right:34px;top:42px;width:100px}svg{vertical-align:middle}mark{background:#e0efdf;color:inherit}#score{font-weight:700} @media(max-width:920px){.line{display:inline}.paper{padding:20px}.pass{font-size:19px}.art{width:68px}}@media(max-width:640px){header{align-items:start;flex-direction:column}.art{display:none}h1{font-size:28px}.q{flex-wrap:wrap;gap:8px;font-size:15px}.q .prompt{width:calc(100% - 40px)}.slot{margin-left:38px;flex:1}.steps{gap:13px}.pass{font-size:18px}.paper{margin:14px 0}.cta{padding:12px}.phrase{white-space:normal}}
+.pass{max-width:62ch}.phrase{display:inline;white-space:normal}details.q{display:block}footer{flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.grid button{margin:0}.art{pointer-events:none}button:disabled{cursor:default}.paper[hidden]{display:none}
+.attempt-actions,.passage-nav{display:flex;gap:8px;flex-wrap:wrap}.attempt-actions{margin-top:14px;justify-content:flex-end}.attempt-actions button,.passage-nav button{min-height:42px;border:1px solid #a1b9bc;border-radius:9px;padding:8px 12px;background:#f8fcfc}.passage-nav{margin-top:18px}.passage-nav button{min-width:42px;font-weight:650}.passage-nav .answered{background:#e2edeb}.passage-nav [aria-current]{outline:2px solid #286353;outline-offset:2px}.passage-nav .good{background:#d4efdf;border-color:#6b9e83;color:#164b32}.passage-nav .bad{background:#fbe1dc;border-color:#c1847a;color:#782b22}#status{margin:10px 0 0;color:#704135}
+.q.selected-choice{border-color:#2563eb;box-shadow:0 0 0 1px #2563eb;background:#DBEAFE;color:#1D4ED8}.selected-choice .num{background:#c6ddff;color:#1D4ED8}.selection-marker{margin-left:auto;font-weight:700;font-size:13px;flex:none}.evidence{background:#e0efdf;box-shadow:0 2px 0 #47846c;color:inherit}.selected-choice .tag{color:#823f34}.selected-choice.good .tag{color:#226244}
+</style>
+<main><header><a href="./" style="color:inherit">← Library</a><b>Level 1 · Drill 4 — Personal Interests</b><div class="steps" id="steps"></div></header>
+<div id="attempt-actions" class="attempt-actions"></div><p id="status" role="status" hidden></p>
+<section class="paper" id="reading-paper"><div class="row"><small>Passage 1 of 9</small><div class="clock" role="timer" aria-label="Practice timer"><svg width="20" height="24" viewBox="0 0 24 26" fill="none" stroke="#769391" stroke-width="1.8"><circle cx="12" cy="15" r="9"/><path d="M12 6V2M8 2h8M12 15l4-4M19 8l2-2"/></svg><span id="elapsed">00:00</span></div></div>
+<h1></h1><p id="pass" class="pass"></p></section>
+<section id="task"></section><footer id="foot"></footer><nav id="passage-nav" class="passage-nav" aria-label="Passage numbers"></nav></main>
+<script>
+const el=id=>document.getElementById(id),colors=['#ffe5ad','#dce2ff','#c9ebe5'];
+const bank=[
+  {
+    "id": "PI-01",
+    "t": "Perfume",
+    "p": "A fragrance that seems to have disappeared shortly after application may still be detectable to someone entering the room. During prolonged exposure to an odour, people often experience a decline in their sensitivity to that particular scent. The phenomenon, known as olfactory adaptation, can involve changes at both receptor and brain levels. Its extent depends partly on the concentration of the odour and the duration of exposure. Sensitivity generally returns gradually once exposure ends. Rather than responding equally to every persistent stimulus, the sensory system can therefore give priority to changes in its surroundings.",
+    "a": [
+      "prolonged exposure",
+      "receptor and brain levels",
+      "once exposure ends"
+    ],
+    "q": [
+      "What triggers reduced sensitivity?",
+      "Which levels may be involved?",
+      "When does sensitivity recover?"
+    ],
+    "w": [
+      "During prolonged exposure to an odour, people often experience a decline in their sensitivity to that particular scent.",
+      "The phenomenon, known as olfactory adaptation, can involve changes at both receptor and brain levels.",
+      "Sensitivity generally returns gradually once exposure ends."
+    ],
+    "prompt": "Which piece of information is contained in the passage?",
+    "h": [
+      [
+        "A comparison of adaptation rates for floral and woody fragrances.",
+        "NOT GIVEN",
+        "The passage discusses duration and concentration but never compares these two fragrance families.",
+        "A"
+      ],
+      [
+        "An explanation of how continued contact with a scent can diminish its perceived intensity.",
+        "TRUE",
+        "The passage says prolonged exposure reduces sensitivity to the particular scent. The question describes the same effect without naming olfactory adaptation.",
+        "B"
+      ],
+      [
+        "A reference to sensitivity increasing during prolonged exposure to the same scent.",
+        "FALSE",
+        "The passage states a decline during exposure, not an increase. Recovery is described after exposure ends.",
+        "C"
+      ]
+    ],
+    "correct": 1,
+    "evidence": "During prolonged exposure to an odour, people often experience a decline in their sensitivity to that particular scent.",
+    "paraphrase": "P03 contextual equivalence: continued contact = prolonged exposure; diminish perceived intensity = decline in sensitivity. P04 relationship recoding: the exposure remains the cause and reduced perception the effect."
+  },
+  {
+    "id": "PI-02",
+    "t": "Jewellery",
+    "p": "A rise in the price of gold need not lead to a corresponding rise in the amount of metal used in jewellery. According to the World Gold Council, global jewellery demand by weight declined by 17% in the third quarter of 2026 compared with the same quarter of 2025. In several markets, consumers responded to high prices by choosing lighter pieces or lower-carat products. The latter contain a smaller proportion of pure gold than higher-carat items of equal weight. A necklace can consequently retain much of its visual appeal while containing less of the precious metal. Changes in the price of a raw material can thus influence not only demand but also the physical characteristics of the goods purchased.",
+    "a": [
+      "demand by weight",
+      "lower-carat products",
+      "visual appeal"
+    ],
+    "q": [
+      "What measure of demand declined?",
+      "Which products have lower purity?",
+      "What may a necklace retain?"
+    ],
+    "w": [
+      "According to the World Gold Council, global jewellery demand by weight declined by 17% in the third quarter of 2026 compared with the same quarter of 2025.",
+      "In several markets, consumers responded to high prices by choosing lighter pieces or lower-carat products.",
+      "A necklace can consequently retain much of its visual appeal while containing less of the precious metal."
+    ],
+    "prompt": "Which piece of information is contained in the passage?",
+    "h": [
+      [
+        "An account of how expensive raw materials are influencing buyers’ choices of jewellery.",
+        "TRUE",
+        "The report links high gold prices to consumer choices of lighter and lower-carat pieces.",
+        "A"
+      ],
+      [
+        "A comparison of the profit margins earned on necklaces and rings.",
+        "NOT GIVEN",
+        "Necklaces illustrate visual appeal; no profit margins or comparison with rings is supplied.",
+        "B"
+      ],
+      [
+        "Figures indicating a year-on-year increase in the weight of gold jewellery purchased globally in Q3 2026.",
+        "FALSE",
+        "The passage gives a 17% decline for the same comparison period and measurement, not an increase.",
+        "C"
+      ]
+    ],
+    "correct": 0,
+    "evidence": "In several markets, consumers responded to high prices by choosing lighter pieces or lower-carat products.",
+    "paraphrase": "P02 category abstraction: gold = raw material; lighter pieces or lower-carat products = choices of jewellery. P04 relationship recoding: responded to high prices = prices influencing choices."
+  },
+  {
+    "id": "PI-03",
+    "t": "Shoes",
+    "p": "The boundary between sports equipment and everyday clothing has become less distinct in the footwear market. Circana reported that in the United States, sales of shoes designed for running rose by 13% in both revenue and units during the first half of 2026, compared with a year earlier. Over the same period, the footwear market as a whole grew by just 1% in revenue. Yet the influence of running extends beyond shoes intended for exercise. In a report on the first quarter, the company noted that running-inspired styles were gaining a larger share of the lifestyle segment. A design associated with athletic activity can therefore compete in a market where appearance is an important consideration.",
+    "a": [
+      "the United States",
+      "1%",
+      "running-inspired styles"
+    ],
+    "q": [
+      "Which country was measured?",
+      "How much did overall revenue grow?",
+      "What gained lifestyle market share?"
+    ],
+    "w": [
+      "Circana reported that in the United States, sales of shoes designed for running rose by 13% in both revenue and units during the first half of 2026, compared with a year earlier.",
+      "Over the same period, the footwear market as a whole grew by just 1% in revenue.",
+      "In a report on the first quarter, the company noted that running-inspired styles were gaining a larger share of the lifestyle segment."
+    ],
+    "prompt": "Which piece of information is contained in the passage?",
+    "h": [
+      [
+        "A comparison showing that running footwear revenue grew more slowly than the overall footwear market in H1 2026.",
+        "FALSE",
+        "Running footwear revenue rose 13%; total footwear revenue rose 1%. The option reverses the relative growth rates.",
+        "A"
+      ],
+      [
+        "A description of the average amount spent on running shoes by different age groups.",
+        "NOT GIVEN",
+        "The passage provides growth rates, not spending by age group.",
+        "B"
+      ],
+      [
+        "A reference to designs derived from a sport gaining ground in the market for everyday wear.",
+        "TRUE",
+        "Running-inspired styles gained share in the lifestyle segment, showing an athletic design influence outside performance footwear.",
+        "C"
+      ]
+    ],
+    "correct": 2,
+    "evidence": "In a report on the first quarter, the company noted that running-inspired styles were gaining a larger share of the lifestyle segment.",
+    "paraphrase": "P03 contextual equivalence: gaining a larger share = gaining ground; lifestyle segment = market for everyday wear. P02: running = sport. The target is Q1 lifestyle share, not H1 performance sales."
+  },
+  {
+    "id": "PI-04",
+    "t": "Bags",
+    "p": "Although used goods are commonly associated with discounts, some luxury handbags behave differently on the resale market. In its December 2026 report, the resale company Rebag estimated that the Hermès Birkin 25 retained 153% of its retail price, whereas the Birkin 40 retained 94%. These figures represent the resale valuation relative to the original shop price rather than the absolute price of each bag. Both models belong to the same product family, but their relative performance differs considerably. In this instance, the smaller model was valued above retail while the larger one was valued below it. Such a comparison suggests that brand identity alone is insufficient to explain resale value, which can vary between versions of the same design.",
+    "a": [
+      "Rebag",
+      "Hermès Birkin 25",
+      "Birkin 40"
+    ],
+    "q": [
+      "Who produced the resale estimates?",
+      "Which model retained 153%?",
+      "Which model retained 94%?"
+    ],
+    "w": [
+      "In its December 2026 report, the resale company Rebag estimated that the Hermès Birkin 25 retained 153% of its retail price, whereas the Birkin 40 retained 94%.",
+      "In its December 2026 report, the resale company Rebag estimated that the Hermès Birkin 25 retained 153% of its retail price, whereas the Birkin 40 retained 94%.",
+      "In its December 2026 report, the resale company Rebag estimated that the Hermès Birkin 25 retained 153% of its retail price, whereas the Birkin 40 retained 94%."
+    ],
+    "prompt": "Which piece of information is contained in the passage?",
+    "h": [
+      [
+        "Details of the annual number of Birkin handbags produced in France.",
+        "NOT GIVEN",
+        "The passage compares resale valuations but provides no production count or production-location information.",
+        "A"
+      ],
+      [
+        "An indication that the larger Birkin model retained a higher percentage of retail value than the smaller model.",
+        "FALSE",
+        "The larger model retained 94%, below the smaller model’s 153%. The comparison is reversed.",
+        "B"
+      ],
+      [
+        "A comparison of resale valuations showing that two sizes of a luxury design perform differently relative to retail prices.",
+        "TRUE",
+        "The Birkin 25 is valued at 153% and the Birkin 40 at 94% of their retail prices.",
+        "C"
+      ]
+    ],
+    "correct": 2,
+    "evidence": "In its December 2026 report, the resale company Rebag estimated that the Hermès Birkin 25 retained 153% of its retail price, whereas the Birkin 40 retained 94%.",
+    "paraphrase": "P06 compression: both percentages become a comparison of relative resale valuations. P09 quantity recoding: 153% versus 94% represents different retention of original retail prices. P02: Birkin 25 and 40 = two sizes of a luxury design."
+  },
+  {
+    "id": "PI-05",
+    "t": "Tumblers",
+    "p": "The commercial success of the Stanley Quencher illustrates how a practical container can acquire a new identity without losing its original function. The Stanley brand had long been associated with durable drinkware, but the Quencher reached a wider audience through social media. By early 2024, a pink edition produced in collaboration with Starbucks had attracted crowds at American retail stores. Its vacuum insulation remained a useful feature, yet the new interest was not confined to keeping beverages hot or cold. Online users also displayed collections of tumblers in different colours. For a product intended to be used repeatedly, this behaviour raises an intriguing question about the distinction between buying an object for its function and buying it as a collectible.",
+    "a": [
+      "social media",
+      "Starbucks",
+      "vacuum insulation"
+    ],
+    "q": [
+      "Which channel expanded its audience?",
+      "Which company collaborated on the edition?",
+      "What feature helps maintain temperature?"
+    ],
+    "w": [
+      "The Stanley brand had long been associated with durable drinkware, but the Quencher reached a wider audience through social media.",
+      "By early 2024, a pink edition produced in collaboration with Starbucks had attracted crowds at American retail stores.",
+      "Its vacuum insulation remained a useful feature, yet the new interest was not confined to keeping beverages hot or cold."
+    ],
+    "prompt": "Which piece of information is contained in the passage?",
+    "h": [
+      [
+        "An estimate of the proportion of Quencher buyers who replaced disposable cups.",
+        "NOT GIVEN",
+        "The passage mentions repeated use but contains no estimate of previous disposable-cup use.",
+        "A"
+      ],
+      [
+        "An example of a drink container acquiring appeal as an item to collect.",
+        "TRUE",
+        "The passage describes a useful container whose owners displayed multiple colour versions online.",
+        "B"
+      ],
+      [
+        "A description of social media having no role in widening the Quencher’s audience.",
+        "FALSE",
+        "The passage explicitly attributes the wider audience to social media.",
+        "C"
+      ]
+    ],
+    "correct": 1,
+    "evidence": "Online users also displayed collections of tumblers in different colours.",
+    "paraphrase": "P02 category synonym: tumblers = drink containers. P03 contextual equivalence: displayed collections in different colours = appeal as an item to collect. The earlier discussion of function establishes the contrast."
+  },
+  {
+    "id": "PI-06",
+    "t": "Soft Toys",
+    "p": "A soft toy is usually chosen for its appearance, but a growing form of retailing withholds this information until after purchase. In a blind pack, the customer cannot identify the exact toy inside the sealed packaging before opening it. Circana reported in December 2026 that sales of traditional plush toys sold in this format had increased by 97% in its 2026 analysis. This development occurs within a wider toy market in which teenagers and adults have also become important consumers, according to the company’s report on 2025. The appeal of a blind pack can lie partly in the anticipation of discovering which item it contains. In this case, uncertainty about the product becomes part of the experience being offered to the buyer.",
+    "a": [
+      "sealed packaging",
+      "97%",
+      "anticipation"
+    ],
+    "q": [
+      "What conceals the exact toy?",
+      "How much did plush sales rise?",
+      "Which feeling may contribute to its appeal?"
+    ],
+    "w": [
+      "In a blind pack, the customer cannot identify the exact toy inside the sealed packaging before opening it.",
+      "Circana reported in December 2026 that sales of traditional plush toys sold in this format had increased by 97% in its 2026 analysis.",
+      "The appeal of a blind pack can lie partly in the anticipation of discovering which item it contains."
+    ],
+    "prompt": "Which piece of information is contained in the passage?",
+    "h": [
+      [
+        "A description of a retail format in which the precise identity of a purchased item is revealed only when its packaging is opened.",
+        "TRUE",
+        "The blind-pack customer cannot identify the exact toy in the sealed package before opening it.",
+        "A"
+      ],
+      [
+        "An indication of the percentage of blind-pack plush buyers who are adults.",
+        "NOT GIVEN",
+        "Adults are mentioned in the wider toy market, but no adult share of plush blind-pack buyers is given.",
+        "B"
+      ],
+      [
+        "Figures indicating a decline in sales of plush toys sold in mystery packaging in Circana’s 2026 analysis.",
+        "FALSE",
+        "The reported change was a 97% increase, not a decline.",
+        "C"
+      ]
+    ],
+    "correct": 0,
+    "evidence": "In a blind pack, the customer cannot identify the exact toy inside the sealed packaging before opening it.",
+    "paraphrase": "P03 contextual equivalence: cannot identify before opening = identity is revealed only on opening (in the described format). P05 grammar transformation: customer cannot identify becomes the identity is revealed. P02: toy = purchased item in context."
+  },
+  {
+    "id": "PI-07",
+    "t": "Magnets",
+    "p": "Research into tourism often focuses on the experience of travelling, whereas the significance of a souvenir may become apparent only after the holiday has ended. In 2024, a study in Annals of Tourism Research investigated how people interacted with souvenir fridge magnets in their homes. The researchers used interviews and also photographed collections as part of their investigation. One advantage of displaying a magnet in a frequently visited domestic space is that it can be encountered without a deliberate search for holiday memories. A photograph stored in a phone, by contrast, may need to be actively retrieved. The value of such a souvenir can therefore lie partly in its position within everyday life, rather than solely in the destination it represents.",
+    "a": [
+      "souvenir fridge magnets",
+      "collections",
+      "domestic space"
+    ],
+    "q": [
+      "What objects did researchers investigate?",
+      "What did researchers photograph?",
+      "Where may magnets prompt memories?"
+    ],
+    "w": [
+      "In 2024, a study in Annals of Tourism Research investigated how people interacted with souvenir fridge magnets in their homes.",
+      "The researchers used interviews and also photographed collections as part of their investigation.",
+      "One advantage of displaying a magnet in a frequently visited domestic space is that it can be encountered without a deliberate search for holiday memories."
+    ],
+    "prompt": "Which piece of information is contained in the passage?",
+    "h": [
+      [
+        "A description of magnets being encountered only when owners deliberately search for holiday memories.",
+        "FALSE",
+        "The passage explicitly says encounters can occur without a deliberate search.",
+        "A"
+      ],
+      [
+        "An explanation of how the everyday visibility of a souvenir can prompt recollection without intentional searching.",
+        "TRUE",
+        "The magnet is displayed in a frequently visited domestic space, allowing incidental encounters with holiday reminders.",
+        "B"
+      ],
+      [
+        "A comparison of how long memories associated with magnets and printed postcards remain accurate.",
+        "NOT GIVEN",
+        "The text compares access to magnets and phone photographs, not memory accuracy or duration for postcards.",
+        "C"
+      ]
+    ],
+    "correct": 1,
+    "evidence": "One advantage of displaying a magnet in a frequently visited domestic space is that it can be encountered without a deliberate search for holiday memories.",
+    "paraphrase": "P03 contextual equivalence: everyday visibility = display in a frequently visited domestic space; without intentional searching = without a deliberate search. P04 relationship recoding: position enables incidental encounters with reminders."
+  },
+  {
+    "id": "PI-08",
+    "t": "Makeup",
+    "p": "The distinction between cosmetics used to alter appearance and products intended for skin care is becoming less clear in the beauty industry. Some foundations, for example, are formulated with moisturising ingredients as well as pigments that provide coverage. This approach is often described in the trade as hybrid beauty. Reviewing the US beauty market in 2025, Circana identified products combining colour and skincare benefits as one of the influences behind makeup growth. Social media and consumers’ concern with value were also identified as important factors. Although the presence of a skincare ingredient does not by itself demonstrate a particular clinical benefit, the trend illustrates how companies can compete by offering several functions within a single cosmetic product.",
+    "a": [
+      "pigments",
+      "hybrid beauty",
+      "Social media"
+    ],
+    "q": [
+      "What supplies colour and coverage?",
+      "What is this approach called?",
+      "Which online channel also influenced growth?"
+    ],
+    "w": [
+      "Some foundations, for example, are formulated with moisturising ingredients as well as pigments that provide coverage.",
+      "This approach is often described in the trade as hybrid beauty.",
+      "Social media and consumers’ concern with value were also identified as important factors."
+    ],
+    "prompt": "Which piece of information is contained in the passage?",
+    "h": [
+      [
+        "A comparison of the clinical effectiveness of hybrid foundations and separate moisturisers.",
+        "NOT GIVEN",
+        "The passage cautions against assuming clinical benefits but gives no comparative trial or effectiveness data.",
+        "A"
+      ],
+      [
+        "A report that products combining skincare and colour were absent from the US makeup growth factors in 2025.",
+        "FALSE",
+        "The passage explicitly identifies them as a factor in that growth.",
+        "B"
+      ],
+      [
+        "A reference to products combining decorative and skin-care functions as a factor in makeup market growth.",
+        "TRUE",
+        "Circana identified the combination of colour and skincare benefits as one influence behind makeup growth.",
+        "C"
+      ]
+    ],
+    "correct": 2,
+    "evidence": "Reviewing the US beauty market in 2025, Circana identified products combining colour and skincare benefits as one of the influences behind makeup growth.",
+    "paraphrase": "P03 contextual equivalence: decorative functions = colour and coverage. P04 relationship recoding: one of the influences behind = a factor in. P06 compression: hybrid product category described by its two roles; not the sole cause of growth."
+  },
+  {
+    "id": "PI-09",
+    "t": "Skincare",
+    "p": "The international appeal of South Korean beauty products can be seen not only in consumer trends but also in national trade figures. In May 2026, the Korean Ministry of Food and Drug Safety reported that the country’s cosmetics exports had reached approximately US$11.4 billion in 2025. This placed South Korea second among cosmetics-exporting nations, behind France. The number of export destinations had expanded to 202, while domestic production also reached a new peak. Basic skincare represented 57.5% of the value of domestic cosmetics output, a substantial proportion of the industry. The figures illustrate how a category of products associated with personal routines can form a significant component of a country’s manufacturing activity and international commerce.",
+    "a": [
+      "US$11.4 billion",
+      "France",
+      "Basic skincare"
+    ],
+    "q": [
+      "What was the export value?",
+      "Which country ranked ahead?",
+      "Which category dominated domestic output?"
+    ],
+    "w": [
+      "In May 2026, the Korean Ministry of Food and Drug Safety reported that the country’s cosmetics exports had reached approximately US$11.4 billion in 2025.",
+      "This placed South Korea second among cosmetics-exporting nations, behind France.",
+      "Basic skincare represented 57.5% of the value of domestic cosmetics output, a substantial proportion of the industry."
+    ],
+    "prompt": "Which piece of information is contained in the passage?",
+    "h": [
+      [
+        "Figures demonstrating the contribution of a product category to the value of a national cosmetics manufacturing sector.",
+        "TRUE",
+        "Basic skincare accounted for 57.5% of domestic cosmetics output value.",
+        "A"
+      ],
+      [
+        "A comparison of the export revenue from Korean moisturisers sold in Bangladesh and Japan.",
+        "NOT GIVEN",
+        "Total export revenue and the number of destinations are given, but the requested product-level comparison between countries is absent.",
+        "B"
+      ],
+      [
+        "An indication that South Korea ranked ahead of France in cosmetics exports in 2025.",
+        "FALSE",
+        "South Korea was second, behind France. The option reverses the ranking.",
+        "C"
+      ]
+    ],
+    "correct": 0,
+    "evidence": "Basic skincare represented 57.5% of the value of domestic cosmetics output, a substantial proportion of the industry.",
+    "paraphrase": "P02 category abstraction: basic skincare = product category. P05 grammatical transformation: represented = contribution. P09 quantity recoding: 57.5% is the measured share of production value, not export value or unit volume."
+  }
+];
+const params=new URLSearchParams(location.search);
+const defaultMode=[0,1,2].includes(Number(params.get('mode')))?Number(params.get('mode')):0;
+const defaultLimit=defaultMode?Math.min(3600,Math.max(1,Number(params.get('seconds'))||60)):0;
+const guest=sessionStorage.getItem('speed.guest.v1'), N=bank.length;
+let guestId;
+try{guestId=JSON.parse(guest)?.id}catch{}
+const saveKey='speed.drill4.checkpoint.v1.'+(guestId??'guest');
+const orderKey='speed.drill4.last-order.v1.'+(guestId??'guest');
+el('reading-paper').querySelector('.clock').style.cssText='padding:4px 10px;border-radius:20px;background:'+(['#dcecd9','#dceefe','#ece1f8','#ffedc1','#ffdbd7'][Number(params.get('colour'))]||'#dcecd9');
+
+let order, attempts, mode, limit, attemptId, pos, stage, active, started, elapsed, done, saved, timer;
+let priorOrder=read(orderKey);
+function read(key){
+ try{return JSON.parse(localStorage.getItem(key))}catch{return null}
+}
+function write(key,value){
+ try{
+  if(value===null)localStorage.removeItem(key);
+  else localStorage.setItem(key,JSON.stringify(value));
+  return true
+ }catch{return false}
+}
+function shuffle(items,first){
+ const result=[...items];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]]
+ }
+ if(result.length>1&&result[0]===first){
+  const j=1+Math.floor(Math.random()*(result.length-1));
+  [result[0],result[j]]=[result[j],result[0]]
+ }
+ return result
+}
+function status(message=''){
+ el('status').textContent=message;
+ el('status').hidden=!message
+}
+function landing(message=''){
+ clearInterval(timer);
+ const checkpoint=read(saveKey);
+ el('reading-paper').hidden=true;
+ for(const id of ['steps','attempt-actions','passage-nav','foot'])el(id).innerHTML='';
+ el('task').innerHTML='<section class="paper"><h1>Drill 4 — Personal Interests</h1>'+
+   (checkpoint?'<button class="cta" onclick="resume()">Resume</button> ':'')+
+   '<button class="cta" onclick="start()">Start new attempt</button></section>';
+ status(message)
+}
+function start(){
+ order=shuffle(bank.map((_,i)=>i),priorOrder?.[0]);
+ priorOrder=order;
+ write(orderKey,order);
+ attempts=order.map(()=>({shade:Math.floor(Math.random()*3),picks:[-1,-1,-1],chosen:-1,
+   order:[0,1,2],expired:false,locked:false,ms:0}));
+ mode=defaultMode;
+ limit=defaultLimit;
+ attemptId=String(Date.now())+'-'+Math.random();
+ elapsed=0;
+ begin(0,0)
+}
+function resume(){
+ const checkpoint=read(saveKey);
+ if(!checkpoint){landing('No saved attempt is available.');return}
+ ({order,attempts,mode,limit,attemptId,elapsed}=checkpoint);
+ begin(checkpoint.pos,checkpoint.stage)
+}
+function begin(index,phase){
+ clearInterval(timer);
+ done=false;
+ saved=false;
+ started=performance.now();
+ status();
+ showPage(index,phase);
+ timer=setInterval(tick,200);
+ tick()
+}
+const score=(r,index)=>r.picks.filter((v,i)=>v===i).length+Number(r.chosen===bank[order[index]].correct);
+const total=()=>attempts.reduce((s,r,i)=>s+score(r,i),0);
+function clockDelta(){
+ return stage===2?0:performance.now()-started
+}
+function recordTime(){
+ const delta=clockDelta();
+ elapsed+=delta;
+ attempts[pos].ms+=delta;
+ started=performance.now()
+}
+function tick(){
+ if(done)return false;
+ if(stage===2)return true;
+ const used=mode===1?attempts[pos].ms:elapsed;
+ const left=limit-Math.floor((used+clockDelta())/1000);
+ el('elapsed').textContent=limit?[Math.floor(Math.max(0,left)/60),Math.max(0,left)%60].map(n=>String(n).padStart(2,'0')).join(':'):'Untimed';
+ if(limit&&left<=0){
+  attempts[pos].expired=true;
+  if(mode===2)finishSet();
+  else submit();
+  return false
+ }
+ return true
+}
+function saveAndExit(){
+ if(!tick()&&done)return;
+ recordTime();
+ if(write(saveKey,{order,attempts,mode,limit,attemptId,elapsed,pos,stage}))landing('Progress saved.');
+ else status('This browser could not save your progress.')
+}
+function exit(){
+ landing()
+}
+function finishSet(confirmIncomplete=false){
+ if(done)return;
+ if(confirmIncomplete&&attempts.some(r=>r.chosen<0||r.picks.includes(-1))){status('Complete all four answers for each passage before finishing the set.');return;}
+ recordTime();
+ done=true;
+ clearInterval(timer);
+ if(read(saveKey)?.attemptId===attemptId)write(saveKey,null);
+ try{
+  if(guestId&&guest===sessionStorage.getItem('speed.guest.v1')){
+   const key='speed.'+guestId, rows=read(key)||[];
+   rows.push({drill:'Drill 4 — Personal Interests',date:Date.now(),score:total(),total:N*4,time:Math.floor(elapsed/1000),mode:['Untimed','Per passage','Whole set'][mode]});
+   saved=write(key,rows)
+  }
+ }catch{}
+ showPage(pos,3)
+}
+function submit(){
+ if(done||stage===2)return;
+ const r=attempts[pos];
+ if(!r.expired&&(r.chosen<0||r.picks.includes(-1)))return;
+ recordTime();
+ attempts[pos].locked=true;
+ if(attempts.every(row=>row.locked)){finishSet();showPage(pos,2)}
+ else showPage(pos,2)
+}
+function showPage(index,phase){
+ pos=index;
+ stage=phase;
+ status();
+ active=-1;
+ draw();
+ scrollTo(0,0)
+}
+function navigate(index){
+ if(done){showPage(index,2);return}
+ if(!tick())return;
+ recordTime();
+ showPage(index,attempts[index].locked?2:0);
+ tick()
+}
+function nextUnfinished(){
+ const next=attempts.findIndex((row,index)=>index>pos&&!row.locked);
+ const previous=attempts.findIndex(row=>!row.locked);
+ if(next!==-1)navigate(next);
+ else if(previous!==-1)navigate(previous);
+ else finishSet()
+}
+function ask(index){
+ if(!tick())return;
+ active=index;
+ attempts[pos].picks[index]=-1;
+ draw();
+ document.querySelector('.phrase')?.focus()
+}
+function assign(index){
+ const row=attempts[pos];
+ if(!tick()||active<0||row.picks.includes(index))return;
+ row.picks[active]=index;
+ active=row.picks.indexOf(-1);
+ draw();
+ (document.querySelector('.phrase')||document.querySelector('.cta'))?.focus()
+}
+function chooseInformation(index){
+ if(!tick())return;
+ attempts[pos].chosen=index;
+ draw();
+ document.querySelector('[role="radio"][aria-checked="true"]')?.focus()
+}
+function optionKey(e,k){
+ const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];
+ if(step){e.preventDefault();chooseInformation((k+step+3)%3)}
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(){
+ const d=bank[order[pos]],r=attempts[pos],count=r.picks.filter(v=>v>=0).length;
+ const task=el('task'),foot=el('foot'),paper=el('reading-paper');
+ paper.hidden=stage===3;
+ el('attempt-actions').innerHTML=done?'':'<button onclick="saveAndExit()">Save and Exit</button><button onclick="exit()">Exit without saving</button>';
+ el('passage-nav').innerHTML=attempts.map((row,index)=>{
+  const complete=row.picks.every(pick=>pick>=0)&&row.chosen>=0;
+  const status=done?(score(row,index)===4?'correct':'incorrect'):(complete?'answered':'unanswered');
+  const style=done?(status==='correct'?'good':'bad'):(complete?'answered':'');
+  const current=stage!==3&&pos===index?' aria-current="step"':'';
+  return `<button class="${style}"${current} aria-label="Passage ${index+1}, ${status}" onclick="navigate(${index})">${index+1}</button>`;
+ }).join('');
+ el('steps').innerHTML=['1  Find details','2  Locate information','3  Review'].map((s,i)=>'<span class="'+(Math.min(2,stage)===i?'current':'')+'">'+s+'</span>').join('');
+ if(stage===3){
+  task.innerHTML='<section class="paper"><h1>Review your answers</h1><p>'+total()+' / '+(N*4)+' correct. Choose a passage number to review its answers.</p></section>';
+  foot.innerHTML='<a href="./" style="color:inherit">← Library</a>'+(saved?'<a href="./#history" style="color:inherit">My Performance</a>':'')+'<button class="cta" onclick="start()">Try again ↻</button>';return
+ }
+ paper.querySelector('small').textContent='Passage '+(pos+1)+' of '+N;
+ paper.querySelector('h1').textContent=d.t;
+ if(stage===2)el('elapsed').textContent=r.expired?'Time up':'Review';
+ const spans=d.a.map((a,i)=>({start:d.p.indexOf(a),end:d.p.indexOf(a)+a.length,i}));
+ if(stage===2){
+  const start=d.p.indexOf(d.evidence),end=start+d.evidence.length;
+  el('pass').innerHTML=esc(d.p.slice(0,start))+'<mark class="evidence">'+esc(d.evidence)+'</mark>'+esc(d.p.slice(end));
+ }else{
+  let cursor=0;
+  el('pass').innerHTML=spans.sort((a,b)=>a.start-b.start).map(({start,end,i})=>{
+   const before=esc(d.p.slice(cursor,start));cursor=end;
+   const answer=esc(d.a[i]);
+   if(r.picks.includes(i))return before+'<mark>'+answer+'</mark>';
+   if(stage!==0||active<0)return before+answer;
+   return before+`<button id="${d.id}-G${i+1}" class="phrase" style="--c:${colors[(i+r.shade)%3]}" onclick="assign(${i})">${answer}</button>`;
+  }).join('')+esc(d.p.slice(cursor));
+ }
+ if(stage===0){
+  task.innerHTML='<h2>Find three details</h2><p class="hint">Choose a question, then select a highlighted phrase above. Select a filled answer to change it.</p>'+d.q.map((q,i)=>`<button class="q ${active===i?'active':''}" onclick="ask(${i})"><span class="num">${i+1}</span><span class="prompt">${esc(q)}</span><span class="slot ${r.picks[i]>=0?'filled':''}">${r.picks[i]>=0?esc(d.a[r.picks[i]])+' ×':active===i?'Choose above ↑':'Select answer'}</span></button>`).join('');
+  foot.innerHTML=(pos?'<button onclick="navigate(pos-1)">← Previous</button>':'')+
+    (pos<N-1?'<button onclick="navigate(pos+1)">Next passage →</button>':'')+
+    '<button onclick="finishSet(true)">Finish set</button>'+
+    `<button class="cta" ${count<3?'disabled':''} onclick="showPage(pos,1)">Locate information →</button>`;
+ }else if(stage===1){
+  task.innerHTML='<h2 id="option-heading">'+esc(d.prompt)+'</h2><p class="hint">'+(mode===2?'You can change your choice until you finish the set.':'Select an answer, then submit when ready.')+'</p><div role="radiogroup" aria-labelledby="option-heading">'+r.order.map(k=>`<button id="${d.id}-${d.h[k][3]}" role="radio" class="q ${r.chosen===k?'selected-choice':''}" aria-checked="${r.chosen===k}" tabindex="${r.chosen===k||(r.chosen<0&&k===0)?0:-1}" onclick="chooseInformation(${k})" onkeydown="optionKey(event,${k})"><span class="num">${d.h[k][3]}</span><span class="prompt">${esc(d.h[k][0])}</span>${r.chosen===k?'<span class="selection-marker">✓ Selected</span>':''}</button>`).join('')+'</div>';
+  foot.innerHTML='<button onclick="showPage(pos,0)">← Back to details</button>'+
+    (pos+1<N?'<button onclick="navigate(pos+1)">Next passage →</button>':'')+
+    (mode===2?'<button class="cta" onclick="finishSet(true)">Finish set</button>':`<button class="cta" ${count<3||r.chosen<0?'disabled':''} onclick="if(tick())submit()">Submit answer</button>`);
+
+ }else{
+  const detail=(ok,label,title,why,expanded=false,selected=false)=>`<details class="q ${ok?'good':'bad'}${selected?' selected-choice':''}"${expanded?' open':''}><summary><span><span class="tag">${esc(label)}</span><br>${title}</span></summary><p>${esc(why)}</p></details>`;
+  task.innerHTML=`<div class="row"><h2>Review your answers</h2><b>${score(r,pos)} / 4 correct</b></div><p>${r.expired?'Time is up. ':''}${r.chosen<0?'Information question unanswered. ':r.chosen===d.correct?'Your information choice is correct. ':'Your information choice is incorrect. '}</p><h2>Information choices</h2>`+r.order.map(k=>detail(k===d.correct,d.h[k][3]+' · '+d.h[k][1]+(r.chosen===k?' · Your choice':''),esc(d.h[k][0]),d.h[k][2],true,r.chosen===k)).join('')+'<section class="paper"><h2>Exact evidence</h2><p>'+esc(d.evidence)+'</p><h2>Paraphrasing</h2><p>'+esc(d.paraphrase)+'</p></section><h2>Three details</h2>'+d.q.map((q,i)=>detail(r.picks[i]===i,(i+1)+' · '+(r.picks[i]===i?'Correct':'Your choice: '+(d.a[r.picks[i]]||'Unanswered')),esc(q)+'<br>Answer: '+esc(d.a[i]),d.w[i],true)).join('');
+  foot.innerHTML='<button onclick="document.querySelectorAll(\'details\').forEach(d=>d.open=true)">Explain all answers</button>'+(done?'<button class="cta" onclick="showPage(pos,3)">See results →</button>':'<button class="cta" onclick="nextUnfinished()">Next passage →</button>')
+ }
+}
+
+window.onpageshow=e=>{if(e.persisted&&guest!==sessionStorage.getItem('speed.guest.v1'))location.replace('./')};
+const checkpoint=read(saveKey);
+if(checkpoint) landing();
+else start();
+</script></html>
