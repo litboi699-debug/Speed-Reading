@@ -1,0 +1,872 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speed Reading · Drill 3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#233e42;background:#eaf3f7;font:16px/1.45 system-ui,sans-serif}main{width:min(880px,94%);margin:auto;padding:24px 0 60px}header,.row,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:16px;border-bottom:1px solid #c3d6da}b{font-weight:650}header b{font: bold 23px Georgia}small,.hint{color:#49646b;font-size:14px}button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:focus-visible,summary:focus-visible{outline:3px solid #23668a;outline-offset:3px}.steps{display:flex;gap:16px;font-size:14px;color:#52676b}.current{color:#205e50;font-weight:700;border-bottom:2px solid #47846c}.paper{background:#fffcf5;padding:20px 36px 27px;border:1px solid #d7ded7;border-radius:20px;box-shadow:0 5px 16px #34576108;margin:20px 0;position:relative}.paper>.row{display:grid;grid-template-columns:1fr auto 1fr;gap:4px}.clock{display:flex;align-items:center;gap:6px;color:#286353;font:600 18px system-ui;font-variant-numeric:tabular-nums}.art{transform:translateY(-20px)}@media(max-width:420px){.paper>.row small{font-size:12px}.clock{font-size:16px}.paper h1{font-size:6.6vw}}h1{font:normal 34px Georgia;margin:4px 0 14px}h2{font:600 20px system-ui;margin:0 0 5px}p{margin:4px 0 12px}.pass{font:20px/1.67 Georgia,serif;margin:0}.line{display:block}.phrase{font:inherit;line-height:1.2;padding:0;border-radius:4px;box-shadow:0 0 0 2px var(--c);background:var(--c);text-decoration:underline;text-underline-offset:3px}.q{display:flex;align-items:center;gap:14px;padding:13px 17px;background:#ffffffd9;border:1px solid #c7d8da;border-radius:13px;text-align:left;width:100%;margin:9px 0;min-height:61px}.q:hover{border-color:#638d81}.num{background:#eaf2f2;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:14px;flex:none}.slot{margin-left:auto;color:#536d71;padding:5px 12px;min-width:190px;text-align:center;border:1px dashed #a1b9bc;border-radius:8px;font-size:14px}.active{border-color:#377b68;background:#f5fffa;box-shadow:0 0 0 1px #377b68}.filled{background:#e2edeb;border:1px solid transparent;color:#224f49}footer{margin-top:18px}.cta{background:#286353;color:white;padding:12px 22px;border-radius:11px;font-weight:600}.cta:disabled{background:#c9dbdc;color:#4b6267;cursor:default}.good{background:#e6f5ea;border-color:#80b59a}.bad{background:#fff3ef;border-color:#d8aaa1}.tag{font-size:13px;font-weight:bold;color:#823f34}.good .tag{color:#226244}details{padding:10px 15px}summary{cursor:pointer;font-weight:600}summary:after{content:'+'}details[open] summary:after{content:'−'}details p{font-size:15px;margin-top:10px}#notes{margin-top:32px;border-top:1px solid #c3d6da;color:#465f65;font-size:14px}.art{position:absolute;right:34px;top:42px;width:100px}svg{vertical-align:middle}mark{background:#e0efdf;color:inherit}#score{font-weight:700} @media(max-width:920px){.line{display:inline}.paper{padding:20px}.pass{font-size:19px}.art{width:68px}}@media(max-width:640px){header{align-items:start;flex-direction:column}.art{display:none}h1{font-size:28px}.q{flex-wrap:wrap;gap:8px;font-size:15px}.q .prompt{width:calc(100% - 40px)}.slot{margin-left:38px;flex:1}.steps{gap:13px}.pass{font-size:18px}.paper{margin:14px 0}.cta{padding:12px}.phrase{white-space:normal}}
+.pass{max-width:62ch}.phrase{display:inline;white-space:normal}details.q{display:block}footer{flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.grid button{margin:0}.art{pointer-events:none}button:disabled{cursor:default}.paper[hidden]{display:none}
+.attempt-actions,.passage-nav{display:flex;gap:8px;flex-wrap:wrap}.attempt-actions{margin-top:14px;justify-content:flex-end}.attempt-actions button,.passage-nav button{min-height:42px;border:1px solid #a1b9bc;border-radius:9px;padding:8px 12px;background:#f8fcfc}.passage-nav{margin-top:18px}.passage-nav button{min-width:42px;font-weight:650}.passage-nav .answered{background:#e2edeb}.passage-nav [aria-current]{outline:2px solid #286353;outline-offset:2px}.passage-nav .good{background:#d4efdf;border-color:#6b9e83;color:#164b32}.passage-nav .bad{background:#fbe1dc;border-color:#c1847a;color:#782b22}#status{margin:10px 0 0;color:#704135}
+.q.selected-choice{border-color:#2563eb;box-shadow:0 0 0 1px #2563eb}
+</style>
+<main><header><a href="./" style="color:inherit">← Library</a><b>Level 1 · Drill 3</b><div class="steps" id="steps"></div></header>
+<div id="attempt-actions" class="attempt-actions"></div><p id="status" role="status" hidden></p>
+<section class="paper" id="reading-paper"><div class="row"><small>Passage 1 of 15</small><div class="clock" role="timer" aria-label="Practice timer"><svg width="20" height="24" viewBox="0 0 24 26" fill="none" stroke="#769391" stroke-width="1.8"><circle cx="12" cy="15" r="9"/><path d="M12 6V2M8 2h8M12 15l4-4M19 8l2-2"/></svg><span id="elapsed">00:00</span></div></div>
+<h1></h1><p id="pass" class="pass"></p></section>
+<section id="task"></section><footer id="foot"></footer><nav id="passage-nav" class="passage-nav" aria-label="Passage numbers"></nav></main>
+<script>
+const el=id=>document.getElementById(id),colors=['#ffe5ad','#dce2ff','#c9ebe5'];
+const bank=[
+  {
+    "id": "D03-01",
+    "t": "Cinema",
+    "p": "Following the partition of India in 1947, the development of Bengali filmmaking in East Pakistan faced significant technical obstacles. A breakthrough came in 1956 with the release of [0], the territory's pioneering Bengali sound feature. Abdul Jabbar Khan used a second-hand camera to shoot the film at several locations around Dhaka. Although the footage was recorded locally, [2] were carried out at [1]. The production thus involved technical work in two widely separated cities. Its completion demonstrated that a locally shot feature could be produced even when essential services had to be obtained elsewhere.",
+    "a": [
+      "Mukh O Mukhosh",
+      "Shahnoor Studio in Lahore",
+      "editing and printing"
+    ],
+    "q": [
+      "Which film marked a breakthrough?",
+      "Where was the film edited?",
+      "Which tasks were performed there?"
+    ],
+    "w": [
+      "A breakthrough came in 1956 with the release of Mukh O Mukhosh, the territory's pioneering Bengali sound feature.",
+      "Although the footage was recorded locally, editing and printing were carried out at Shahnoor Studio in Lahore.",
+      "Although the footage was recorded locally, editing and printing were carried out at Shahnoor Studio in Lahore."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "A comparison of filmmaking expenses in two cities.",
+        "Not Given",
+        "Dhaka and Lahore are named, but neither city's production costs are supplied. Missing key: financial comparison.",
+        "A"
+      ],
+      [
+        "A reference to early filmmakers' dependence on external technical services.",
+        "True",
+        "“editing and printing were carried out at Shahnoor Studio in Lahore” while footage was recorded locally. Editing and printing → technical services (category synonym); Lahore versus local filming → external dependence (contextual compression).",
+        "B"
+      ],
+      [
+        "An account of a feature whose editing was completed in the city where it was shot.",
+        "False",
+        "shooting took place around Dhaka, whereas editing took place in Lahore. The option incorrectly makes the locations identical.",
+        "C"
+      ]
+    ],
+    "correct": 1
+  },
+  {
+    "id": "D03-02",
+    "t": "Jamdani",
+    "p": "The intricate designs of Jamdani, a light cotton textile traditionally produced around Dhaka, might appear to have been added to the fabric after weaving. In fact, craftspeople create [0] directly on the loom. The technique involves inserting [1] at particular points rather than carrying each decorative thread across the entire width of the cloth. This approach allows individual patterns to emerge as the fabric itself is being made. The complexity of the designs makes production a time-consuming activity. Knowledge of the craft is frequently passed from parents to children in [2].",
+    "a": [
+      "the motifs",
+      "additional threads",
+      "family workshops"
+    ],
+    "q": [
+      "What is created during weaving?",
+      "What is inserted selectively?",
+      "Where is knowledge passed on?"
+    ],
+    "w": [
+      "In fact, craftspeople create the motifs directly on the loom.",
+      "The technique involves inserting additional threads at particular points rather than carrying each decorative thread across the entire width of the cloth.",
+      "Knowledge of the craft is frequently passed from parents to children in family workshops."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "Details of how decoration is incorporated into a textile during manufacture.",
+        "True",
+        "“create the motifs directly on the loom” and “inserting additional threads at particular points” establish the method. Motifs → decoration (category synonym); weaving → manufacture (category synonym); inserting threads → incorporation (grammatical or relational reformulation; word-form change).",
+        "A"
+      ],
+      [
+        "An explanation of why younger weavers prefer brighter colours.",
+        "Not Given",
+        "children learn the craft, but their colour preferences and reasons are not stated.",
+        "B"
+      ],
+      [
+        "A description of motifs applied only after the cloth has been woven.",
+        "False",
+        "the patterns emerge while the fabric is made, not exclusively afterwards. The timing is reversed.",
+        "C"
+      ]
+    ],
+    "correct": 0
+  },
+  {
+    "id": "D03-03",
+    "t": "Sundarbans",
+    "p": "The value of the Sundarbans is often associated with its wildlife, yet mangrove forests also perform a protective function along the coast. During a cyclone, [0] driven towards the land can threaten settlements and embankments. The resistance offered by [1] slows the flow of water. This effect can reduce the exposure of [2] to the force of a storm surge. A World Bank study published in 2017 examined the protective capacity of mangroves at seven locations in Bangladesh. Such protection is not uniform, and its potential depends on local conditions.",
+    "a": [
+      "seawater",
+      "mangrove vegetation",
+      "coastal infrastructure"
+    ],
+    "q": [
+      "What threatens coastal settlements?",
+      "What slows the water?",
+      "What may receive protection?"
+    ],
+    "w": [
+      "During a cyclone, seawater driven towards the land can threaten settlements and embankments.",
+      "The resistance offered by mangrove vegetation slows the flow of water.",
+      "This effect can reduce the exposure of coastal infrastructure to the force of a storm surge."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "A comparison of the maintenance costs of coastal defences.",
+        "Not Given",
+        "embankments are mentioned, but maintenance costs are not compared.",
+        "A"
+      ],
+      [
+        "A description of vegetation accelerating water movement during storms.",
+        "False",
+        "“slows the flow of water” contradicts accelerating it.",
+        "B"
+      ],
+      [
+        "An explanation of a natural mechanism that may lessen damage to coastal structures.",
+        "True",
+        "“resistance offered by mangrove vegetation slows the flow of water” and “can reduce the exposure of coastal infrastructure” establish mechanism and possible benefit. Vegetation → natural mechanism (category synonym; grammatical or relational reformulation); coastal infrastructure → coastal structures (synonym or equivalent wording); can → may (same qualification).",
+        "C"
+      ]
+    ],
+    "correct": 2
+  },
+  {
+    "id": "D03-04",
+    "t": "Floating gardens",
+    "p": "In parts of southern Bangladesh, [0] for extended periods, limiting conventional cultivation. Rather than waiting for the water to recede, farmers construct [1] from water hyacinth and other plant residues. [2] can be raised on these beds while the surrounding land is under water. The approach has been employed in the region for generations, particularly in districts such as Pirojpur and Gopalganj. The Food and Agriculture Organization has recognised the practice as an agricultural heritage system. Its remarkable feature is that prolonged flooding need not bring all crop production to a halt.",
+    "a": [
+      "agricultural land remains submerged",
+      "floating beds",
+      "Vegetables and spices"
+    ],
+    "q": [
+      "What limits conventional cultivation?",
+      "What supports the crops?",
+      "What can farmers raise?"
+    ],
+    "w": [
+      "In parts of southern Bangladesh, agricultural land remains submerged for extended periods, limiting conventional cultivation.",
+      "Rather than waiting for the water to recede, farmers construct floating beds from water hyacinth and other plant residues.",
+      "Vegetables and spices can be raised on these beds while the surrounding land is under water."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "A description of a farming method requiring floodwater to disappear before crops can be raised.",
+        "False",
+        "“while the surrounding land is under water” explicitly contradicts the requirement to wait.",
+        "A"
+      ],
+      [
+        "Details of an agricultural adaptation that permits cultivation during inundation.",
+        "True",
+        "“construct floating beds” and “Vegetables and spices can be raised on these beds while the surrounding land is under water.” Inundation → submerged land (synonym or equivalent wording); floating beds → agricultural adaptation (category synonym; contextual paraphrase); permits → can be raised (grammatical or relational reformulation).",
+        "B"
+      ],
+      [
+        "Figures comparing the market value of crops from floating and conventional farms.",
+        "Not Given",
+        "crop types are listed but prices and comparative market values are absent.",
+        "C"
+      ]
+    ],
+    "correct": 1
+  },
+  {
+    "id": "D03-05",
+    "t": "Quantum physics",
+    "p": "In 1924, Satyendra Nath Bose, then working at the University of Dhaka, sent a paper on [0] to [1]. Bose had developed a new approach to counting the possible states of light particles. His method enabled him to derive an established law of radiation without relying on classical electrodynamics. Einstein recognised the significance of the work and translated the paper into German for publication. He subsequently extended Bose's approach to [2]. What had begun as an investigation of light thus contributed to a much broader development in quantum physics.",
+    "a": [
+      "radiation",
+      "Albert Einstein",
+      "particles of matter"
+    ],
+    "q": [
+      "What was initially investigated?",
+      "Who recognised the work?",
+      "What was the later application?"
+    ],
+    "w": [
+      "In 1924, Satyendra Nath Bose, then working at the University of Dhaka, sent a paper on radiation to Albert Einstein.",
+      "In 1924, Satyendra Nath Bose, then working at the University of Dhaka, sent a paper on radiation to Albert Einstein.",
+      "He subsequently extended Bose's approach to particles of matter."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "An account of a scientific method being extended beyond its original subject.",
+        "True",
+        "“extended Bose's approach to particles of matter” follows the original work on radiation. Approach → scientific method (synonym or equivalent wording); light versus matter → beyond original subject (contextual compression; comparison or contrast).",
+        "A"
+      ],
+      [
+        "A reference to the payment Bose received for his publication.",
+        "Not Given",
+        "publication is described, but remuneration is not mentioned.",
+        "B"
+      ],
+      [
+        "An account of Einstein restricting Bose's method exclusively to light.",
+        "False",
+        "the extension to matter explicitly contradicts exclusive restriction to light.",
+        "C"
+      ]
+    ],
+    "correct": 0
+  },
+  {
+    "id": "D03-06",
+    "t": "Architecture",
+    "p": "The Sixty Dome Mosque in Bagerhat belongs to a group of monuments associated with the development of the medieval city of Khalifatabad. Despite its familiar name, the main roof of the mosque comprises [0]. Seven of these, arranged along the central row, reflect the form of [1]. Inside the building, [2] support a network of arches beneath the roof. This arrangement divides the extensive prayer hall into a series of smaller spaces. The number of internal supports therefore corresponds to the number in the building's name, whereas the number of roof domes does not.",
+    "a": [
+      "77 domes",
+      "traditional Bengali huts",
+      "60 stone pillars"
+    ],
+    "q": [
+      "How many main roof domes?",
+      "What influenced the central forms?",
+      "What supports the arches?"
+    ],
+    "w": [
+      "Despite its familiar name, the main roof of the mosque comprises 77 domes.",
+      "Seven of these, arranged along the central row, reflect the form of traditional Bengali huts.",
+      "Inside the building, 60 stone pillars support a network of arches beneath the roof."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "An explanation of the financial resources required to construct the mosque.",
+        "Not Given",
+        "the structure is described, but its financing is not.",
+        "A"
+      ],
+      [
+        "A description of a building whose name accurately states its main roof dome count.",
+        "False",
+        "the name says sixty, but the roof comprises 77 domes.",
+        "B"
+      ],
+      [
+        "A comparison between the numbers of two architectural features.",
+        "True",
+        "“77 domes” and “60 stone pillars” are explicitly contrasted in the final sentence. Domes and pillars → architectural features (category synonym); numerical contrast → comparison (grammatical or relational reformulation; comparison or contrast).",
+        "C"
+      ]
+    ],
+    "correct": 2
+  },
+  {
+    "id": "D03-07",
+    "t": "Satellites",
+    "p": "Mapping the extent of flooding in Bangladesh from space presents a particular difficulty during the monsoon. [0] can obscure the ground in conventional optical satellite images. A regional flood-mapping system developed through the SERVIR programme instead employs [1] from Sentinel-1 satellites. Unlike ordinary optical imagery, radar can obtain information about the surface through cloud cover. The system also uses [2] to estimate the depth of inundation. Its usefulness therefore extends beyond simply identifying where water is present.",
+    "a": [
+      "Thick cloud",
+      "radar data",
+      "elevation data"
+    ],
+    "q": [
+      "What obstructs optical imagery?",
+      "What alternative data are employed?",
+      "What helps estimate flood depth?"
+    ],
+    "w": [
+      "Thick cloud can obscure the ground in conventional optical satellite images.",
+      "A regional flood-mapping system developed through the SERVIR programme instead employs radar data from Sentinel-1 satellites.",
+      "The system also uses elevation data to estimate the depth of inundation."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "A reference to the financial savings achieved through satellite-based flood monitoring.",
+        "Not Given",
+        "no monetary savings are reported.",
+        "A"
+      ],
+      [
+        "An explanation of a technological feature that enables observation despite poor visibility from space.",
+        "True",
+        "“radar can obtain information about the surface through cloud cover.” Radar's cloud penetration → technological feature (category synonym; contextual paraphrase); obtaining surface information → observation (synonym or equivalent wording); despite poor visibility → optical obstruction contrasted with radar (grammatical or relational reformulation; contextual compression).",
+        "B"
+      ],
+      [
+        "A description of radar that, like optical imagery, cannot obtain surface information through clouds.",
+        "False",
+        "radar can obtain information through cloud, the opposite of the stated inability.",
+        "C"
+      ]
+    ],
+    "correct": 1
+  },
+  {
+    "id": "D03-08",
+    "t": "Irrigation",
+    "p": "The operation of diesel-powered irrigation pumps in rural Bangladesh requires a regular supply of fuel. Fluctuations in [0] can consequently affect the cost of agricultural production. A solar irrigation programme administered by IDCOL seeks to address this dependence by harnessing energy from [1]. Under its fee-for-service model, farmers pay for [2] rather than having to purchase the pump themselves. The programme is particularly relevant to areas beyond the reach of the electricity grid. Its significance lies not merely in the source of energy, but also in the way farmers can obtain access to the equipment's services.",
+    "a": [
+      "petroleum prices",
+      "sunlight",
+      "irrigation services"
+    ],
+    "q": [
+      "What creates price exposure?",
+      "What energy source is harnessed?",
+      "What do farmers pay for?"
+    ],
+    "w": [
+      "Fluctuations in petroleum prices can consequently affect the cost of agricultural production.",
+      "A solar irrigation programme administered by IDCOL seeks to address this dependence by harnessing energy from sunlight.",
+      "Under its fee-for-service model, farmers pay for irrigation services rather than having to purchase the pump themselves."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "A description of an arrangement giving farmers access to equipment without requiring individual ownership.",
+        "True",
+        "“farmers pay for irrigation services rather than having to purchase the pump themselves.” Paying for services → access without ownership (contextual paraphrase; scope or qualification); pump → equipment (category synonym).",
+        "A"
+      ],
+      [
+        "A comparison of the average crop yields achieved by solar and diesel pumps.",
+        "Not Given",
+        "the energy sources are discussed, but crop yields are not compared.",
+        "B"
+      ],
+      [
+        "An account of a payment model requiring every participating farmer to purchase a pump.",
+        "False",
+        "the fee-for-service model explicitly avoids requiring farmers to buy the pump themselves.",
+        "C"
+      ]
+    ],
+    "correct": 0
+  },
+  {
+    "id": "D03-09",
+    "t": "Rehydration",
+    "p": "During the 1960s, researchers in Dhaka investigated ways of treating the severe fluid loss associated with [0]. Intravenous treatment required equipment and trained personnel, resources that were limited in many settings. A significant finding was that the intestine remained capable of absorbing [2] during acute diarrhoea when [1] was included in the solution. This discovery helped establish oral rehydration therapy as a practical approach to replacing lost fluids. Researchers in Calcutta also contributed to its development. The breakthrough depended on exploiting a biological function that continued to operate even during illness.",
+    "a": [
+      "cholera",
+      "glucose",
+      "water and salts"
+    ],
+    "q": [
+      "Which illness was investigated?",
+      "What was added to the solution?",
+      "What could still be absorbed?"
+    ],
+    "w": [
+      "During the 1960s, researchers in Dhaka investigated ways of treating the severe fluid loss associated with cholera.",
+      "A significant finding was that the intestine remained capable of absorbing water and salts during acute diarrhoea when glucose was included in the solution.",
+      "A significant finding was that the intestine remained capable of absorbing water and salts during acute diarrhoea when glucose was included in the solution."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "An account of the salaries paid to researchers working on rehydration.",
+        "Not Given",
+        "research locations are supplied, not salaries.",
+        "A"
+      ],
+      [
+        "A reference to the complete inability of the intestine to absorb fluids during acute diarrhoea even with glucose.",
+        "False",
+        "the intestine “remained capable of absorbing water and salts” with glucose.",
+        "B"
+      ],
+      [
+        "An explanation of a physiological capacity that made a simpler treatment possible.",
+        "True",
+        "that same capacity “helped establish oral rehydration therapy.” Physiological capacity → intestinal absorption (category synonym); simpler treatment → oral approach contrasted with equipment-dependent intravenous treatment (contextual paraphrase; contextual compression); made possible → helped establish (contributory not sole cause).",
+        "C"
+      ]
+    ],
+    "correct": 2
+  },
+  {
+    "id": "D03-10",
+    "t": "Arsenic",
+    "p": "The widespread installation of [0] in Bangladesh was intended to reduce exposure to diseases associated with contaminated surface water. Groundwater appeared to offer a practical alternative. However, the water from the newly installed wells had not been tested for [1], a substance capable of causing serious illness following prolonged exposure. The subsequent discovery of contamination revealed a major limitation of the original approach. Identifying safe sources required [2] rather than relying solely on the type of water supply. A measure designed to address one public health problem had thus exposed a previously unrecognised hazard.",
+    "a": [
+      "tube wells",
+      "arsenic",
+      "chemical testing"
+    ],
+    "q": [
+      "What was installed widely?",
+      "Which contaminant was overlooked?",
+      "What was required to identify safety?"
+    ],
+    "w": [
+      "The widespread installation of tube wells in Bangladesh was intended to reduce exposure to diseases associated with contaminated surface water.",
+      "However, the water from the newly installed wells had not been tested for arsenic, a substance capable of causing serious illness following prolonged exposure.",
+      "Identifying safe sources required chemical testing rather than relying solely on the type of water supply."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "A description of arsenic screening conducted before the wells were introduced.",
+        "False",
+        "the water “had not been tested for arsenic.” The option reverses the stated absence of testing.",
+        "A"
+      ],
+      [
+        "An account of an unforeseen health risk associated with a preventive measure.",
+        "True",
+        "tube wells were intended to reduce disease exposure, but contamination was subsequently discovered. Preventive measure → well installation (category synonym; grammatical or relational reformulation); unforeseen health risk → previously unrecognised hazard (synonym or equivalent wording; contextual compression).",
+        "B"
+      ],
+      [
+        "A comparison of the installation costs of wells in different districts.",
+        "Not Given",
+        "neither district-specific installation costs nor a comparison is supplied.",
+        "C"
+      ]
+    ],
+    "correct": 1
+  },
+  {
+    "id": "D03-11",
+    "t": "Biogas",
+    "p": "A biogas programme operating in Bangladesh since 2006 has supported installations for households and agricultural enterprises. The plants provide a means of producing gas for [0], reducing reliance on traditional biomass fuels. Yet fuel is not the only useful product of the process. The material remaining after gas production can be used as [1] for [2]. IDCOL has financed both brick-and-cement installations and prefabricated digesters. The technology therefore links household energy provision with the recovery of agricultural resources.",
+    "a": [
+      "cooking",
+      "organic fertilizer",
+      "crops and fish ponds"
+    ],
+    "q": [
+      "What is the gas used for?",
+      "What other product is recovered?",
+      "Where can it be used?"
+    ],
+    "w": [
+      "The plants provide a means of producing gas for cooking, reducing reliance on traditional biomass fuels.",
+      "The material remaining after gas production can be used as organic fertilizer for crops and fish ponds.",
+      "The material remaining after gas production can be used as organic fertilizer for crops and fish ponds."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "Examples of useful outputs from a single technology.",
+        "True",
+        "“gas for cooking” and “organic fertilizer” are two useful outputs (category synonym); the same plants produce both (compression).",
+        "A"
+      ],
+      [
+        "A comparison of the working lives of the two types of installation.",
+        "Not Given",
+        "two construction types are mentioned, but their lifespans are not compared.",
+        "B"
+      ],
+      [
+        "A reference to a process that produces cooking fuel but no useful fertilizer.",
+        "False",
+        "the remaining material can be used as fertilizer, directly contradicting the claimed absence of that useful output.",
+        "C"
+      ]
+    ],
+    "correct": 0
+  },
+  {
+    "id": "D03-12",
+    "t": "Vultures",
+    "p": "The decline of vultures in Bangladesh forms part of a wider phenomenon observed across South Asia. Although these birds feed on [0], the food itself became a source of danger when cattle were treated with the veterinary drug [1]. Residues of the drug in carcasses can be toxic to vultures that consume them. Bangladesh banned the production, distribution and sale of veterinary diclofenac in 2010. Two [2] were subsequently declared in 2014. These measures reflect the recognition that protecting scavenging birds involves addressing hazards associated with livestock treatment as well as their habitat.",
+    "a": [
+      "animal remains",
+      "diclofenac",
+      "Vulture Safe Zones"
+    ],
+    "q": [
+      "What do vultures feed on?",
+      "Which drug posed a threat?",
+      "What protective areas were declared?"
+    ],
+    "w": [
+      "Although these birds feed on animal remains, the food itself became a source of danger when cattle were treated with the veterinary drug diclofenac.",
+      "Although these birds feed on animal remains, the food itself became a source of danger when cattle were treated with the veterinary drug diclofenac.",
+      "Two Vulture Safe Zones were subsequently declared in 2014."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "Figures illustrating the recovery of vulture populations after the ban.",
+        "Not Given",
+        "dates of measures are given, not population recovery figures.",
+        "A"
+      ],
+      [
+        "A description of diclofenac being harmless to vultures consuming contaminated carcasses.",
+        "False",
+        "residues “can be toxic to vultures”; harmlessness contradicts that stated hazard.",
+        "B"
+      ],
+      [
+        "An explanation of how a practice involving domestic animals can endanger wild birds.",
+        "True",
+        "cattle treatment leaves drug residues in carcasses eaten by vultures. Domestic animals → cattle (category synonym); veterinary treatment → practice (category synonym); exposure through feeding → mechanism of danger (grammatical or relational reformulation; contextual compression).",
+        "C"
+      ]
+    ],
+    "correct": 2
+  },
+  {
+    "id": "D03-13",
+    "t": "Paharpur",
+    "p": "The remains of the Buddhist monastery at Paharpur provide evidence of a remarkable architectural tradition in Bengal. The complex was designed as a symmetrical unit adapted to [0]. Its carved decoration, executed in [1], represents another significant aspect of the site. However, the importance of the monastery extends beyond the surviving structures in Bangladesh. UNESCO identifies its architectural form as an influence on subsequent temple construction in [2]. The site thus offers insight into the movement of architectural ideas across regions rather than merely the history of a single settlement.",
+    "a": [
+      "its religious function",
+      "stone and terracotta",
+      "Myanmar and Java"
+    ],
+    "q": [
+      "What was the complex adapted to?",
+      "Which materials formed the decoration?",
+      "Where did the design influence construction?"
+    ],
+    "w": [
+      "The complex was designed as a symmetrical unit adapted to its religious function.",
+      "Its carved decoration, executed in stone and terracotta, represents another significant aspect of the site.",
+      "UNESCO identifies its architectural form as an influence on subsequent temple construction in Myanmar and Java."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "A claim that the monastery's architectural influence remained confined to Bengal.",
+        "False",
+        "the passage explicitly identifies influence in Myanmar and Java, outside Bengal.",
+        "A"
+      ],
+      [
+        "A reference to the transmission of a building tradition beyond its original region.",
+        "True",
+        "“its architectural form as an influence on subsequent temple construction in Myanmar and Java.” Architectural form → building tradition (contextual paraphrase); influence on later construction abroad → transmission beyond original region (grammatical or relational reformulation; contextual compression).",
+        "B"
+      ],
+      [
+        "An account of the routes travelled by individual craftsmen between the sites.",
+        "Not Given",
+        "influence is described, but the journeys of particular craftsmen are not.",
+        "C"
+      ]
+    ],
+    "correct": 1
+  },
+  {
+    "id": "D03-14",
+    "t": "Rivers",
+    "p": "The Padma is a dynamic river whose channel has undergone considerable changes over recent decades. A sequence of [0] beginning in 1988 reveals alterations in both its shape and width. At different stages the river has followed a relatively straight course and has also developed a braided pattern, in which channels separate and rejoin. Particularly extensive [1] has occurred near [2]. Although erosion rates have declined in more recent years covered by the imagery, this does not imply that the riverbanks are now immune to further change. The images illustrate why the physical boundaries of land beside a major river cannot necessarily be regarded as permanent.",
+    "a": [
+      "Landsat satellite images",
+      "erosion",
+      "Harirampur"
+    ],
+    "q": [
+      "What records the changes?",
+      "Which process alters the banks?",
+      "Where was erosion extensive?"
+    ],
+    "w": [
+      "A sequence of Landsat satellite images beginning in 1988 reveals alterations in both its shape and width.",
+      "Particularly extensive erosion has occurred near Harirampur.",
+      "Particularly extensive erosion has occurred near Harirampur."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "A reference to a decline in a natural process without the disappearance of its associated risk.",
+        "True",
+        "“erosion rates have declined” but this “does not imply that the riverbanks are now immune to further change.” Erosion → natural process (category synonym); decline without immunity → reduced activity without elimination of risk (scope or qualification; contextual compression).",
+        "A"
+      ],
+      [
+        "Figures showing how many households moved away from the river.",
+        "Not Given",
+        "no household relocation counts are supplied.",
+        "B"
+      ],
+      [
+        "A description of riverbanks that are now immune to further change.",
+        "False",
+        "the text explicitly rejects the implication of immunity to further change; it presents continued risk, not immunity.",
+        "C"
+      ]
+    ],
+    "correct": 0
+  },
+  {
+    "id": "D03-15",
+    "t": "Muslin",
+    "p": "The revival of Dhaka muslin involves more than recovering traditional weaving techniques. [0], an indigenous cotton associated with the textile, had become extremely scarce in Bangladesh. Changes in agricultural land use and the prevalence of modern cotton varieties contributed to its decline. Researchers at the [1] have succeeded in cultivating the plant experimentally after years of collection and conservation work. The accomplishment has renewed prospects for the revival of the textile, although growing the cotton is only one component of that undertaking. The recovery of a craft can therefore depend on the conservation of [2].",
+    "a": [
+      "Phuti karpas",
+      "Cotton Research Institute in Gazipur",
+      "a biological resource"
+    ],
+    "q": [
+      "Which cotton became scarce?",
+      "Where was it cultivated experimentally?",
+      "What does craft recovery depend on?"
+    ],
+    "w": [
+      "Phuti karpas, an indigenous cotton associated with the textile, had become extremely scarce in Bangladesh.",
+      "Researchers at the Cotton Research Institute in Gazipur have succeeded in cultivating the plant experimentally after years of collection and conservation work.",
+      "The recovery of a craft can therefore depend on the conservation of a biological resource."
+    ],
+    "prompt": "Which information is contained in the passage?",
+    "h": [
+      [
+        "A comparison of the selling prices of historical and newly produced muslin.",
+        "Not Given",
+        "the passage does not supply historical or modern prices.",
+        "A"
+      ],
+      [
+        "An account of a revival involving no effort to recover the traditional cotton plant.",
+        "False",
+        "researchers explicitly collected, conserved and cultivated the cotton plant; the claim of no effort contradicts this work.",
+        "B"
+      ],
+      [
+        "A reference to the restoration of a natural raw material associated with a traditional industry.",
+        "True",
+        "“succeeded in cultivating the plant experimentally after years of collection and conservation work.” Phuti karpas → natural raw material (category synonym); successful cultivation after scarcity → restoration (contextual paraphrase; contextual compression); muslin production → traditional industry (category synonym). This does not imply full commercial recovery.",
+        "C"
+      ]
+    ],
+    "correct": 2
+  }
+];
+const params=new URLSearchParams(location.search);
+const defaultMode=[0,1,2].includes(Number(params.get('mode')))?Number(params.get('mode')):0;
+const defaultLimit=defaultMode?Math.min(3600,Math.max(1,Number(params.get('seconds'))||60)):0;
+const guest=sessionStorage.getItem('speed.guest.v1'), N=bank.length;
+let guestId;
+try{guestId=JSON.parse(guest)?.id}catch{}
+const saveKey='speed.drill3.checkpoint.v1.'+(guestId??'guest');
+const orderKey='speed.drill3.last-order.v1.'+(guestId??'guest');
+el('reading-paper').querySelector('.clock').style.cssText='padding:4px 10px;border-radius:20px;background:'+(['#dcecd9','#dceefe','#ece1f8','#ffedc1','#ffdbd7'][Number(params.get('colour'))]||'#dcecd9');
+
+let order, attempts, mode, limit, attemptId, pos, stage, active, started, elapsed, done, saved, timer;
+let priorOrder=read(orderKey);
+function read(key){
+ try{return JSON.parse(localStorage.getItem(key))}catch{return null}
+}
+function write(key,value){
+ try{
+  if(value===null)localStorage.removeItem(key);
+  else localStorage.setItem(key,JSON.stringify(value));
+  return true
+ }catch{return false}
+}
+function shuffle(items,first){
+ const result=[...items];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]]
+ }
+ if(result.length>1&&result[0]===first){
+  const j=1+Math.floor(Math.random()*(result.length-1));
+  [result[0],result[j]]=[result[j],result[0]]
+ }
+ return result
+}
+function status(message=''){
+ el('status').textContent=message;
+ el('status').hidden=!message
+}
+function landing(message=''){
+ clearInterval(timer);
+ const checkpoint=read(saveKey);
+ el('reading-paper').hidden=true;
+ for(const id of ['steps','attempt-actions','passage-nav','foot'])el(id).innerHTML='';
+ el('task').innerHTML='<section class="paper"><h1>Drill 3</h1>'+
+   (checkpoint?'<button class="cta" onclick="resume()">Resume</button> ':'')+
+   '<button class="cta" onclick="start()">Start new attempt</button></section>';
+ status(message)
+}
+function start(){
+ order=shuffle(bank.map((_,i)=>i),priorOrder?.[0]);
+ priorOrder=order;
+ write(orderKey,order);
+ attempts=order.map(()=>({shade:Math.floor(Math.random()*3),picks:[-1,-1,-1],chosen:-1,
+   order:[0,1,2],expired:false,locked:false,ms:0}));
+ mode=defaultMode;
+ limit=defaultLimit;
+ attemptId=String(Date.now())+'-'+Math.random();
+ elapsed=0;
+ begin(0,0)
+}
+function resume(){
+ const checkpoint=read(saveKey);
+ if(!checkpoint){landing('No saved attempt is available.');return}
+ ({order,attempts,mode,limit,attemptId,elapsed}=checkpoint);
+ begin(checkpoint.pos,checkpoint.stage)
+}
+function begin(index,phase){
+ clearInterval(timer);
+ done=false;
+ saved=false;
+ started=performance.now();
+ status();
+ showPage(index,phase);
+ timer=setInterval(tick,200);
+ tick()
+}
+const score=(r,index)=>r.picks.filter((v,i)=>v===i).length+Number(r.chosen===bank[order[index]].correct);
+const total=()=>attempts.reduce((s,r,i)=>s+score(r,i),0);
+function clockDelta(){
+ return stage===2?0:performance.now()-started
+}
+function recordTime(){
+ const delta=clockDelta();
+ elapsed+=delta;
+ attempts[pos].ms+=delta;
+ started=performance.now()
+}
+function tick(){
+ if(done)return false;
+ if(stage===2)return true;
+ const used=mode===1?attempts[pos].ms:elapsed;
+ const left=limit-Math.floor((used+clockDelta())/1000);
+ el('elapsed').textContent=limit?[Math.floor(Math.max(0,left)/60),Math.max(0,left)%60].map(n=>String(n).padStart(2,'0')).join(':'):'Untimed';
+ if(limit&&left<=0){
+  attempts[pos].expired=true;
+  if(mode===2)finishSet();
+  else submit();
+  return false
+ }
+ return true
+}
+function saveAndExit(){
+ if(!tick()&&done)return;
+ recordTime();
+ if(write(saveKey,{order,attempts,mode,limit,attemptId,elapsed,pos,stage}))landing('Progress saved.');
+ else status('This browser could not save your progress.')
+}
+function exit(){
+ landing()
+}
+function finishSet(confirmIncomplete=false){
+ if(done)return;
+ if(confirmIncomplete&&attempts.some(r=>r.chosen<0||r.picks.includes(-1))&&
+   !confirm('Some answers are blank. Finish the set?'))return;
+ recordTime();
+ done=true;
+ clearInterval(timer);
+ if(read(saveKey)?.attemptId===attemptId)write(saveKey,null);
+ try{
+  if(guestId&&guest===sessionStorage.getItem('speed.guest.v1')){
+   const key='speed.'+guestId, rows=read(key)||[];
+   rows.push({drill:'Drill 3',date:Date.now(),score:total(),total:N*4,time:Math.floor(elapsed/1000),mode:['Untimed','Per passage','Whole set'][mode]});
+   saved=write(key,rows)
+  }
+ }catch{}
+ showPage(pos,3)
+}
+function submit(){
+ if(done||stage===2)return;
+ recordTime();
+ attempts[pos].locked=true;
+ if(attempts.every(row=>row.locked)){finishSet();showPage(pos,2)}
+ else showPage(pos,2)
+}
+function showPage(index,phase){
+ pos=index;
+ stage=phase;
+ active=-1;
+ draw();
+ scrollTo(0,0)
+}
+function navigate(index){
+ if(done){showPage(index,2);return}
+ if(!tick())return;
+ recordTime();
+ showPage(index,attempts[index].locked?2:0);
+ tick()
+}
+function nextUnfinished(){
+ const next=attempts.findIndex((row,index)=>index>pos&&!row.locked);
+ const previous=attempts.findIndex(row=>!row.locked);
+ if(next!==-1)navigate(next);
+ else if(previous!==-1)navigate(previous);
+ else finishSet()
+}
+function ask(index){
+ if(!tick())return;
+ active=index;
+ attempts[pos].picks[index]=-1;
+ draw();
+ document.querySelector('.phrase')?.focus()
+}
+function assign(index){
+ const row=attempts[pos];
+ if(!tick()||active<0||row.picks.includes(index))return;
+ row.picks[active]=index;
+ active=row.picks.indexOf(-1);
+ draw();
+ (document.querySelector('.phrase')||document.querySelector('.cta'))?.focus()
+}
+function chooseInformation(index){
+ if(!tick())return;
+ attempts[pos].chosen=index;
+ if(mode===2)draw();
+ else submit()
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function draw(){
+ const d=bank[order[pos]],r=attempts[pos],count=r.picks.filter(v=>v>=0).length;
+ const task=el('task'),foot=el('foot'),paper=el('reading-paper');
+ paper.hidden=stage===3;
+ el('attempt-actions').innerHTML=done?'':'<button onclick="saveAndExit()">Save and Exit</button><button onclick="exit()">Exit without saving</button>';
+ el('passage-nav').innerHTML=attempts.map((row,index)=>{
+  const complete=row.picks.every(pick=>pick>=0)&&row.chosen>=0;
+  const status=done?(score(row,index)===4?'correct':'incorrect'):(complete?'answered':'unanswered');
+  const style=done?(status==='correct'?'good':'bad'):(complete?'answered':'');
+  const current=stage!==3&&pos===index?' aria-current="step"':'';
+  return `<button class="${style}"${current} aria-label="Passage ${index+1}, ${status}" onclick="navigate(${index})">${index+1}</button>`;
+ }).join('');
+ el('steps').innerHTML=['1  Find details','2  Locate information','3  Review'].map((s,i)=>'<span class="'+(Math.min(2,stage)===i?'current':'')+'">'+s+'</span>').join('');
+ if(stage===3){
+  task.innerHTML='<section class="paper"><h1>Review your answers</h1><p>'+total()+' / '+(N*4)+' correct. Choose a passage number to review its answers.</p></section>';
+  foot.innerHTML='<a href="./" style="color:inherit">← Library</a>'+(saved?'<a href="./#history" style="color:inherit">My Performance</a>':'')+'<button class="cta" onclick="start()">Try again ↻</button>';return
+ }
+ paper.querySelector('small').textContent='Passage '+(pos+1)+' of '+N;
+ paper.querySelector('h1').textContent=d.t;
+ if(stage===2)el('elapsed').textContent=r.expired?'Time up':'Review';
+ el('pass').innerHTML=esc(d.p).replace(/\[(\d)\]/g,(_,k)=>{
+  const i=+k;
+  if(stage===2||r.picks.includes(i))return '<mark>'+esc(d.a[i])+'</mark>';
+  if(stage!==0||active<0)return esc(d.a[i]);
+  return `<button class="phrase" style="--c:${colors[(i+r.shade)%3]}" onclick="assign(${i})">${esc(d.a[i])}</button>`
+ });
+ if(stage===0){
+  task.innerHTML='<h2>Find three details</h2><p class="hint">Choose a question, then select a highlighted phrase above. Select a filled answer to change it.</p>'+d.q.map((q,i)=>`<button class="q ${active===i?'active':''}" onclick="ask(${i})"><span class="num">${i+1}</span><span class="prompt">${esc(q)}</span><span class="slot ${r.picks[i]>=0?'filled':''}">${r.picks[i]>=0?esc(d.a[r.picks[i]])+' ×':active===i?'Choose above ↑':'Select answer'}</span></button>`).join('');
+  foot.innerHTML=(pos?'<button onclick="navigate(pos-1)">← Previous</button>':'')+
+    (pos<N-1?'<button onclick="navigate(pos+1)">Next passage →</button>':'')+
+    '<button onclick="finishSet(true)">Finish set</button>'+
+    `<button class="cta" ${count<3?'disabled':''} onclick="showPage(pos,1)">Locate information →</button>`;
+ }else if(stage===1){
+  task.innerHTML='<h2>'+esc(d.prompt)+'</h2><p class="hint">'+(mode===2?'You can change your choice until you finish the set.':'Choosing an option submits this passage.')+'</p>'+r.order.map(k=>`<button class="q ${r.chosen===k?'selected-choice':''}" aria-pressed="${r.chosen===k}" onclick="chooseInformation(${k})"><span class="num">${d.h[k][3]}</span><span class="prompt">${esc(d.h[k][0])}</span></button>`).join('');
+  foot.innerHTML='<button onclick="showPage(pos,0)">← Back to details</button>'+
+    (pos+1<N?'<button onclick="navigate(pos+1)">Next passage →</button>':'')+
+    '<button class="cta" onclick="finishSet(true)">Finish set</button>';
+ }else{
+  const detail=(ok,label,title,why,expanded=false,selected=false)=>`<details class="q ${ok?'good':'bad'}${selected?' selected-choice':''}"${expanded?' open':''}><summary><span><span class="tag">${esc(label)}</span><br>${title}</span></summary><p>${esc(why)}</p></details>`;
+  task.innerHTML=`<div class="row"><h2>Review your answers</h2><b>${score(r,pos)} / 4 correct</b></div><p>${r.expired?'Time is up. ':''}${r.chosen<0?'Information question unanswered. ':r.chosen===d.correct?'Your information choice is correct. ':'Your information choice is incorrect. '}</p><h2>Information choices</h2>`+r.order.map(k=>detail(k===d.correct,d.h[k][3]+' · '+d.h[k][1]+(r.chosen===k?' · Your choice':''),esc(d.h[k][0]),d.h[k][2],true,r.chosen===k)).join('')+'<h2>Three details</h2>'+d.q.map((q,i)=>detail(r.picks[i]===i,(i+1)+' · '+(r.picks[i]===i?'Correct':'Your choice: '+(d.a[r.picks[i]]||'Unanswered')),esc(q)+'<br>Answer: '+esc(d.a[i]),d.w[i])).join('');
+  foot.innerHTML='<button onclick="document.querySelectorAll(\'details\').forEach(d=>d.open=true)">Explain all answers</button>'+(done?'<button class="cta" onclick="showPage(pos,3)">See results →</button>':'<button class="cta" onclick="nextUnfinished()">Next passage →</button>')
+ }
+}
+
+window.onpageshow=e=>{if(e.persisted&&guest!==sessionStorage.getItem('speed.guest.v1'))location.replace('./')};
+const checkpoint=read(saveKey);
+if(checkpoint) landing();
+else start();
+</script></html>
