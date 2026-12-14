@@ -1,536 +1,20 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speed Reading · Drill 1</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#233e42;background:#eaf3f7;font:16px/1.45 system-ui,sans-serif}main{width:min(880px,94%);margin:auto;padding:24px 0 60px}header,.row,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:16px;border-bottom:1px solid #c3d6da}b{font-weight:650}header b{font: bold 23px Georgia}small,.hint{color:#49646b;font-size:14px}button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:focus-visible,summary:focus-visible{outline:3px solid #23668a;outline-offset:3px}.steps{display:flex;gap:16px;font-size:14px;color:#52676b}.current{color:#205e50;font-weight:700;border-bottom:2px solid #47846c}.paper{background:#fffcf5;padding:20px 36px 27px;border:1px solid #d7ded7;border-radius:20px;box-shadow:0 5px 16px #34576108;margin:20px 0;position:relative}.paper>.row{display:grid;grid-template-columns:1fr auto 1fr;gap:4px}.clock{display:flex;align-items:center;gap:6px;color:#286353;font:600 18px system-ui;font-variant-numeric:tabular-nums}.art{transform:translateY(-20px)}@media(max-width:420px){.paper>.row small{font-size:12px}.clock{font-size:16px}.paper h1{font-size:6.6vw}}h1{font:normal 34px Georgia;margin:4px 0 14px}h2{font:600 20px system-ui;margin:0 0 5px}p{margin:4px 0 12px}.pass{font:20px/1.67 Georgia,serif;margin:0}.line{display:block}.phrase{font:inherit;line-height:1.2;padding:0;border-radius:4px;box-shadow:0 0 0 2px var(--c);background:var(--c);text-decoration:underline;text-underline-offset:3px}.q{display:flex;align-items:center;gap:14px;padding:13px 17px;background:#ffffffd9;border:1px solid #c7d8da;border-radius:13px;text-align:left;width:100%;margin:9px 0;min-height:61px}.q:hover{border-color:#638d81}.num{background:#eaf2f2;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:14px;flex:none}.slot{margin-left:auto;color:#536d71;padding:5px 12px;min-width:190px;text-align:center;border:1px dashed #a1b9bc;border-radius:8px;font-size:14px}.active{border-color:#377b68;background:#f5fffa;box-shadow:0 0 0 1px #377b68}.filled{background:#e2edeb;border:1px solid transparent;color:#224f49}footer{margin-top:18px}.cta{background:#286353;color:white;padding:12px 22px;border-radius:11px;font-weight:600}.cta:disabled{background:#c9dbdc;color:#4b6267;cursor:default}.good{background:#e6f5ea;border-color:#80b59a}.bad{background:#fff3ef;border-color:#d8aaa1}.tag{font-size:13px;font-weight:bold;color:#823f34}.good .tag{color:#226244}details{padding:10px 15px}summary{cursor:pointer;font-weight:600}summary:after{content:'+'}details[open] summary:after{content:'−'}details p{font-size:15px;margin-top:10px}#notes{margin-top:32px;border-top:1px solid #c3d6da;color:#465f65;font-size:14px}.art{position:absolute;right:34px;top:42px;width:100px}svg{vertical-align:middle}mark{background:#e0efdf;color:inherit}#score{font-weight:700} @media(max-width:920px){.line{display:inline}.paper{padding:20px}.pass{font-size:19px}.art{width:68px}}@media(max-width:640px){header{align-items:start;flex-direction:column}.art{display:none}h1{font-size:28px}.q{flex-wrap:wrap;gap:8px;font-size:15px}.q .prompt{width:calc(100% - 40px)}.slot{margin-left:38px;flex:1}.steps{gap:13px}.pass{font-size:18px}.paper{margin:14px 0}.cta{padding:12px}.phrase{white-space:normal}}
+*{box-sizing:border-box}body{margin:0;color:#233e42;background:#eaf3f7;font:16px/1.45 system-ui,sans-serif}main{width:min(880px,94%);margin:auto;padding:24px 0 60px}header,.row,footer,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-bottom:16px;border-bottom:1px solid #c3d6da}b{font-weight:650}header b{font:bold 23px Georgia}small,.hint{color:#49646b;font-size:14px}button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}button:focus-visible,summary:focus-visible{outline:3px solid #23668a;outline-offset:3px}.steps{display:flex;gap:16px;font-size:14px;color:#52676b}.current{color:#205e50;font-weight:700;border-bottom:2px solid #47846c}.paper{background:#fffcf5;padding:20px 36px 27px;border:1px solid #d7ded7;border-radius:20px;box-shadow:0 5px 16px #34576108;margin:20px 0;position:relative}.paper>.row{display:grid;grid-template-columns:1fr auto 1fr;gap:4px}.clock{display:flex;align-items:center;gap:6px;color:#286353;font:600 18px system-ui;font-variant-numeric:tabular-nums}.art{transform:translateY(-20px)}@media(max-width:420px){.paper>.row small{font-size:12px}.clock{font-size:16px}.paper h1{font-size:6.6vw}}h1{font:normal 34px Georgia;margin:4px 0 14px}h2{font:600 20px system-ui;margin:0 0 5px}p{margin:4px 0 12px}.pass{font:20px/1.67 Georgia,serif;margin:0}.line{display:block}.phrase{font:inherit;line-height:1.2;padding:0;border-radius:4px;box-shadow:0 0 0 2px var(--c);background:var(--c);text-decoration:underline;text-underline-offset:3px}.q{display:flex;align-items:center;gap:14px;padding:13px 17px;background:#ffffffd9;border:1px solid #c7d8da;border-radius:13px;text-align:left;width:100%;margin:9px 0;min-height:61px}.q:hover{border-color:#638d81}.num{background:#eaf2f2;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:14px;flex:none}.slot{margin-left:auto;color:#536d71;padding:5px 12px;min-width:190px;text-align:center;border:1px dashed #a1b9bc;border-radius:8px;font-size:14px}.active{border-color:#377b68;background:#f5fffa;box-shadow:0 0 0 1px #377b68}.filled{background:#e2edeb;border:1px solid transparent;color:#224f49}footer{margin-top:18px}.cta{background:#286353;color:white;padding:12px 22px;border-radius:11px;font-weight:600}.cta:disabled{background:#c9dbdc;color:#4b6267;cursor:default}.good{background:#e6f5ea;border-color:#80b59a}.bad{background:#fff3ef;border-color:#d8aaa1}.tag{font-size:13px;font-weight:bold;color:#823f34}.good .tag{color:#226244}details{padding:10px 15px}summary{cursor:pointer;font-weight:600}summary:after{content:'+'}details[open] summary:after{content:'−'}details p{font-size:15px;margin-top:10px}#notes{margin-top:32px;border-top:1px solid #c3d6da;color:#465f65;font-size:14px}.art{position:absolute;right:34px;top:42px;width:100px}svg{vertical-align:middle}mark{background:#e0efdf;color:inherit}#score{font-weight:700} @media(max-width:920px){.line{display:inline}.paper{padding:20px}.pass{font-size:19px}.art{width:68px}}@media(max-width:640px){header{align-items:start;flex-direction:column}.art{display:none}h1{font-size:28px}.q{flex-wrap:wrap;gap:8px;font-size:15px}.q .prompt{width:calc(100% - 40px)}.slot{margin-left:38px;flex:1}.steps{gap:13px}.pass{font-size:18px}.paper{margin:14px 0}.cta{padding:12px}.phrase{white-space:normal}}
 .pass{max-width:62ch}.phrase{display:inline;white-space:normal}details.q{display:block}footer{flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.grid button{margin:0}.art{pointer-events:none}button:disabled{cursor:default}.paper[hidden]{display:none}
 .attempt-actions,.passage-nav{display:flex;gap:8px;flex-wrap:wrap}.attempt-actions{margin-top:14px;justify-content:flex-end}.attempt-actions button,.passage-nav button{min-height:42px;border:1px solid #a1b9bc;border-radius:9px;padding:8px 12px;background:#f8fcfc}.passage-nav{margin-top:18px}.passage-nav button{min-width:42px;font-weight:650}.passage-nav .answered{background:#e2edeb}.passage-nav [aria-current]{outline:2px solid #286353;outline-offset:2px}.passage-nav .good{background:#d4efdf;border-color:#6b9e83;color:#164b32}.passage-nav .bad{background:#fbe1dc;border-color:#c1847a;color:#782b22}#status{margin:10px 0 0;color:#704135}
+/* Reading annotations are independent of answer choices. */
+#pass{user-select:text;-webkit-user-select:text}.reading-highlight{background:#ffe477;color:inherit}.highlight-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.highlight-tools[hidden]{display:none}.highlight-tools button{border:1px solid #b6c8c6;border-radius:8px;padding:7px 10px;background:#fff;min-height:40px;font-size:14px}.highlight-tools button:first-child{background:#fff0b0}.highlight-tools button:disabled{opacity:.5}.highlight-tools .hint{flex-basis:100%;margin:0}.detail-choice{font:inherit;font-size:14px;color:inherit;background:#fff;min-width:0;max-width:100%;width:240px;padding:8px;border:1px solid #a1b9bc;border-radius:8px;margin-left:auto}.detail-choice:focus-visible{outline:2px solid #2563eb;outline-offset:2px}.q.selected-choice{border-color:#2563eb;box-shadow:0 0 0 1px #2563eb}.q.selected-choice:not(.good):not(.bad){background:#DBEAFE;color:#1D4ED8}.selected-choice .detail-choice{border-color:#2563eb;color:#1D4ED8}.selection-marker{margin-left:auto;font-weight:700;font-size:13px;flex:none;color:#1D4ED8}@media(max-width:640px){.detail-choice{width:calc(100% - 38px);margin-left:38px}.selection-marker{margin-left:38px}}
 </style>
 <main><header><a href="./" style="color:inherit">← Library</a><b>Level 1 · Drill 1</b><div class="steps" id="steps"></div></header>
 <div id="attempt-actions" class="attempt-actions"></div><p id="status" role="status" hidden></p>
 <section class="paper" id="reading-paper"><div class="row"><small>Passage 1 of 15</small><div class="clock" role="timer" aria-label="Practice timer"><svg width="20" height="24" viewBox="0 0 24 26" fill="none" stroke="#769391" stroke-width="1.8"><circle cx="12" cy="15" r="9"/><path d="M12 6V2M8 2h8M12 15l4-4M19 8l2-2"/></svg><span id="elapsed">00:00</span></div></div>
-<svg class="art" viewBox="0 0 110 80" fill="none" stroke="#618471" stroke-width="2" stroke-linecap="round"><path fill="#e2ecdf" d="M20 32q1 35 30 35t30-35Z"/><ellipse cx="50" cy="32" rx="30" ry="6" fill="#f7eddb"/><ellipse cx="50" cy="34" rx="24" ry="3" fill="#c7955a" stroke="none"/><path d="M80 34q21-7 13 10-3 7-18 8M13 66q38 15 77 0M44 21Q36 16 44 9M57 22Q49 15 58 5"/></svg>
-<h1>Tea - By the roadside</h1><p id="pass" class="pass"></p></section>
+<svg class="art" viewBox="0 0 110 80" fill="none" stroke="#618471" stroke-width="2" stroke-linecap="round"><path fill="#e2ecdf" d="M20 32q1 35 30 35t30-35Z"/><ellipse cx="50" cy="32" rx="30" ry="6" fill="#f7eddb"/><ellipse cx="50" cy="34" rx="24" ry="3" fill="#c7955a" stroke="none"/><path d="M80 34q21-7 13 10-3 7-18 8M13 66q38 15 77 0M44 21Q36 16 44 9M57 22Q49 15 57 5"/></svg>
+<h1>Tea - By the roadside</h1><p id="pass" class="pass"></p><div class="highlight-tools" id="highlight-tools"><button id="highlight-add" type="button" onclick="changeHighlight(true)">Highlight</button><button id="highlight-remove" type="button" onclick="changeHighlight(false)">Remove highlight</button><button type="button" onclick="clearHighlights()">Clear all</button><p class="hint" id="highlight-help" aria-live="polite">Select text in the passage, then tap Highlight. Select it again to remove.</p></div></section>
 <section id="task"></section><footer id="foot"></footer><nav id="passage-nav" class="passage-nav" aria-label="Passage numbers"></nav></main>
 <script>
-const el=id=>document.getElementById(id),phrases=['different backgrounds','local news','daily routine'],colors=['#ffe5ad','#dce2ff','#c9ebe5'],
-lines=['In Bangladesh, people from [0] meet at roadside tea stalls.',
-'Although these stalls offer few refreshments, they are particularly busy',
-'in the late afternoon and evening. Over tea, customers exchange [1],',
-'discuss politics and share personal experiences. For many regular visitors,',
-'these conversations are an important part of their [2].'],
-questions=['What kinds of backgrounds do visitors come from?','What information about the area do customers exchange?','What are these gatherings part of for many visitors?'],
-why=['“People from” tells us about the mix of visitors.','The question asks about events in the area. Politics and personal experiences are other topics.','The afternoon and evening tell us when stalls are busy. The final sentence tells us how the meetings fit into everyday life.'],
-opts=[
-['Tea stalls as regular meeting places for a diverse crowd','True','“Different backgrounds” describes a diverse crowd. Exchanging news and stories is a social activity. “Daily routine” shows that these meetings happen regularly.'],
-['Tea stalls as meeting places for a single social group','False','“A single social group” conflicts with “people from different backgrounds”. The heading narrows the visitors to just one group.'],
-['Tea stalls as meeting places that build lasting friendships','Not Given','Sharing news and experiences could lead to friendship. The passage never tells us whether friendships develop or how long they last.']];
-
-const bank=[{t:"Tea - By the roadside",p:lines.join(" "),a:phrases,q:questions,w:why,h:opts},
-
- {
-  "t": "Rickshaws - Around the corner",
-  "p": "In a busy neighbourhood in Bangladesh, there may be barely enough room for a car to turn. Rickshaws, which take up less space, can pass through [2] that larger vehicles cannot enter. Passengers can hire one at the [0]. Although the fare may vary with distance, this combination makes rickshaws a convenient choice for [1] close to home.",
-  "a": [
-   "roadside",
-   "short journeys",
-   "narrow lanes"
-  ],
-  "q": [
-   "Where can a passenger pick up a ride?",
-   "What type of trip suits this form of transport?",
-   "Which streets can be difficult for bigger vehicles to enter?"
-  ],
-  "w": [
-   "Passengers can hire one at the roadside.",
-   "Although the fare may vary with distance, this combination makes rickshaws a convenient choice for short journeys close to home.",
-   "Rickshaws, which take up less space, can pass through narrow lanes that larger vehicles cannot enter."
-  ],
-  "h": [
-   [
-    "Why rickshaws are handy for local trips",
-    "True",
-    "Easy pick-up and access to small streets both help on nearby trips."
-   ],
-   [
-    "Why rickshaws need wider streets than cars",
-    "False",
-    "A rickshaw can fit where a car cannot."
-   ],
-   [
-    "Why rickshaws cost less than other local transport",
-    "Not Given",
-    "Fares vary, but there is no comparison of prices."
-   ]
-  ]
- },
- {
-  "t": "Eid - On the way home",
-  "p": "Before Eid, shopping centres in Bangladesh remain busy late into the evening. Many families buy new clothes and prepare special dishes. For those living away from home, however, the preparations also involve a journey. They leave the cities for their [0]. Although [1] can make the trip uncomfortable, the chance to spend time with [2] is sufficient reason for many to go.",
-  "a": [
-   "hometowns",
-   "crowded transport",
-   "relatives"
-  ],
-  "q": [
-   "Where do many city residents head for the holiday?",
-   "What can make the ride unpleasant?",
-   "Who makes the trip worthwhile?"
-  ],
-  "w": [
-   "They leave the cities for their hometowns.",
-   "Although crowded transport can make the trip uncomfortable, the chance to spend time with relatives is sufficient reason for many to go.",
-   "Although crowded transport can make the trip uncomfortable, the chance to spend time with relatives is sufficient reason for many to go."
-  ],
-  "h": [
-   [
-    "Travelling at Eid to bring families together",
-    "True",
-    "The reason for travelling is to see family again."
-   ],
-   [
-    "Staying in the city at Eid to avoid a difficult trip",
-    "False",
-    "The travellers leave despite the discomfort."
-   ],
-   [
-    "Choosing an earlier departure at Eid to save money",
-    "Not Given",
-    "Late shopping hours tell us nothing about ticket prices or departure times."
-   ]
-  ]
- },
- {
-  "t": "Cricket - A shop full of fans",
-  "p": "During a Bangladesh cricket match, a shop with a television can become a meeting place. Where few homes have a screen, supporters gather in [2] to watch. They may differ in age and do quite different jobs. Yet their interest in the [0] can start a [1] between neighbours who usually have little to say to one another.",
-  "a": [
-   "national team",
-   "conversation",
-   "local shops"
-  ],
-  "q": [
-   "Which side do the viewers support?",
-   "What can begin between people who rarely speak?",
-   "Where do neighbours watch together?"
-  ],
-  "w": [
-   "Yet their interest in the national team can start a conversation between neighbours who usually have little to say to one another.",
-   "Yet their interest in the national team can start a conversation between neighbours who usually have little to say to one another.",
-   "Where few homes have a screen, supporters gather in local shops to watch."
-  ],
-  "h": [
-   [
-    "How cricket brings neighbours into contact",
-    "True",
-    "The match gives people who rarely speak a reason to talk."
-   ],
-   [
-    "How cricket keeps viewers of different ages apart",
-    "False",
-    "People of different ages watch together."
-   ],
-   [
-    "How cricket attracts new customers to small businesses",
-    "Not Given",
-    "Watching in a shop does not tell us whether anyone buys anything."
-   ]
-  ]
- },
- {
-  "t": "Markets - Across the counter",
-  "p": "At a conventional supermarket in Bangladesh, most goods have [1]. A visit to a traditional market can be quite different. A shopper who thinks a price is excessive can [2] with the seller before deciding what to pay. Even when heavy rain makes the market uncomfortable, some customers return because they value this [0] when deciding how much to spend.",
-  "a": [
-   "flexibility",
-   "fixed prices",
-   "negotiate"
-  ],
-  "q": [
-   "What advantage brings shoppers back in bad weather?",
-   "What is usual for goods in a supermarket?",
-   "What can buyers do if the amount seems too high?"
-  ],
-  "w": [
-   "Even when heavy rain makes the market uncomfortable, some customers return because they value this flexibility when deciding how much to spend.",
-   "At a conventional supermarket in Bangladesh, most goods have fixed prices.",
-   "A shopper who thinks a price is excessive can negotiate with the seller before deciding what to pay."
-  ],
-  "h": [
-   [
-    "How markets give buyers more say over the final cost",
-    "True",
-    "A buyer at the market can discuss the amount before agreeing."
-   ],
-   [
-    "How supermarkets give buyers more room to bargain than markets",
-    "False",
-    "The supermarket usually sets the amount in advance. The market allows discussion."
-   ],
-   [
-    "How markets reduce the cost of goods on rainy days",
-    "Not Given",
-    "Rain affects comfort. We have no information about discounts."
-   ]
-  ]
- },
- {
-  "t": "Money - A call after a transfer",
-  "p": "In Bangladesh, people can send money through a [2] without visiting a bank. A local shop may also have an authorised agent who can help with a transfer. However, a stranger may call and ask for help with a payment. Giving that caller a [0] can leave the user vulnerable to [1], even if the request sounds plausible.",
-  "a": [
-   "personal identification number",
-   "fraud",
-   "mobile app"
-  ],
-  "q": [
-   "Which private detail could put a user at risk?",
-   "What danger could follow from sharing it?",
-   "Which tool lets someone send funds by phone?"
-  ],
-  "w": [
-   "Giving that caller a personal identification number can leave the user vulnerable to fraud, even if the request sounds plausible.",
-   "Giving that caller a personal identification number can leave the user vulnerable to fraud, even if the request sounds plausible.",
-   "In Bangladesh, people can send money through a mobile app without visiting a bank."
-  ],
-  "h": [
-   [
-    "The ease of mobile transfers and a risk to users",
-    "True",
-    "The phone makes sending money convenient, but sharing a secret number creates a risk."
-   ],
-   [
-    "The need to visit a bank for every mobile transfer",
-    "False",
-    "The app lets users send money from elsewhere."
-   ],
-   [
-    "The cost of getting help with a mobile transfer",
-    "Not Given",
-    "An agent can help. No charge is mentioned."
-   ]
-  ]
- },
- {
-  "t": "Rain - After the shower",
-  "p": "During the monsoon in Bangladesh, heavy rain can disrupt the journey to work. In streets where [1] is inadequate, water may remain long after the rain stops. An umbrella helps during the shower but is of little use at a flooded crossing. Some commuters take [2], while others allow [0] to reach the same destination.",
-  "a": [
-   "extra time",
-   "drainage",
-   "another route"
-  ],
-  "q": [
-   "What do some travellers set aside before leaving?",
-   "What may fail to carry the water away?",
-   "What do people choose to avoid a flooded street?"
-  ],
-  "w": [
-   "Some commuters take another route, while others allow extra time to reach the same destination.",
-   "In streets where drainage is inadequate, water may remain long after the rain stops.",
-   "Some commuters take another route, while others allow extra time to reach the same destination."
-  ],
-  "h": [
-   [
-    "How travellers adapt to lingering effects of the monsoon",
-    "True",
-    "People change their route or schedule because water remains."
-   ],
-   [
-    "How travel problems end as soon as a shower passes",
-    "False",
-    "The streets can still be flooded after the shower."
-   ],
-   [
-    "How the monsoon changes the price of a ride",
-    "Not Given",
-    "The passage deals with delays and detours. It gives no fares."
-   ]
-  ]
- },
- {
-  "t": "Books - A February afternoon",
-  "p": "Every February, the Amar Ekushey Book Fair brings readers and publishers together in [0]. Alongside new titles, some stalls display books that are hard to find in ordinary shops. Visitors can also meet [1] and join [2]. For a reader interested in Bengali literature, the appeal of the fair goes beyond the chance to buy something to take home.",
-  "a": [
-   "Dhaka",
-   "writers",
-   "literary discussions"
-  ],
-  "q": [
-   "Where is the annual event held?",
-   "Who can readers meet besides publishers?",
-   "Which events let visitors exchange views on writing?"
-  ],
-  "w": [
-   "Every February, the Amar Ekushey Book Fair brings readers and publishers together in Dhaka.",
-   "Visitors can also meet writers and join literary discussions.",
-   "Visitors can also meet writers and join literary discussions."
-  ],
-  "h": [
-   [
-    "What the book fair offers beyond sales",
-    "True",
-    "Meeting authors and talking about writing add to the experience of finding books."
-   ],
-   [
-    "Why the book fair is devoted solely to selling titles",
-    "False",
-    "The meetings and discussions show that shopping is only one activity."
-   ],
-   [
-    "How the book fair decides which authors win prizes",
-    "Not Given",
-    "Writers attend, but there is no mention of awards."
-   ]
-  ]
- },
- {
-  "t": "Cotton - Getting dressed in summer",
-  "p": "In Bangladesh, a heavier fabric may suit a [1]. On a hot and humid day, however, comfort can depend on how well air moves around the body. Lightweight cotton allows greater [2] and can also absorb [0] from the skin. Together, these two qualities help explain why many people choose cotton clothing when temperatures are high.",
-  "a": [
-   "moisture",
-   "formal occasion",
-   "air circulation"
-  ],
-  "q": [
-   "What can the cloth take up from the body?",
-   "When might someone prefer thicker material?",
-   "What does the lighter fabric improve around the body?"
-  ],
-  "w": [
-   "Lightweight cotton allows greater air circulation and can also absorb moisture from the skin.",
-   "In Bangladesh, a heavier fabric may suit a formal occasion.",
-   "Lightweight cotton allows greater air circulation and can also absorb moisture from the skin."
-  ],
-  "h": [
-   [
-    "Why cotton feels comfortable in hot weather",
-    "True",
-    "Air moves freely and the cloth takes up moisture. Both help in the heat."
-   ],
-   [
-    "Why cotton traps dampness against the skin",
-    "False",
-    "The material draws moisture from the skin rather than holding it against the body."
-   ],
-   [
-    "Why cotton costs more in the warmer months",
-    "Not Given",
-    "Seasonal preferences tell us nothing about prices."
-   ]
-  ]
- },
- {
-  "t": "Language - A date in February",
-  "p": "On 21 February, International Mother Language Day recalls the [2] of 1952 in Bangladesh. Demonstrators called for recognition of [0] as a state language. The occasion now also draws attention to the many languages people speak around the world. It encourages communities everywhere to protect their [1], giving a local struggle a wider meaning.",
-  "a": [
-   "Bengali",
-   "mother languages",
-   "Language Movement"
-  ],
-  "q": [
-   "Which language did the demonstrators want officially recognised?",
-   "What are communities urged to keep alive?",
-   "Which campaign does the date recall?"
-  ],
-  "w": [
-   "Demonstrators called for recognition of Bengali as a state language.",
-   "It encourages communities everywhere to protect their mother languages, giving a local struggle a wider meaning.",
-   "On 21 February, International Mother Language Day recalls the Language Movement of 1952 in Bangladesh."
-  ],
-  "h": [
-   [
-    "From a national demand to a worldwide concern for languages",
-    "True",
-    "The opening looks back at a demand in Bangladesh. The ending extends the concern to communities everywhere."
-   ],
-   [
-    "A language commemoration limited to one country today",
-    "False",
-    "The present message reaches beyond Bangladesh."
-   ],
-   [
-    "A worldwide decision to teach the same languages in schools",
-    "Not Given",
-    "Protecting languages is encouraged. No school policy is described."
-   ]
-  ]
- },
- {
-  "t": "Shopping - Two stalls side by side",
-  "p": "At a market in Bangladesh, imagine two stalls selling the same bag. The first seller asks for less, but the second invites a [0]. A shopper with a [2] suggests a lower amount. The second seller agrees, and the bag now costs less there. Comparing the [1] gives the shopper a different answer from comparing the amounts first quoted.",
-  "a": [
-   "counteroffer",
-   "final prices",
-   "limited budget"
-  ],
-  "q": [
-   "What can the buyer propose in reply?",
-   "What should the buyer compare after bargaining?",
-   "What restricts how much the customer can spend?"
-  ],
-  "w": [
-   "The first seller asks for less, but the second invites a counteroffer.",
-   "Comparing the final prices gives the shopper a different answer from comparing the amounts first quoted.",
-   "A shopper with a limited budget suggests a lower amount."
-  ],
-  "h": [
-   [
-    "How bargaining changes which stall offers the better deal",
-    "True",
-    "The first stall starts cheaper. The agreed amount makes the second stall cheaper in the end."
-   ],
-   [
-    "How the lowest opening offer remains the cheapest deal",
-    "False",
-    "The second stall ends up offering the lower amount."
-   ],
-   [
-    "How buying several bags earns a better deal",
-    "Not Given",
-    "The example involves a single bag. No quantity discount is described."
-   ]
-  ]
- },
- {
-  "t": "Travel - A wet morning",
-  "p": "Imagine a journey to school in Dhaka after heavy rain. The usual road is under water, but a longer path is dry. With only a few minutes left before lessons, walking the whole way is no longer feasible. A [1] can take a pupil through a [2] beside the school, avoiding the [0] without the long walk.",
-  "a": [
-   "flooded road",
-   "rickshaw",
-   "narrow lane"
-  ],
-  "q": [
-   "Which part of the usual journey needs to be avoided?",
-   "What vehicle offers a way round the problem?",
-   "What sort of street can the vehicle use?"
-  ],
-  "w": [
-   "A rickshaw can take a pupil through a narrow lane beside the school, avoiding the flooded road without the long walk.",
-   "A rickshaw can take a pupil through a narrow lane beside the school, avoiding the flooded road without the long walk.",
-   "A rickshaw can take a pupil through a narrow lane beside the school, avoiding the flooded road without the long walk."
-  ],
-  "h": [
-   [
-    "A way to reach school despite water on the usual route",
-    "True",
-    "A small vehicle can use a side street to get round the water."
-   ],
-   [
-    "A decision to walk the entire detour to school",
-    "False",
-    "The longer walk would take too much time."
-   ],
-   [
-    "A change to school hours because of bad weather",
-    "Not Given",
-    "The pupil has little time, but the school timetable is never changed in the account."
-   ]
-  ]
- },
- {
-  "t": "Reading - An hour at the fair",
-  "p": "A class visiting the Amar Ekushey Book Fair in Dhaka has one hour to spend together. The students can allocate part of it to browsing and the rest to a talk. Two talks begin at the same time in [2], so attending both is impossible. The class reaches a consensus. Everyone agrees to listen to a [0] first and look through [1] afterwards.",
-  "a": [
-   "poet",
-   "new books",
-   "different rooms"
-  ],
-  "q": [
-   "Whom will the class listen to?",
-   "What will the students look at later?",
-   "Where are the two events being held?"
-  ],
-  "w": [
-   "Everyone agrees to listen to a poet first and look through new books afterwards.",
-   "Everyone agrees to listen to a poet first and look through new books afterwards.",
-   "Two talks begin at the same time in different rooms, so attending both is impossible."
-  ],
-  "h": [
-   [
-    "How a class fits two interests into a short visit",
-    "True",
-    "The class makes room for a talk and time to explore books."
-   ],
-   [
-    "How a class manages to attend both talks in one visit",
-    "False",
-    "The talks overlap, so the class picks one."
-   ],
-   [
-    "How a class chooses a speaker by counting votes",
-    "Not Given",
-    "Everyone agrees on the plan. We do not know how they reached agreement."
-   ]
-  ]
- },
- {
-  "t": "Family - Around the Eid table",
-  "p": "At an Eid gathering in Bangladesh, a family is preparing a meal for visiting relatives. There is adequate space at the table for the adults, but insufficient room for everyone to sit together. Instead of asking the [2] to eat later, the family brings in [0]. Placed beside the first, it allows everyone to share the meal [1].",
-  "a": [
-   "another table",
-   "at once",
-   "children"
-  ],
-  "q": [
-   "What is added to make more room?",
-   "When can the whole family eat?",
-   "Who might otherwise have had to wait?"
-  ],
-  "w": [
-   "Instead of asking the children to eat later, the family brings in another table.",
-   "Placed beside the first, it allows everyone to share the meal at once.",
-   "Instead of asking the children to eat later, the family brings in another table."
-  ],
-  "h": [
-   [
-    "Making space for a shared Eid meal",
-    "True",
-    "The extra table lets the whole group eat together."
-   ],
-   [
-    "Serving younger guests separately after the adults",
-    "False",
-    "The family finds a way for the children to eat with the adults."
-   ],
-   [
-    "Borrowing furniture from neighbours for an Eid meal",
-    "Not Given",
-    "We know a table was brought in. Its owner is never identified."
-   ]
-  ]
- },
- {
-  "t": "Stories - Two seats at a tea stall",
-  "p": "After a cricket match in Bangladesh, two supporters at a tea stall disagree about the best part of the game. One enjoyed the [1], while the other remembers the [0] most clearly. A visitor listening to the friendly dispute hears how the same match can look different from each perspective. Both supporters were cheering for [2] throughout the game.",
-  "a": [
-   "last ball",
-   "opening overs",
-   "Bangladesh"
-  ],
-  "q": [
-   "Which moment stood out for the second fan?",
-   "What did the first fan enjoy most?",
-   "Which side did both fans support?"
-  ],
-  "w": [
-   "One enjoyed the opening overs, while the other remembers the last ball most clearly.",
-   "One enjoyed the opening overs, while the other remembers the last ball most clearly.",
-   "Both supporters were cheering for Bangladesh throughout the game."
-  ],
-  "h": [
-   [
-    "Different highlights for fans of the same side",
-    "True",
-    "The supporters favour different moments even though they support the same team."
-   ],
-   [
-    "Rival teams behind a disagreement between fans",
-    "False",
-    "Both were cheering for Bangladesh."
-   ],
-   [
-    "A difference in age behind two fans’ opinions",
-    "Not Given",
-    "The passage gives no ages for the two fans."
-   ]
-  ]
- }
-];
+const el=id=>document.getElementById(id);
+const bank=[{"t":"Tea - By the roadside","p":"In Bangladesh, people from [0] meet at roadside tea stalls. Although these stalls offer few refreshments, they are particularly busy in the late afternoon and evening. Over tea, customers exchange [1], discuss politics and share personal experiences. For many regular visitors, these conversations are an important part of their [2].","a":["different backgrounds","local news","daily routine"],"q":["What kinds of backgrounds do visitors come from?","What information about the area do customers exchange?","What are these gatherings part of for many visitors?"],"w":["“People from” tells us about the mix of visitors.","The question asks about events in the area. Politics and personal experiences are other topics.","The afternoon and evening tell us when stalls are busy. The final sentence tells us how the meetings fit into everyday life."],"h":[["Tea stalls as regular meeting places for a diverse crowd","True","“Different backgrounds” describes a diverse crowd. Exchanging news and stories is a social activity. “Daily routine” shows that these meetings happen regularly."],["Tea stalls as meeting places for a single social group","False","“A single social group” conflicts with “people from different backgrounds”. The heading narrows the visitors to just one group."],["Tea stalls as meeting places that build lasting friendships","Not Given","Sharing news and experiences could lead to friendship. The passage never tells us whether friendships develop or how long they last."]]},{"t":"Rickshaws - Around the corner","p":"In a busy neighbourhood in Bangladesh, there may be barely enough room for a car to turn. Rickshaws, which take up less space, can pass through [2] that larger vehicles cannot enter. Passengers can hire one at the [0]. Although the fare may vary with distance, this combination makes rickshaws a convenient choice for [1] close to home.","a":["roadside","short journeys","narrow lanes"],"q":["Where can a passenger pick up a ride?","What type of trip suits this form of transport?","Which streets can be difficult for bigger vehicles to enter?"],"w":["Passengers can hire one at the roadside.","Although the fare may vary with distance, this combination makes rickshaws a convenient choice for short journeys close to home.","Rickshaws, which take up less space, can pass through narrow lanes that larger vehicles cannot enter."],"h":[["Why rickshaws are handy for local trips","True","Easy pick-up and access to small streets both help on nearby trips."],["Why rickshaws need wider streets than cars","False","A rickshaw can fit where a car cannot."],["Why rickshaws cost less than other local transport","Not Given","Fares vary, but there is no comparison of prices."]]},{"t":"Eid - On the way home","p":"Before Eid, shopping centres in Bangladesh remain busy late into the evening. Many families buy new clothes and prepare special dishes. For those living away from home, however, the preparations also involve a journey. They leave the cities for their [0]. Although [1] can make the trip uncomfortable, the chance to spend time with [2] is sufficient reason for many to go.","a":["hometowns","crowded transport","relatives"],"q":["Where do many city residents head for the holiday?","What can make the ride unpleasant?","Who makes the trip worthwhile?"],"w":["They leave the cities for their hometowns.","Although crowded transport can make the trip uncomfortable, the chance to spend time with relatives is sufficient reason for many to go.","Although crowded transport can make the trip uncomfortable, the chance to spend time with relatives is sufficient reason for many to go."],"h":[["Travelling at Eid to bring families together","True","The reason for travelling is to see family again."],["Staying in the city at Eid to avoid a difficult trip","False","The travellers leave despite the discomfort."],["Choosing an earlier departure at Eid to save money","Not Given","Late shopping hours tell us nothing about ticket prices or departure times."]]},{"t":"Cricket - A shop full of fans","p":"During a Bangladesh cricket match, a shop with a television can become a meeting place. Where few homes have a screen, supporters gather in [2] to watch. They may differ in age and do quite different jobs. Yet their interest in the [0] can start a [1] between neighbours who usually have little to say to one another.","a":["national team","conversation","local shops"],"q":["Which side do the viewers support?","What can begin between people who rarely speak?","Where do neighbours watch together?"],"w":["Yet their interest in the national team can start a conversation between neighbours who usually have little to say to one another.","Yet their interest in the national team can start a conversation between neighbours who usually have little to say to one another.","Where few homes have a screen, supporters gather in local shops to watch."],"h":[["How cricket brings neighbours into contact","True","The match gives people who rarely speak a reason to talk."],["How cricket keeps viewers of different ages apart","False","People of different ages watch together."],["How cricket attracts new customers to small businesses","Not Given","Watching in a shop does not tell us whether anyone buys anything."]]},{"t":"Markets - Across the counter","p":"At a conventional supermarket in Bangladesh, most goods have [1]. A visit to a traditional market can be quite different. A shopper who thinks a price is excessive can [2] with the seller before deciding what to pay. Even when heavy rain makes the market uncomfortable, some customers return because they value this [0] when deciding how much to spend.","a":["flexibility","fixed prices","negotiate"],"q":["What advantage brings shoppers back in bad weather?","What is usual for goods in a supermarket?","What can buyers do if the amount seems too high?"],"w":["Even when heavy rain makes the market uncomfortable, some customers return because they value this flexibility when deciding how much to spend.","At a conventional supermarket in Bangladesh, most goods have fixed prices.","A shopper who thinks a price is excessive can negotiate with the seller before deciding what to pay."],"h":[["How markets give buyers more say over the final cost","True","A buyer at the market can discuss the amount before agreeing."],["How supermarkets give buyers more room to bargain than markets","False","The supermarket usually sets the amount in advance. The market allows discussion."],["How markets reduce the cost of goods on rainy days","Not Given","Rain affects comfort. We have no information about discounts."]]},{"t":"Money - A call after a transfer","p":"In Bangladesh, people can send money through a [2] without visiting a bank. A local shop may also have an authorised agent who can help with a transfer. However, a stranger may call and ask for help with a payment. Giving that caller a [0] can leave the user vulnerable to [1], even if the request sounds plausible.","a":["personal identification number","fraud","mobile app"],"q":["Which private detail could put a user at risk?","What danger could follow from sharing it?","Which tool lets someone send funds by phone?"],"w":["Giving that caller a personal identification number can leave the user vulnerable to fraud, even if the request sounds plausible.","Giving that caller a personal identification number can leave the user vulnerable to fraud, even if the request sounds plausible.","In Bangladesh, people can send money through a mobile app without visiting a bank."],"h":[["The ease of mobile transfers and a risk to users","True","The phone makes sending money convenient, but sharing a secret number creates a risk."],["The need to visit a bank for every mobile transfer","False","The app lets users send money from elsewhere."],["The cost of getting help with a mobile transfer","Not Given","An agent can help. No charge is mentioned."]]},{"t":"Rain - After the shower","p":"During the monsoon in Bangladesh, heavy rain can disrupt the journey to work. In streets where [1] is inadequate, water may remain long after the rain stops. An umbrella helps during the shower but is of little use at a flooded crossing. Some commuters take [2], while others allow [0] to reach the same destination.","a":["extra time","drainage","another route"],"q":["What do some travellers set aside before leaving?","What may fail to carry the water away?","What do people choose to avoid a flooded street?"],"w":["Some commuters take another route, while others allow extra time to reach the same destination.","In streets where drainage is inadequate, water may remain long after the rain stops.","Some commuters take another route, while others allow extra time to reach the same destination."],"h":[["How travellers adapt to lingering effects of the monsoon","True","People change their route or schedule because water remains."],["How travel problems end as soon as a shower passes","False","The streets can still be flooded after the shower."],["How the monsoon changes the price of a ride","Not Given","The passage deals with delays and detours. It gives no fares."]]},{"t":"Books - A February afternoon","p":"Every February, the Amar Ekushey Book Fair brings readers and publishers together in [0]. Alongside new titles, some stalls display books that are hard to find in ordinary shops. Visitors can also meet [1] and join [2]. For a reader interested in Bengali literature, the appeal of the fair goes beyond the chance to buy something to take home.","a":["Dhaka","writers","literary discussions"],"q":["Where is the annual event held?","Who can readers meet besides publishers?","Which events let visitors exchange views on writing?"],"w":["Every February, the Amar Ekushey Book Fair brings readers and publishers together in Dhaka.","Visitors can also meet writers and join literary discussions.","Visitors can also meet writers and join literary discussions."],"h":[["What the book fair offers beyond sales","True","Meeting authors and talking about writing add to the experience of finding books."],["Why the book fair is devoted solely to selling titles","False","The meetings and discussions show that shopping is only one activity."],["How the book fair decides which authors win prizes","Not Given","Writers attend, but there is no mention of awards."]]},{"t":"Cotton - Getting dressed in summer","p":"In Bangladesh, a heavier fabric may suit a [1]. On a hot and humid day, however, comfort can depend on how well air moves around the body. Lightweight cotton allows greater [2] and can also absorb [0] from the skin. Together, these two qualities help explain why many people choose cotton clothing when temperatures are high.","a":["moisture","formal occasion","air circulation"],"q":["What can the cloth take up from the body?","When might someone prefer thicker material?","What does the lighter fabric improve around the body?"],"w":["Lightweight cotton allows greater air circulation and can also absorb moisture from the skin.","In Bangladesh, a heavier fabric may suit a formal occasion.","Lightweight cotton allows greater air circulation and can also absorb moisture from the skin."],"h":[["Why cotton feels comfortable in hot weather","True","Air moves freely and the cloth takes up moisture. Both help in the heat."],["Why cotton traps dampness against the skin","False","The material draws moisture from the skin rather than holding it against the body."],["Why cotton costs more in the warmer months","Not Given","Seasonal preferences tell us nothing about prices."]]},{"t":"Language - A date in February","p":"On 21 February, International Mother Language Day recalls the [2] of 1952 in Bangladesh. Demonstrators called for recognition of [0] as a state language. The occasion now also draws attention to the many languages people speak around the world. It encourages communities everywhere to protect their [1], giving a local struggle a wider meaning.","a":["Bengali","mother languages","Language Movement"],"q":["Which language did the demonstrators want officially recognised?","What are communities urged to keep alive?","Which campaign does the date recall?"],"w":["Demonstrators called for recognition of Bengali as a state language.","It encourages communities everywhere to protect their mother languages, giving a local struggle a wider meaning.","On 21 February, International Mother Language Day recalls the Language Movement of 1952 in Bangladesh."],"h":[["From a national demand to a worldwide concern for languages","True","The opening looks back at a demand in Bangladesh. The ending extends the concern to communities everywhere."],["A language commemoration limited to one country today","False","The present message reaches beyond Bangladesh."],["A worldwide decision to teach the same languages in schools","Not Given","Protecting languages is encouraged. No school policy is described."]]},{"t":"Shopping - Two stalls side by side","p":"At a market in Bangladesh, imagine two stalls selling the same bag. The first seller asks for less, but the second invites a [0]. A shopper with a [2] suggests a lower amount. The second seller agrees, and the bag now costs less there. Comparing the [1] gives the shopper a different answer from comparing the amounts first quoted.","a":["counteroffer","final prices","limited budget"],"q":["What can the buyer propose in reply?","What should the buyer compare after bargaining?","What restricts how much the customer can spend?"],"w":["The first seller asks for less, but the second invites a counteroffer.","Comparing the final prices gives the shopper a different answer from comparing the amounts first quoted.","A shopper with a limited budget suggests a lower amount."],"h":[["How bargaining changes which stall offers the better deal","True","The first stall starts cheaper. The agreed amount makes the second stall cheaper in the end."],["How the lowest opening offer remains the cheapest deal","False","The second stall ends up offering the lower amount."],["How buying several bags earns a better deal","Not Given","The example involves a single bag. No quantity discount is described."]]},{"t":"Travel - A wet morning","p":"Imagine a journey to school in Dhaka after heavy rain. The usual road is under water, but a longer path is dry. With only a few minutes left before lessons, walking the whole way is no longer feasible. A [1] can take a pupil through a [2] beside the school, avoiding the [0] without the long walk.","a":["flooded road","rickshaw","narrow lane"],"q":["Which part of the usual journey needs to be avoided?","What vehicle offers a way round the problem?","What sort of street can the vehicle use?"],"w":["A rickshaw can take a pupil through a narrow lane beside the school, avoiding the flooded road without the long walk.","A rickshaw can take a pupil through a narrow lane beside the school, avoiding the flooded road without the long walk.","A rickshaw can take a pupil through a narrow lane beside the school, avoiding the flooded road without the long walk."],"h":[["A way to reach school despite water on the usual route","True","A small vehicle can use a side street to get round the water."],["A decision to walk the entire detour to school","False","The longer walk would take too much time."],["A change to school hours because of bad weather","Not Given","The pupil has little time, but the school timetable is never changed in the account."]]},{"t":"Reading - An hour at the fair","p":"A class visiting the Amar Ekushey Book Fair in Dhaka has one hour to spend together. The students can allocate part of it to browsing and the rest to a talk. Two talks begin at the same time in [2], so attending both is impossible. The class reaches a consensus. Everyone agrees to listen to a [0] first and look through [1] afterwards.","a":["poet","new books","different rooms"],"q":["Whom will the class listen to?","What will the students look at later?","Where are the two events being held?"],"w":["Everyone agrees to listen to a poet first and look through new books afterwards.","Everyone agrees to listen to a poet first and look through new books afterwards.","Two talks begin at the same time in different rooms, so attending both is impossible."],"h":[["How a class fits two interests into a short visit","True","The class makes room for a talk and time to explore books."],["How a class manages to attend both talks in one visit","False","The talks overlap, so the class picks one."],["How a class chooses a speaker by counting votes","Not Given","Everyone agrees on the plan. We do not know how they reached agreement."]]},{"t":"Family - Around the Eid table","p":"At an Eid gathering in Bangladesh, a family is preparing a meal for visiting relatives. There is adequate space at the table for the adults, but insufficient room for everyone to sit together. Instead of asking the [2] to eat later, the family brings in [0]. Placed beside the first, it allows everyone to share the meal [1].","a":["another table","at once","children"],"q":["What is added to make more room?","When can the whole family eat?","Who might otherwise have had to wait?"],"w":["Instead of asking the children to eat later, the family brings in another table.","Placed beside the first, it allows everyone to share the meal at once.","Instead of asking the children to eat later, the family brings in another table."],"h":[["Making space for a shared Eid meal","True","The extra table lets the whole group eat together."],["Serving younger guests separately after the adults","False","The family finds a way for the children to eat with the adults."],["Borrowing furniture from neighbours for an Eid meal","Not Given","We know a table was brought in. Its owner is never identified."]]},{"t":"Stories - Two seats at a tea stall","p":"After a cricket match in Bangladesh, two supporters at a tea stall disagree about the best part of the game. One enjoyed the [1], while the other remembers the [0] most clearly. A visitor listening to the friendly dispute hears how the same match can look different from each perspective. Both supporters were cheering for [2] throughout the game.","a":["last ball","opening overs","Bangladesh"],"q":["Which moment stood out for the second fan?","What did the first fan enjoy most?","Which side did both fans support?"],"w":["One enjoyed the opening overs, while the other remembers the last ball most clearly.","One enjoyed the opening overs, while the other remembers the last ball most clearly.","Both supporters were cheering for Bangladesh throughout the game."],"h":[["Different highlights for fans of the same side","True","The supporters favour different moments even though they support the same team."],["Rival teams behind a disagreement between fans","False","Both were cheering for Bangladesh."],["A difference in age behind two fans’ opinions","Not Given","The passage gives no ages for the two fans."]]}];
 const params=new URLSearchParams(location.search);
 const defaultMode=[0,1,2].includes(Number(params.get('mode')))?Number(params.get('mode')):0;
 const defaultLimit=defaultMode?Math.min(3600,Math.max(1,Number(params.get('seconds'))||60)):0;
@@ -541,7 +25,7 @@ const saveKey='speed.drill1.checkpoint.v1.'+(guestId??'guest');
 const orderKey='speed.drill1.last-order.v1.'+(guestId??'guest');
 el('reading-paper').querySelector('.clock').style.cssText='padding:4px 10px;border-radius:20px;background:'+(['#dcecd9','#dceefe','#ece1f8','#ffedc1','#ffdbd7'][Number(params.get('colour'))]||'#dcecd9');
 
-let order, attempts, mode, limit, attemptId, pos, stage, active, started, elapsed, done, saved, timer;
+let order, attempts, mode, limit, attemptId, pos, stage, started, elapsed, done, saved, timer;
 let priorOrder=read(orderKey);
 function read(key){
  try{return JSON.parse(localStorage.getItem(key))}catch{return null}
@@ -573,6 +57,7 @@ function landing(message=''){
  clearInterval(timer);
  const checkpoint=read(saveKey);
  el('reading-paper').hidden=true;
+ pendingSelection=null;
  for(const id of ['steps','attempt-actions','passage-nav','foot'])el(id).innerHTML='';
  el('task').innerHTML='<section class="paper"><h1>Drill 1</h1>'+
    (checkpoint?'<button class="cta" onclick="resume()">Resume</button> ':'')+
@@ -584,7 +69,7 @@ function start(){
  priorOrder=order;
  write(orderKey,order);
  attempts=order.map(()=>({shade:Math.floor(Math.random()*3),picks:[-1,-1,-1],chosen:-1,
-   order:shuffle([0,1,2]),expired:false,locked:false,ms:0}));
+   order:shuffle([0,1,2]),detailOrder:shuffle([0,1,2]),highlights:[],expired:false,locked:false,ms:0}));
  mode=defaultMode;
  limit=defaultLimit;
  attemptId=String(Date.now())+'-'+Math.random();
@@ -595,6 +80,11 @@ function resume(){
  const checkpoint=read(saveKey);
  if(!checkpoint){landing('No saved attempt is available.');return}
  ({order,attempts,mode,limit,attemptId,elapsed}=checkpoint);
+ // Existing checkpoints remain compatible.
+ for(const r of attempts){
+  if(!Array.isArray(r.highlights))r.highlights=[];
+  if(!Array.isArray(r.detailOrder))r.detailOrder=shuffle([0,1,2]);
+ }
  begin(checkpoint.pos,checkpoint.stage)
 }
 function begin(index,phase){
@@ -668,7 +158,8 @@ function submit(){
 function showPage(index,phase){
  pos=index;
  stage=phase;
- active=-1;
+ pendingSelection=null;
+ window.getSelection()?.removeAllRanges();
  draw();
  scrollTo(0,0)
 }
@@ -686,28 +177,82 @@ function nextUnfinished(){
  else if(previous!==-1)navigate(previous);
  else finishSet()
 }
-function ask(index){
- if(!tick())return;
- active=index;
- attempts[pos].picks[index]=-1;
+function chooseDetail(question,value){
+ if(done||stage!==0||!tick())return;
+ const row=attempts[pos],index=Number(value);
+ if(!Number.isInteger(index)||index< -1||index>2)return;
+ if(index>=0&&row.picks.some((v,i)=>i!==question&&v===index))return;
+ row.picks[question]=index;
  draw();
- document.querySelector('.phrase')?.focus()
-}
-function assign(index){
- const row=attempts[pos];
- if(!tick()||active<0||row.picks.includes(index))return;
- row.picks[active]=index;
- active=row.picks.indexOf(-1);
- draw();
- (document.querySelector('.phrase')||document.querySelector('.cta'))?.focus()
+ el('guide-'+question)?.focus({preventScroll:true})
 }
 function chooseHeading(index){
- if(!tick())return;
+ if(done||stage!==1||!tick())return;
  attempts[pos].chosen=index;
  if(mode===2)draw();
  else submit()
 }
 
+// Character offsets are stored against the unchanged, fully expanded passage.
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function passageData(d){
+ let text='',last=0,evidence=[];
+ for(const m of d.p.matchAll(/\[(\d)\]/g)){
+  text+=d.p.slice(last,m.index);const start=text.length;text+=d.a[Number(m[1])];
+  evidence.push([start,text.length]);last=m.index+m[0].length;
+ }
+ text+=d.p.slice(last);return {text,evidence}
+}
+function mergedRanges(ranges,length){
+ const valid=ranges.filter(a=>Array.isArray(a)&&a.length===2&&Number.isInteger(a[0])&&Number.isInteger(a[1])&&a[0]>=0&&a[1]<=length&&a[0]<a[1]).map(a=>a.slice()).sort((a,b)=>a[0]-b[0]);
+ const out=[];
+ for(const a of valid){const last=out[out.length-1];if(last&&a[0]<=last[1])last[1]=Math.max(last[1],a[1]);else out.push(a)}
+ return out
+}
+function renderPassage(){
+ const d=bank[order[pos]],r=attempts[pos],{text,evidence}=passageData(d);
+ const highlights=mergedRanges(r.highlights||[],text.length);
+ const review=stage===2?evidence:[];
+ const points=[...new Set([0,text.length,...highlights.flat(),...review.flat()])].sort((a,b)=>a-b);
+ el('pass').innerHTML=points.slice(0,-1).map((a,i)=>{
+  const b=points[i+1],s=esc(text.slice(a,b));
+  const yellow=highlights.some(([x,y])=>x<=a&&b<=y),green=review.some(([x,y])=>x<=a&&b<=y);
+  return yellow?`<mark class="reading-highlight"${green?' style="text-decoration:underline;text-decoration-color:#47846c;text-decoration-thickness:2px"':''}>${s}</mark>`:green?`<mark>${s}</mark>`:s
+ }).join('');
+ el('highlight-tools').hidden=stage===2;
+}
+let pendingSelection=null;
+function rememberSelection(){
+ const pass=el('pass'),s=window.getSelection();
+ if(!s||s.isCollapsed||!s.rangeCount||el('reading-paper').hidden||stage===2||stage===3)return;
+ const range=s.getRangeAt(0);
+ if(!pass.contains(range.startContainer)||!pass.contains(range.endContainer)){pendingSelection=null;return}
+ const before=document.createRange();before.selectNodeContents(pass);before.setEnd(range.startContainer,range.startOffset);
+ const a=before.toString().length,b=a+range.toString().length;
+ if(a<b)pendingSelection={pos,a,b};
+}
+document.addEventListener('selectionchange',rememberSelection);
+el('pass').addEventListener('pointerdown',()=>{pendingSelection=null});
+el('pass').addEventListener('pointerup',rememberSelection);
+// Mouse clicks on the toolbar must not discard an active text selection.
+el('highlight-tools').addEventListener('pointerdown',e=>{rememberSelection();if(e.pointerType==='mouse')e.preventDefault()});
+function changeHighlight(add){
+ if(done||stage===2||stage===3||!tick())return;
+ rememberSelection();
+ const selected=pendingSelection;
+ if(!selected||selected.pos!==pos){el('highlight-help').textContent='Select some passage text first.';return}
+ const {a,b}=selected,r=attempts[pos],length=passageData(bank[order[pos]]).text.length;
+ const old=mergedRanges(r.highlights||[],length);
+ if(add)r.highlights=mergedRanges([...old,[a,b]],length);
+ else r.highlights=old.flatMap(([x,y])=>y<=a||x>=b?[[x,y]]:[...(x<a?[[x,a]]:[]),...(y>b?[[b,y]]:[])]);
+ pendingSelection=null;window.getSelection()?.removeAllRanges();renderPassage();
+ el('highlight-help').textContent=add?'Highlight added. Select more text to continue.':'Highlight removed from the selected text.';
+}
+function clearHighlights(){
+ if(done||stage===2||stage===3||!tick())return;
+ attempts[pos].highlights=[];pendingSelection=null;window.getSelection()?.removeAllRanges();renderPassage();
+ el('highlight-help').textContent='All reading highlights cleared for this passage.';
+}
 function draw(){
  const d=bank[order[pos]],r=attempts[pos],count=r.picks.filter(v=>v>=0).length;
  const task=el('task'),foot=el('foot'),paper=el('reading-paper');
@@ -729,26 +274,22 @@ function draw(){
  paper.querySelector('h1').textContent=d.t;
  paper.querySelector('.art').style.visibility=order[pos]===0?'':'hidden';
  if(stage===2)el('elapsed').textContent=r.expired?'Time up':'Review';
- el('pass').innerHTML=d.p.replace(/\[(\d)\]/g,(_,k)=>{
-  const i=+k;
-  if(stage===2||r.picks.includes(i))return '<mark>'+d.a[i]+'</mark>';
-  if(stage!==0||active<0)return d.a[i];
-  return `<button class="phrase" style="--c:${colors[(i+r.shade)%3]}" onclick="assign(${i})">${d.a[i]}</button>`
- });
+ renderPassage();
+ el('highlight-help').textContent='Select text in the passage, then tap Highlight. Select it again to remove.';
  if(stage===0){
-  task.innerHTML='<h2>Find three details</h2><p class="hint">Choose a question, then select a highlighted phrase above. Select a filled answer to change it.</p>'+d.q.map((q,i)=>`<button class="q ${active===i?'active':''}" onclick="ask(${i})"><span class="num">${i+1}</span><span class="prompt">${q}</span><span class="slot ${r.picks[i]>=0?'filled':''}">${r.picks[i]>=0?d.a[r.picks[i]]+' ×':active===i?'Choose above ↑':'Select answer'}</span></button>`).join('');
+  task.innerHTML='<h2>Find three details</h2><p class="hint">Choose one answer for each question. Each answer can be used once.</p>'+d.q.map((q,i)=>`<div class="q ${r.picks[i]>=0?'selected-choice':''}"><span class="num">${i+1}</span><label class="prompt" for="guide-${i}">${esc(q)}</label><select class="detail-choice" id="guide-${i}" onchange="chooseDetail(${i},this.value)"><option value="-1" ${r.picks[i]<0?'selected':''}>Select answer</option>${r.detailOrder.map(k=>`<option value="${k}" ${r.picks[i]===k?'selected':''} ${r.picks.some((v,j)=>j!==i&&v===k)?'disabled':''}>${esc(d.a[k])}</option>`).join('')}</select></div>`).join('');
   foot.innerHTML=(pos?'<button onclick="navigate(pos-1)">← Previous</button>':'')+
     (pos<N-1?'<button onclick="navigate(pos+1)">Next passage →</button>':'')+
     '<button onclick="finishSet(true)">Finish set</button>'+
     `<button class="cta" ${count<3?'disabled':''} onclick="showPage(pos,1)">Match heading →</button>`;
  }else if(stage===1){
-  task.innerHTML='<h2>Which heading best captures the main idea?</h2><p class="hint">'+(mode===2?'You can change your choice until you finish the set.':'Choosing a heading submits this passage.')+'</p>'+r.order.map((k,i)=>`<button class="q ${r.chosen===k?'active':''}" onclick="chooseHeading(${k})"><span class="num">${'ABC'[i]}</span><span class="prompt">${d.h[k][0]}</span></button>`).join('');
+  task.innerHTML='<h2>Which heading best captures the main idea?</h2><p class="hint">'+(mode===2?'You can change your choice until you finish the set.':'Choosing a heading submits this passage.')+'</p>'+r.order.map((k,i)=>`<button class="q ${r.chosen===k?'selected-choice':''}" aria-pressed="${r.chosen===k}" onclick="chooseHeading(${k})"><span class="num">${'ABC'[i]}</span><span class="prompt">${esc(d.h[k][0])}</span>${r.chosen===k?'<span class="selection-marker">✓ Selected</span>':''}</button>`).join('');
   foot.innerHTML='<button onclick="showPage(pos,0)">← Back to details</button>'+
     (pos+1<N?'<button onclick="navigate(pos+1)">Next passage →</button>':'')+
     '<button class="cta" onclick="finishSet(true)">Finish set</button>';
  }else{
-  const detail=(ok,label,title,why)=>`<details class="q ${ok?'good':'bad'}"><summary><span><span class="tag">${label}</span><br>${title}</span></summary><p>${why}</p></details>`;
-  task.innerHTML=`<div class="row"><h2>Review your answers</h2><b>${score(r)} / 4 correct</b></div><p>${r.expired?'Time is up. ':''}${r.chosen<0?'Heading unanswered. ':''}Select an answer to see why.</p><h2>Heading choices</h2>`+r.order.map((k,i)=>detail(k===0,'ABC'[i]+' · '+d.h[k][1]+(r.chosen===k?' · Your choice':''),d.h[k][0],d.h[k][2])).join('')+'<h2>Three details</h2>'+d.q.map((q,i)=>detail(r.picks[i]===i,(i+1)+' · '+(r.picks[i]===i?'Correct':'Your choice: '+(d.a[r.picks[i]]||'Unanswered')),q+'<br>Answer: '+d.a[i],d.w[i])).join('');
+  const detail=(ok,label,title,why,selected)=>`<details class="q ${ok?'good':'bad'}${selected?' selected-choice':''}"><summary><span><span class="tag">${esc(label)}</span><br>${title}</span></summary><p>${esc(why)}</p></details>`;
+  task.innerHTML=`<div class="row"><h2>Review your answers</h2><b>${score(r)} / 4 correct</b></div><p>${r.expired?'Time is up. ':''}${r.chosen<0?'Heading unanswered. ':''}Select an answer to see why.</p><h2>Heading choices</h2>`+r.order.map((k,i)=>detail(k===0,'ABC'[i]+' · '+d.h[k][1]+(r.chosen===k?' · Your choice':''),esc(d.h[k][0]),d.h[k][2],r.chosen===k)).join('')+'<h2>Three details</h2>'+d.q.map((q,i)=>detail(r.picks[i]===i,(i+1)+' · '+(r.picks[i]===i?'Correct':'Your choice: '+(d.a[r.picks[i]]||'Unanswered')),esc(q)+'<br>Answer: '+esc(d.a[i]),d.w[i],r.picks[i]>=0)).join('');
   foot.innerHTML='<button onclick="document.querySelectorAll(\'details\').forEach(d=>d.open=true)">Explain all answers</button>'+(done?'<button class="cta" onclick="showPage(pos,3)">See results →</button>':'<button class="cta" onclick="nextUnfinished()">Next passage →</button>')
  }
 }
@@ -757,4 +298,5 @@ window.onpageshow=e=>{if(e.persisted&&guest!==sessionStorage.getItem('speed.gues
 const checkpoint=read(saveKey);
 if(checkpoint) landing();
 else start();
+
 </script></html>
