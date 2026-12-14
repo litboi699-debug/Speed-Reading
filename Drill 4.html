@@ -4,14 +4,18 @@
 .pass{max-width:62ch}.phrase{display:inline;white-space:normal}details.q{display:block}footer{flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.grid button{margin:0}.art{pointer-events:none}button:disabled{cursor:default}.paper[hidden]{display:none}
 .attempt-actions,.passage-nav{display:flex;gap:8px;flex-wrap:wrap}.attempt-actions{margin-top:14px;justify-content:flex-end}.attempt-actions button,.passage-nav button{min-height:42px;border:1px solid #a1b9bc;border-radius:9px;padding:8px 12px;background:#f8fcfc}.passage-nav{margin-top:18px}.passage-nav button{min-width:42px;font-weight:650}.passage-nav .answered{background:#e2edeb}.passage-nav [aria-current]{outline:2px solid #286353;outline-offset:2px}.passage-nav .good{background:#d4efdf;border-color:#6b9e83;color:#164b32}.passage-nav .bad{background:#fbe1dc;border-color:#c1847a;color:#782b22}#status{margin:10px 0 0;color:#704135}
 .q.selected-choice{border-color:#2563eb;box-shadow:0 0 0 1px #2563eb;background:#DBEAFE;color:#1D4ED8}.selected-choice .num{background:#c6ddff;color:#1D4ED8}.selection-marker{margin-left:auto;font-weight:700;font-size:13px;flex:none}.evidence{background:#e0efdf;box-shadow:0 2px 0 #47846c;color:inherit}.selected-choice .tag{color:#823f34}.selected-choice.good .tag{color:#226244}
+/* Reading annotations are independent of answer choices. */
+#pass{user-select:text;-webkit-user-select:text}.reading-highlight{background:#ffe477;color:inherit}.detail-choice{font:inherit;font-size:14px;color:inherit;background:#fff;min-width:0;max-width:100%;width:240px;padding:8px;border:1px solid #a1b9bc;border-radius:8px;margin-left:auto}.detail-choice:focus-visible{outline:2px solid #2563eb;outline-offset:2px}.selected-choice .detail-choice{border-color:#2563eb;color:#1D4ED8}@media(max-width:640px){.detail-choice{width:calc(100% - 38px);margin-left:38px}}
+#sr-floating-menu{position:fixed;z-index:1000;display:flex;flex-direction:column;min-width:140px;max-width:calc(100vw - 16px);padding:4px;background:#fff;border:1px solid #c5d2d1;border-radius:10px;box-shadow:0 5px 20px #203c4030;user-select:none;-webkit-user-select:none}#sr-floating-menu[hidden]{display:none}#sr-floating-menu button{display:flex;gap:10px;align-items:center;justify-content:flex-start;min-height:44px;border:0;border-radius:6px;padding:8px 12px;margin:0;background:#fff;color:#233e42;font:inherit;cursor:pointer;white-space:nowrap}#sr-floating-menu button:hover,#sr-floating-menu button:focus-visible{background:#edf3f4}#sr-floating-menu svg{width:19px;height:19px;flex:none}
 </style>
 <main><header><a href="./" style="color:inherit">← Library</a><b>Level 1 · Drill 4 — Personal Interests</b><div class="steps" id="steps"></div></header>
 <div id="attempt-actions" class="attempt-actions"></div><p id="status" role="status" hidden></p>
 <section class="paper" id="reading-paper"><div class="row"><small>Passage 1 of 9</small><div class="clock" role="timer" aria-label="Practice timer"><svg width="20" height="24" viewBox="0 0 24 26" fill="none" stroke="#769391" stroke-width="1.8"><circle cx="12" cy="15" r="9"/><path d="M12 6V2M8 2h8M12 15l4-4M19 8l2-2"/></svg><span id="elapsed">00:00</span></div></div>
 <h1></h1><p id="pass" class="pass"></p></section>
-<section id="task"></section><footer id="foot"></footer><nav id="passage-nav" class="passage-nav" aria-label="Passage numbers"></nav></main>
+<section id="task"></section><footer id="foot"></footer><nav id="passage-nav" class="passage-nav" aria-label="Passage numbers"></nav><div id="sr-floating-menu" role="group" aria-label="Reading highlights" hidden><button type="button" id="sr-highlight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m15 3 6 6-9 9-6-6zM6 12l-3 7 7-1 2-2M3 22h10"/></svg>Highlight</button><button type="button" id="sr-clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m14 3 7 7-10 11H7l-5-5zM7 11l8 8M11 21h11"/></svg>Clear</button></div>
+</main>
 <script>
-const el=id=>document.getElementById(id),colors=['#ffe5ad','#dce2ff','#c9ebe5'];
+const el=id=>document.getElementById(id);
 const bank=[
   {
     "id": "PI-01",
@@ -420,7 +424,7 @@ const saveKey='speed.drill4.checkpoint.v1.'+(guestId??'guest');
 const orderKey='speed.drill4.last-order.v1.'+(guestId??'guest');
 el('reading-paper').querySelector('.clock').style.cssText='padding:4px 10px;border-radius:20px;background:'+(['#dcecd9','#dceefe','#ece1f8','#ffedc1','#ffdbd7'][Number(params.get('colour'))]||'#dcecd9');
 
-let order, attempts, mode, limit, attemptId, pos, stage, active, started, elapsed, done, saved, timer;
+let order, attempts, mode, limit, attemptId, pos, stage, started, elapsed, done, saved, timer;
 let priorOrder=read(orderKey);
 function read(key){
  try{return JSON.parse(localStorage.getItem(key))}catch{return null}
@@ -452,6 +456,8 @@ function landing(message=''){
  clearInterval(timer);
  const checkpoint=read(saveKey);
  el('reading-paper').hidden=true;
+ hideHighlightMenu();
+ window.getSelection()?.removeAllRanges();
  for(const id of ['steps','attempt-actions','passage-nav','foot'])el(id).innerHTML='';
  el('task').innerHTML='<section class="paper"><h1>Drill 4 — Personal Interests</h1>'+
    (checkpoint?'<button class="cta" onclick="resume()">Resume</button> ':'')+
@@ -463,7 +469,7 @@ function start(){
  priorOrder=order;
  write(orderKey,order);
  attempts=order.map(()=>({shade:Math.floor(Math.random()*3),picks:[-1,-1,-1],chosen:-1,
-   order:[0,1,2],expired:false,locked:false,ms:0}));
+   order:[0,1,2],detailOrder:shuffle([0,1,2]),highlights:[],expired:false,locked:false,ms:0}));
  mode=defaultMode;
  limit=defaultLimit;
  attemptId=String(Date.now())+'-'+Math.random();
@@ -474,6 +480,10 @@ function resume(){
  const checkpoint=read(saveKey);
  if(!checkpoint){landing('No saved attempt is available.');return}
  ({order,attempts,mode,limit,attemptId,elapsed}=checkpoint);
+ for(const r of attempts){
+  if(!Array.isArray(r.highlights))r.highlights=[];
+  if(!Array.isArray(r.detailOrder))r.detailOrder=shuffle([0,1,2]);
+ }
  begin(checkpoint.pos,checkpoint.stage)
 }
 function begin(index,phase){
@@ -549,7 +559,8 @@ function showPage(index,phase){
  pos=index;
  stage=phase;
  status();
- active=-1;
+ hideHighlightMenu();
+ window.getSelection()?.removeAllRanges();
  draw();
  scrollTo(0,0)
 }
@@ -567,20 +578,14 @@ function nextUnfinished(){
  else if(previous!==-1)navigate(previous);
  else finishSet()
 }
-function ask(index){
- if(!tick())return;
- active=index;
- attempts[pos].picks[index]=-1;
+function chooseDetail(question,value){
+ if(done||stage!==0||!tick())return;
+ const row=attempts[pos],index=Number(value);
+ if(!Number.isInteger(index)||index< -1||index>2)return;
+ if(index>=0&&row.picks.some((v,i)=>i!==question&&v===index))return;
+ row.picks[question]=index;
  draw();
- document.querySelector('.phrase')?.focus()
-}
-function assign(index){
- const row=attempts[pos];
- if(!tick()||active<0||row.picks.includes(index))return;
- row.picks[active]=index;
- active=row.picks.indexOf(-1);
- draw();
- (document.querySelector('.phrase')||document.querySelector('.cta'))?.focus()
+ el('guide-'+question)?.focus({preventScroll:true})
 }
 function chooseInformation(index){
  if(!tick())return;
@@ -593,6 +598,68 @@ function optionKey(e,k){
  if(step){e.preventDefault();chooseInformation((k+step+3)%3)}
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function passageData(d){
+ const start=d.p.indexOf(d.evidence);
+ return {text:d.p,evidence:start<0?[]:[[start,start+d.evidence.length]]}
+}
+function mergedRanges(ranges,length){
+ const valid=ranges.filter(a=>Array.isArray(a)&&a.length===2&&Number.isInteger(a[0])&&Number.isInteger(a[1])&&a[0]>=0&&a[1]<=length&&a[0]<a[1]).map(a=>a.slice()).sort((a,b)=>a[0]-b[0]);
+ const out=[];
+ for(const a of valid){const last=out[out.length-1];if(last&&a[0]<=last[1])last[1]=Math.max(last[1],a[1]);else out.push(a)}
+ return out
+}
+function renderPassage(){
+ const d=bank[order[pos]],r=attempts[pos],{text,evidence}=passageData(d);
+ const highlights=mergedRanges(r.highlights||[],text.length);
+ const review=stage===2?evidence:[];
+ const points=[...new Set([0,text.length,...highlights.flat(),...review.flat()])].sort((a,b)=>a-b);
+ el('pass').innerHTML=points.slice(0,-1).map((a,i)=>{
+  const b=points[i+1],s=esc(text.slice(a,b));
+  const yellow=highlights.some(([x,y])=>x<=a&&b<=y),green=review.some(([x,y])=>x<=a&&b<=y);
+  return yellow||green?`<mark class="${green?'evidence':''}${yellow?' reading-highlight':''}">${s}</mark>`:s
+ }).join('');
+ hideHighlightMenu();
+}
+let pendingSelection=null;
+const highlightMenu=el('sr-floating-menu'),highlightPass=el('pass');
+function hideHighlightMenu(){pendingSelection=null;highlightMenu.hidden=true}
+function canHighlight(){return !done&&(stage===0||stage===1)&&!el('reading-paper').hidden}
+function rememberSelection(){
+ const selection=window.getSelection();
+ if(!canHighlight()||!selection||selection.isCollapsed||!selection.rangeCount){hideHighlightMenu();return}
+ const range=selection.getRangeAt(0);
+ if(!highlightPass.contains(range.startContainer)||!highlightPass.contains(range.endContainer)){hideHighlightMenu();return}
+ const before=document.createRange();before.selectNodeContents(highlightPass);before.setEnd(range.startContainer,range.startOffset);
+ const a=before.toString().length,b=a+range.toString().length;
+ if(a>=b){hideHighlightMenu();return}
+ pendingSelection={pos,a,b};highlightMenu.hidden=false;
+ const rect=range.getBoundingClientRect(),vp=window.visualViewport;
+ const left=vp?.offsetLeft||0,top=vp?.offsetTop||0,width=vp?.width||innerWidth,height=vp?.height||innerHeight;
+ const w=highlightMenu.offsetWidth,h=highlightMenu.offsetHeight;
+ highlightMenu.style.left=Math.max(left+8,Math.min(rect.right+8,left+width-w-8))+'px';
+ const below=rect.bottom+10,above=rect.top-h-10;
+ highlightMenu.style.top=Math.max(top+8,Math.min(below+h<=top+height?below:above,top+height-h-8))+'px';
+}
+function changeHighlight(add){
+ const selected=pendingSelection;
+ if(!selected||selected.pos!==pos||!canHighlight()||!tick()){hideHighlightMenu();return}
+ const {a,b}=selected,r=attempts[pos],length=passageData(bank[order[pos]]).text.length;
+ const old=mergedRanges(r.highlights||[],length);
+ if(add)r.highlights=mergedRanges([...old,[a,b]],length);
+ else r.highlights=old.flatMap(([x,y])=>y<=a||x>=b?[[x,y]]:[...(x<a?[[x,a]]:[]),...(y>b?[[b,y]]:[])]);
+ hideHighlightMenu();window.getSelection()?.removeAllRanges();renderPassage();
+}
+highlightMenu.addEventListener('pointerdown',e=>e.preventDefault());
+el('sr-highlight').addEventListener('click',()=>changeHighlight(true));
+el('sr-clear').addEventListener('click',()=>changeHighlight(false));
+document.addEventListener('selectionchange',rememberSelection);
+highlightPass.addEventListener('pointerup',()=>requestAnimationFrame(rememberSelection));
+highlightPass.addEventListener('touchend',()=>requestAnimationFrame(rememberSelection),{passive:true});
+document.addEventListener('pointerdown',e=>{if(!highlightMenu.contains(e.target)&&!highlightPass.contains(e.target))hideHighlightMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideHighlightMenu();window.getSelection()?.removeAllRanges()}});
+window.addEventListener('scroll',()=>{if(!highlightMenu.hidden)rememberSelection()},{passive:true});
+window.addEventListener('resize',()=>{if(!highlightMenu.hidden)rememberSelection()});
+window.visualViewport?.addEventListener('resize',()=>{if(!highlightMenu.hidden)rememberSelection()});
 function draw(){
  const d=bank[order[pos]],r=attempts[pos],count=r.picks.filter(v=>v>=0).length;
  const task=el('task'),foot=el('foot'),paper=el('reading-paper');
@@ -613,22 +680,9 @@ function draw(){
  paper.querySelector('small').textContent='Passage '+(pos+1)+' of '+N;
  paper.querySelector('h1').textContent=d.t;
  if(stage===2)el('elapsed').textContent=r.expired?'Time up':'Review';
- const spans=d.a.map((a,i)=>({start:d.p.indexOf(a),end:d.p.indexOf(a)+a.length,i}));
- if(stage===2){
-  const start=d.p.indexOf(d.evidence),end=start+d.evidence.length;
-  el('pass').innerHTML=esc(d.p.slice(0,start))+'<mark class="evidence">'+esc(d.evidence)+'</mark>'+esc(d.p.slice(end));
- }else{
-  let cursor=0;
-  el('pass').innerHTML=spans.sort((a,b)=>a.start-b.start).map(({start,end,i})=>{
-   const before=esc(d.p.slice(cursor,start));cursor=end;
-   const answer=esc(d.a[i]);
-   if(r.picks.includes(i))return before+'<mark>'+answer+'</mark>';
-   if(stage!==0||active<0)return before+answer;
-   return before+`<button id="${d.id}-G${i+1}" class="phrase" style="--c:${colors[(i+r.shade)%3]}" onclick="assign(${i})">${answer}</button>`;
-  }).join('')+esc(d.p.slice(cursor));
- }
+ renderPassage();
  if(stage===0){
-  task.innerHTML='<h2>Find three details</h2><p class="hint">Choose a question, then select a highlighted phrase above. Select a filled answer to change it.</p>'+d.q.map((q,i)=>`<button class="q ${active===i?'active':''}" onclick="ask(${i})"><span class="num">${i+1}</span><span class="prompt">${esc(q)}</span><span class="slot ${r.picks[i]>=0?'filled':''}">${r.picks[i]>=0?esc(d.a[r.picks[i]])+' ×':active===i?'Choose above ↑':'Select answer'}</span></button>`).join('');
+  task.innerHTML='<h2>Find three details</h2><p class="hint">Choose one answer for each question. Each answer can be used once.</p>'+d.q.map((q,i)=>`<div class="q ${r.picks[i]>=0?'selected-choice':''}"><span class="num">${i+1}</span><label class="prompt" for="guide-${i}">${esc(q)}</label><select class="detail-choice" id="guide-${i}" onchange="chooseDetail(${i},this.value)"><option value="-1" ${r.picks[i]<0?'selected':''}>Select answer</option>${r.detailOrder.map(k=>`<option value="${k}" ${r.picks[i]===k?'selected':''} ${r.picks.some((v,j)=>j!==i&&v===k)?'disabled':''}>${esc(d.a[k])}</option>`).join('')}</select></div>`).join('');
   foot.innerHTML=(pos?'<button onclick="navigate(pos-1)">← Previous</button>':'')+
     (pos<N-1?'<button onclick="navigate(pos+1)">Next passage →</button>':'')+
     '<button onclick="finishSet(true)">Finish set</button>'+
@@ -641,7 +695,7 @@ function draw(){
 
  }else{
   const detail=(ok,label,title,why,expanded=false,selected=false)=>`<details class="q ${ok?'good':'bad'}${selected?' selected-choice':''}"${expanded?' open':''}><summary><span><span class="tag">${esc(label)}</span><br>${title}</span></summary><p>${esc(why)}</p></details>`;
-  task.innerHTML=`<div class="row"><h2>Review your answers</h2><b>${score(r,pos)} / 4 correct</b></div><p>${r.expired?'Time is up. ':''}${r.chosen<0?'Information question unanswered. ':r.chosen===d.correct?'Your information choice is correct. ':'Your information choice is incorrect. '}</p><h2>Information choices</h2>`+r.order.map(k=>detail(k===d.correct,d.h[k][3]+' · '+d.h[k][1]+(r.chosen===k?' · Your choice':''),esc(d.h[k][0]),d.h[k][2],true,r.chosen===k)).join('')+'<section class="paper"><h2>Exact evidence</h2><p>'+esc(d.evidence)+'</p><h2>Paraphrasing</h2><p>'+esc(d.paraphrase)+'</p></section><h2>Three details</h2>'+d.q.map((q,i)=>detail(r.picks[i]===i,(i+1)+' · '+(r.picks[i]===i?'Correct':'Your choice: '+(d.a[r.picks[i]]||'Unanswered')),esc(q)+'<br>Answer: '+esc(d.a[i]),d.w[i],true)).join('');
+  task.innerHTML=`<div class="row"><h2>Review your answers</h2><b>${score(r,pos)} / 4 correct</b></div><p>${r.expired?'Time is up. ':''}${r.chosen<0?'Information question unanswered. ':r.chosen===d.correct?'Your information choice is correct. ':'Your information choice is incorrect. '}</p><h2>Information choices</h2>`+r.order.map(k=>detail(k===d.correct,d.h[k][3]+' · '+d.h[k][1]+(r.chosen===k?' · Your choice':''),esc(d.h[k][0]),d.h[k][2],true,r.chosen===k)).join('')+'<section class="paper"><h2>Exact evidence</h2><p>'+esc(d.evidence)+'</p><h2>Paraphrasing</h2><p>'+esc(d.paraphrase)+'</p></section><h2>Three details</h2>'+d.q.map((q,i)=>detail(r.picks[i]===i,(i+1)+' · '+(r.picks[i]===i?'Correct':'Your choice: '+(d.a[r.picks[i]]||'Unanswered')),esc(q)+'<br>Answer: '+esc(d.a[i]),d.w[i],true,r.picks[i]>=0)).join('');
   foot.innerHTML='<button onclick="document.querySelectorAll(\'details\').forEach(d=>d.open=true)">Explain all answers</button>'+(done?'<button class="cta" onclick="showPage(pos,3)">See results →</button>':'<button class="cta" onclick="nextUnfinished()">Next passage →</button>')
  }
 }
